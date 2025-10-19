@@ -20,6 +20,8 @@
 #include "Buffer.h"
 #include "localization.h"
 
+using namespace std;
+
 void VerticalFileSwitcherListView::init(HINSTANCE hInst, HWND parent, HIMAGELIST hImaLst)
 {
 	Window::init(hInst, parent);
@@ -36,7 +38,7 @@ void VerticalFileSwitcherListView::init(HINSTANCE hInst, HWND parent, HIMAGELIST
 						| LVS_SHAREIMAGELISTS | LVS_SHOWSELALWAYS | LVS_ALIGNTOP;
 
 	_hSelf = ::CreateWindow(WC_LISTVIEW,
-                                TEXT(""),
+                                L"",
                                 WS_CHILD | WS_BORDER | listViewStyles,
                                 0,
                                 0,
@@ -109,16 +111,16 @@ void VerticalFileSwitcherListView::initList()
 		nameWidth -= nppParams._dpiManager.scaleX(nppParams.getNppGUI()._fileSwitcherPathWidth);
 
 	//add columns
-	generic_string nameStr = pNativeSpeaker->getAttrNameStr(TEXT("Name"), FS_ROOTNODE, FS_CLMNNAME);
+	wstring nameStr = pNativeSpeaker->getAttrNameStr(L"Name", FS_ROOTNODE, FS_CLMNNAME);
 	insertColumn(nameStr.c_str(), nameWidth, ++colIndex);
 	if (isExtColumn)
 	{
-		generic_string extStr = pNativeSpeaker->getAttrNameStr(TEXT("Ext."), FS_ROOTNODE, FS_CLMNEXT);
+		wstring extStr = pNativeSpeaker->getAttrNameStr(L"Ext.", FS_ROOTNODE, FS_CLMNEXT);
 		insertColumn(extStr.c_str(), nppParams._dpiManager.scaleX(nppParams.getNppGUI()._fileSwitcherExtWidth), ++colIndex); //2nd column
 	}
 	if (isPathColumn)
 	{
-		generic_string pathStr = pNativeSpeaker->getAttrNameStr(TEXT("Path"), FS_ROOTNODE, FS_CLMNPATH);
+		wstring pathStr = pNativeSpeaker->getAttrNameStr(L"Path", FS_ROOTNODE, FS_CLMNPATH);
 		insertColumn(pathStr.c_str(), nppParams._dpiManager.scaleX(nppParams.getNppGUI()._fileSwitcherPathWidth), ++colIndex); //2nd column if .ext is off
 	}
 
@@ -132,7 +134,7 @@ void VerticalFileSwitcherListView::initList()
 
 		TaskLstFnStatus *tl = new TaskLstFnStatus(fileNameStatus);
 
-		TCHAR fn[MAX_PATH] = { '\0' };
+		wchar_t fn[MAX_PATH] = { '\0' };
 		wcscpy_s(fn, ::PathFindFileName(fileNameStatus._fn.c_str()));
 
 		if (isExtColumn)
@@ -149,17 +151,17 @@ void VerticalFileSwitcherListView::initList()
 		item.lParam = reinterpret_cast<LPARAM>(tl);
 		item.iGroupId = (fileNameStatus._iView == MAIN_VIEW) ? _groupID : _group2ID;
 		ListView_InsertItem(_hSelf, &item);
-		int colIndex = 0;
+		int colIndex2 = 0;
 		if (isExtColumn)
 		{
-			ListView_SetItemText(_hSelf, i, ++colIndex, ::PathFindExtension(fileNameStatus._fn.c_str()));
+			ListView_SetItemText(_hSelf, i, ++colIndex2, ::PathFindExtension(fileNameStatus._fn.c_str()));
 		}
 		if (isPathColumn)
 		{
-			TCHAR dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
+			wchar_t dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
 			_wsplitpath_s(fileNameStatus._fn.c_str(), drive, MAX_PATH, dir, MAX_PATH, NULL, 0, NULL, 0);
 			wcscat_s(drive, dir);
-			ListView_SetItemText(_hSelf, i, ++colIndex, drive);
+			ListView_SetItemText(_hSelf, i, ++colIndex2, drive);
 		}
 	}
 	_currentIndex = taskListInfo._currentIndex;
@@ -169,12 +171,23 @@ void VerticalFileSwitcherListView::initList()
 
 void VerticalFileSwitcherListView::reload()
 {
+	// Suppress redraws for performance. We target _hParent to prevent scroll bar flickering.
+	::SendMessage(_hParent, WM_SETREDRAW, false, 0);
 	removeAll();
 	initList();
 
 	RECT rc{};
 	::GetClientRect(_hParent, &rc);
 	resizeColumns(rc.right - rc.left);
+	::SendMessage(_hParent, WM_SETREDRAW, true, 0);
+	redrawItems();
+}
+
+void VerticalFileSwitcherListView::redrawItems()
+{
+	int nbItem = ListView_GetItemCount(_hSelf);
+	::SendMessage(_hSelf, WM_PAINT, 0, 0);
+	ListView_RedrawItems(_hSelf, 0, nbItem - 1);
 }
 
 BufferID VerticalFileSwitcherListView::getBufferInfoFromIndex(int index, int & view) const
@@ -207,7 +220,7 @@ void VerticalFileSwitcherListView::setItemIconStatus(BufferID bufferID)
 {
 	Buffer *buf = bufferID;
 	
-	TCHAR fn[MAX_PATH] = { '\0' };
+	wchar_t fn[MAX_PATH] = { '\0' };
 	wcscpy_s(fn, ::PathFindFileName(buf->getFileName()));
 	bool isExtColumn = !(NppParameters::getInstance()).getNppGUI()._fileSwitcherWithoutExtColumn;
 	bool isPathColumn = !(NppParameters::getInstance()).getNppGUI()._fileSwitcherWithoutPathColumn;
@@ -240,7 +253,7 @@ void VerticalFileSwitcherListView::setItemIconStatus(BufferID bufferID)
 			}
 			if (isPathColumn)
 			{
-				TCHAR dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
+				wchar_t dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
 				_wsplitpath_s(buf->getFullPathName(), drive, MAX_PATH, dir, MAX_PATH, NULL, 0, NULL, 0);
 				wcscat_s(drive, dir);
 				ListView_SetItemText(_hSelf, i, ++colIndex, drive);
@@ -273,17 +286,17 @@ void VerticalFileSwitcherListView::setItemColor(BufferID bufferID)
 	redraw();
 }
 
-generic_string VerticalFileSwitcherListView::getFullFilePath(size_t i) const
+wstring VerticalFileSwitcherListView::getFullFilePath(size_t i) const
 {
 	size_t nbItem = ListView_GetItemCount(_hSelf);
 	if (i > nbItem)
-		return TEXT("");
+		return L"";
 
 	LVITEM item{};
 	item.mask = LVIF_PARAM;
 	item.iItem = static_cast<int32_t>(i);
 	ListView_GetItem(_hSelf, &item);
-	TaskLstFnStatus *tlfs = (TaskLstFnStatus *)item.lParam;
+	const TaskLstFnStatus *tlfs = (TaskLstFnStatus *)item.lParam;
 
 	return tlfs->_fn;
 }
@@ -298,6 +311,9 @@ int VerticalFileSwitcherListView::closeItem(BufferID bufferID, int iView)
 
 void VerticalFileSwitcherListView::activateItem(BufferID bufferID, int iView)
 {
+	// Suppress redraws while we're resetting states
+	::SendMessage(_hSelf, WM_SETREDRAW, false, 0);
+
 	// Clean all selection
 	int nbItem = ListView_GetItemCount(_hSelf);
 	for (int i = 0; i < nbItem; ++i)
@@ -305,18 +321,21 @@ void VerticalFileSwitcherListView::activateItem(BufferID bufferID, int iView)
 
 	_currentIndex = newItem(bufferID, iView);
 	selectCurrentItem();
+	// Have to enable redraw to be able to move selection to the current item
+	::SendMessage(_hSelf, WM_SETREDRAW, true, 0);
 	ensureVisibleCurrentItem();
+	redrawItems();
 }
 
 int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 {
 	_currentIndex = ListView_GetItemCount(_hSelf);
 	Buffer *buf = bufferID;
-	const TCHAR *fileName = buf->getFileName();
-	NppGUI& nppGUI = NppParameters::getInstance().getNppGUI();
+	const wchar_t *fileName = buf->getFileName();
+	const NppGUI& nppGUI = NppParameters::getInstance().getNppGUI();
 	TaskLstFnStatus *tl = new TaskLstFnStatus(iView, 0, buf->getFullPathName(), 0, (void *)bufferID, -1);
 
-	TCHAR fn[MAX_PATH] = { '\0' };
+	wchar_t fn[MAX_PATH] = { '\0' };
 	wcscpy_s(fn, ::PathFindFileName(fileName));
 	bool isExtColumn = !nppGUI._fileSwitcherWithoutExtColumn;
 	bool isPathColumn = !nppGUI._fileSwitcherWithoutPathColumn;
@@ -341,7 +360,7 @@ int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 	}
 	if (isPathColumn)
 	{
-		TCHAR dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
+		wchar_t dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
 		_wsplitpath_s(buf->getFullPathName(), drive, MAX_PATH, dir, MAX_PATH, NULL, 0, NULL, 0);
 		wcscat_s(drive, dir);
 		ListView_SetItemText(_hSelf, _currentIndex, ++colIndex, drive);
@@ -352,7 +371,7 @@ int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 }
 
 
-void VerticalFileSwitcherListView::remove(int index)
+void VerticalFileSwitcherListView::remove(int index, bool removeFromListview)
 {
 	LVITEM item{};
 	item.mask = LVIF_PARAM;
@@ -360,7 +379,9 @@ void VerticalFileSwitcherListView::remove(int index)
 	ListView_GetItem(_hSelf, &item);
 	TaskLstFnStatus *tlfs = (TaskLstFnStatus *)item.lParam;
 	delete tlfs;
-	ListView_DeleteItem(_hSelf, index);
+	
+	if (removeFromListview)
+		ListView_DeleteItem(_hSelf, index);
 }
 
 void VerticalFileSwitcherListView::removeAll()
@@ -369,8 +390,9 @@ void VerticalFileSwitcherListView::removeAll()
 	
 	for (int i = nbItem - 1; i >= 0 ; --i)
 	{
-		remove(i);
+		remove(i, false);
 	}
+	ListView_DeleteAllItems(_hSelf);
 
 	HWND colHeader = reinterpret_cast<HWND>(SendMessage(_hSelf, LVM_GETHEADER, 0, 0));
 	int columnCount = static_cast<int32_t>(SendMessage(colHeader, HDM_GETITEMCOUNT, 0, 0));
@@ -392,7 +414,7 @@ int VerticalFileSwitcherListView::find(BufferID bufferID, int iView) const
 		item.mask = LVIF_PARAM;
 		item.iItem = i;
 		ListView_GetItem(_hSelf, &item);
-		TaskLstFnStatus *tlfs = (TaskLstFnStatus *)item.lParam;
+		const TaskLstFnStatus *tlfs = (TaskLstFnStatus *)item.lParam;
 		if (tlfs->_bufID == bufferID && tlfs->_iView == iView)
 		{
 			found =  true;
@@ -402,13 +424,13 @@ int VerticalFileSwitcherListView::find(BufferID bufferID, int iView) const
 	return (found?i:-1);	
 }
 
-void VerticalFileSwitcherListView::insertColumn(const TCHAR *name, int width, int index)
+void VerticalFileSwitcherListView::insertColumn(const wchar_t *name, int width, int index)
 {
 	LVCOLUMN lvColumn{};
  
 	lvColumn.mask = LVCF_TEXT | LVCF_WIDTH;
 	lvColumn.cx = width;
-	lvColumn.pszText = (TCHAR *)name;
+	lvColumn.pszText = (wchar_t *)name;
 	ListView_InsertColumn(_hSelf, index, &lvColumn); // index is not 0 based but 1 based
 }
 

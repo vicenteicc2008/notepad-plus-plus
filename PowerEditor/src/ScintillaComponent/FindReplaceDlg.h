@@ -27,8 +27,9 @@
 #define FIND_RECURSIVE 1
 #define FIND_INHIDDENDIR 2
 
-#define FINDREPLACE_MAXLENGTH 2048
-#define FINDREPLACE_INSEL_TEXTSIZE_THRESHOLD 1024
+#define FIND_INVALID_REGULAR_EXPRESSION -2
+
+#define FINDREPLACE_MAXLENGTH2SAVE 2048  // the maximum length of the string (decrease 1 for '\0') to save in the config.xml file
 
 #define FINDTEMPSTRING_MAXSIZE 1024*1024
 
@@ -37,18 +38,21 @@ enum DIALOG_TYPE {FIND_DLG, REPLACE_DLG, FINDINFILES_DLG, FINDINPROJECTS_DLG, MA
 #define DIR_DOWN true
 #define DIR_UP false
 
-//#define FIND_REPLACE_STR_MAX 256
+#define FIND_STATUS_END_REACHED_TEXT L"Find: Reached document end, first occurrence from the top found."
+#define FIND_STATUS_TOP_REACHED_TEXT L"Find:  Reached document beginning, first occurrence from the bottom found."
+#define FIND_STATUS_REPLACE_END_REACHED_TEXT L"Replace: Reached document end, started from top."
+#define FIND_STATUS_REPLACE_TOP_REACHED_TEXT L"Replace: Reached document beginning, started from bottom."
 
 enum InWhat{ALL_OPEN_DOCS, FILES_IN_DIR, CURRENT_DOC, CURR_DOC_SELECTION, FILES_IN_PROJECTS};
 
 struct FoundInfo {
-	FoundInfo(intptr_t start, intptr_t end, size_t lineNumber, const TCHAR *fullPath)
+	FoundInfo(intptr_t start, intptr_t end, size_t lineNumber, const wchar_t *fullPath)
 		: _lineNumber(lineNumber), _fullPath(fullPath) {
 		_ranges.push_back(std::pair<intptr_t, intptr_t>(start, end));
 	};
 	std::vector<std::pair<intptr_t, intptr_t>> _ranges;
 	size_t _lineNumber = 0;
-	generic_string _fullPath;
+	std::wstring _fullPath;
 };
 
 struct TargetRange {
@@ -71,23 +75,23 @@ struct FindOption
 	bool _doPurge = false;
 	bool _doMarkLine = false;
 	bool _isInSelection = false;
-	generic_string _str2Search;
-	generic_string _str4Replace;
-	generic_string _filters;
-	generic_string _directory;
+	std::wstring _str2Search;
+	std::wstring _str4Replace;
+	std::wstring _filters;
+	std::wstring _directory;
 	bool _isRecursive = true;
 	bool _isInHiddenDir = false;
 	bool _isProjectPanel_1 = false;
 	bool _isProjectPanel_2 = false;
 	bool _isProjectPanel_3 = false;
 	bool _dotMatchesNewline = false;
-	bool _isMatchLineNumber = true; // only for Find in Folder
+	bool _isMatchLineNumber = false; // always false for main search
 };
 
 //This class contains generic search functions as static functions for easy access
 class Searching {
 public:
-	static int convertExtendedToString(const TCHAR * query, TCHAR * result, int length);
+	static int convertExtendedToString(const wchar_t * query, wchar_t * result, int length);
 	static TargetRange t;
 	static int buildSearchFlags(const FindOption * option) {
 		return	(option->_isWholeWord ? SCFIND_WHOLEWORD : 0) |
@@ -98,7 +102,7 @@ public:
 	static void displaySectionCentered(size_t posStart, size_t posEnd, ScintillaEditView * pEditView, bool isDownwards = true);
 
 private:
-	static bool readBase(const TCHAR * str, int * value, int base, int size);
+	static bool readBase(const wchar_t * str, int * value, int base, int size);
 
 };
 
@@ -120,11 +124,11 @@ public:
 		_ppEditView = ppEditView;
 	};
 
-	void addSearchLine(const TCHAR *searchName);
-	void addFileNameTitle(const TCHAR * fileName);
+	void addSearchLine(const wchar_t *searchName);
+	void addFileNameTitle(const wchar_t * fileName);
 	void addFileHitCount(int count);
-	void addSearchHitCount(int count, int countSearched, bool isMatchLines, bool searchedEntireNotSelection);
-	const char* foundLine(FoundInfo fi, SearchResultMarkingLine mi, const TCHAR* foundline, size_t totalLineNumber);
+	void addSearchResultInfo(int count, int countSearched, bool searchedEntireNotSelection, const FindOption *pFindOpt);
+	std::string foundLine(FoundInfo fi, SearchResultMarkingLine mi, const wchar_t* foundline, size_t foundLineLen, size_t totalLineNumber);
 	void setFinderStyle();
 	void setFinderStyleForNpc(bool onlyColor = false);
 	void removeAll();
@@ -134,16 +138,19 @@ public:
 	void copy();
 	void copyPathnames();
 	void beginNewFilesSearch();
-	void finishFilesSearch(int count, int searchedCount, bool isMatchLines, bool searchedEntireNotSelection);
+	void finishFilesSearch(int count, int searchedCount, bool searchedEntireNotSelection, const FindOption *pFindOpt);
 	
 	void gotoNextFoundResult(int direction);
 	std::pair<intptr_t, intptr_t> gotoFoundLine(size_t nOccurrence = 0); // value 0 means this argument is not used
 	void deleteResult();
-	std::vector<generic_string> getResultFilePaths() const;
-	bool canFind(const TCHAR *fileName, size_t lineNumber, size_t* indexToStartFrom) const;
+	std::vector<std::wstring> getResultFilePaths(bool onlyInSelectedText) const;
+	bool canFind(const wchar_t *fileName, size_t lineNumber, size_t* indexToStartFrom) const;
 	void setVolatiled(bool val) { _canBeVolatiled = val; };
-	generic_string getHitsString(int count) const;
+	std::wstring getHitsString(int count) const;
 
+	LRESULT scintillaExecute(UINT msg, WPARAM wParam = 0, LPARAM lParam = 0) const {
+		return _scintView.execute(msg, wParam, lParam);
+	}
 protected :
 	intptr_t CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam) override;
 	bool notify(SCNotification *notification);
@@ -155,7 +162,7 @@ private:
 
 	struct CurrentPosInLineInfo {
 		CurrentPosInLineStatus _status = pos_infront;
-		intptr_t auxiliaryInfo = -1; // according the status
+		intptr_t auxiliaryInfo = -1; // according the status - see getCurrentPosInLineInfo member function definition's above comment
 	};
 
 	ScintillaEditView **_ppEditView = nullptr;
@@ -178,14 +185,14 @@ private:
 	bool _longLinesAreWrapped = false;
 	bool _purgeBeforeEverySearch = false;
 
-	generic_string _prefixLineStr;
+	std::wstring _prefixLineStr;
 
 	void setFinderReadOnly(bool isReadOnly) {
 		_scintView.execute(SCI_SETREADONLY, isReadOnly);
 	};
 
-	bool isLineActualSearchResult(const generic_string & s) const;
-	generic_string & prepareStringForClipboard(generic_string & s) const;
+	bool isLineActualSearchResult(const std::wstring & s) const;
+	std::wstring & prepareStringForClipboard(std::wstring & s) const;
 
 	static FoundInfo EmptyFoundInfo;
 	static SearchResultMarkingLine EmptySearchResultMarking;
@@ -205,8 +212,8 @@ enum FindNextType {
 
 struct FindReplaceInfo
 {
-	const TCHAR *_txt2find = nullptr;
-	const TCHAR *_txt2replace = nullptr;
+	const wchar_t *_txt2find = nullptr;
+	const wchar_t *_txt2replace = nullptr;
 	intptr_t _startRange = -1;
 	intptr_t _endRange = -1;
 };
@@ -215,7 +222,7 @@ struct FindersInfo
 {
 	Finder *_pSourceFinder = nullptr;
 	Finder *_pDestFinder = nullptr;
-	const TCHAR *_pFileName = nullptr;
+	const wchar_t *_pFileName = nullptr;
 
 	FindOption _findOption;
 };
@@ -228,6 +235,7 @@ public:
 	FindInFinderDlg() {
 		_options._isMatchCase = false;
 		_options._isWholeWord = false;
+		_options._isMatchLineNumber = true;
 	};
 
 private:
@@ -267,10 +275,10 @@ public :
 	void initOptionsFromDlg();
 
 	void doDialog(DIALOG_TYPE whichType, bool isRTL = false, bool toShow = true);
-	bool processFindNext(const TCHAR *txt2find, const FindOption *options = NULL, FindStatus *oFindStatus = NULL, FindNextType findNextType = FINDNEXTTYPE_FINDNEXT);
-	bool processReplace(const TCHAR *txt2find, const TCHAR *txt2replace, const FindOption *options = NULL);
+	bool processFindNext(const wchar_t *txt2find, const FindOption *options = NULL, FindStatus *oFindStatus = NULL, FindNextType findNextType = FINDNEXTTYPE_FINDNEXT);
+	bool processReplace(const wchar_t *txt2find, const wchar_t *txt2replace, const FindOption *options = NULL);
 
-	int markAll(const TCHAR *txt2find, int styleID);
+	int markAll(const wchar_t *txt2find, int styleID);
 	int markAllInc(const FindOption *opt);
 	
 
@@ -279,17 +287,19 @@ public :
 
 	void replaceAllInOpenedDocs();
 	void findAllIn(InWhat op);
-	void setSearchText(TCHAR * txt2find);
+	void setSearchText(const wchar_t * txt2find);
 
-	void gotoNextFoundResult(int direction = 0) {if (_pFinder) _pFinder->gotoNextFoundResult(direction);};
+	void gotoNextFoundResult(int direction = 0) const {
+		if (_pFinder) _pFinder->gotoNextFoundResult(direction);
+	};
 
 	void putFindResult(int result) {
 		_findAllResult = result;
 	};
-	const TCHAR * getDir2Search() const {return _env->_directory.c_str();};
+	const wchar_t * getDir2Search() const {return _env->_directory.c_str();};
 
-	void getPatterns(std::vector<generic_string> & patternVect);
-	void getAndValidatePatterns(std::vector<generic_string> & patternVect);
+	void getPatterns(std::vector<std::wstring> & patternVect);
+	void getAndValidatePatterns(std::vector<std::wstring> & patternVect);
 
 	void launchFindInFilesDlg() {
 		doDialog(FINDINFILES_DLG);
@@ -299,16 +309,16 @@ public :
 		doDialog(FINDINPROJECTS_DLG);
 	};
 
-	void setFindInFilesDirFilter(const TCHAR *dir, const TCHAR *filters);
+	void setFindInFilesDirFilter(const wchar_t *dir, const wchar_t *filters);
 	void setProjectCheckmarks(FindHistory *findHistory, int Msk);
 	void enableProjectCheckmarks();
 
-	generic_string getText2search() const {
+	std::wstring getText2search() const {
 		return _env->_str2Search;
 	};
 
-	const generic_string & getFilters() const {return _env->_filters;};
-	const generic_string & getDirectory() const {return _env->_directory;};
+	const std::wstring & getFilters() const {return _env->_filters;};
+	const std::wstring & getDirectory() const {return _env->_directory;};
 	const FindOption & getCurrentOptions() const {return *_env;};
 	bool isRecursive() const { return _env->_isRecursive; };
 	bool isInHiddenDir() const { return _env->_isInHiddenDir; };
@@ -316,26 +326,24 @@ public :
 	bool isProjectPanel_2() const { return _env->_isProjectPanel_2; };
 	bool isProjectPanel_3() const { return _env->_isProjectPanel_3; };
 	void saveFindHistory();
-	void changeTabName(DIALOG_TYPE index, const TCHAR *name2change) {
+	void changeTabName(DIALOG_TYPE index, const wchar_t *name2change) {
 		TCITEM tie{};
 		tie.mask = TCIF_TEXT;
-		tie.pszText = (TCHAR *)name2change;
+		tie.pszText = (wchar_t *)name2change;
 		TabCtrl_SetItem(_tab.getHSelf(), index, &tie);
 
-		TCHAR label[MAX_PATH]{};
+		wchar_t label[MAX_PATH]{};
 		_tab.getCurrentTitle(label, MAX_PATH);
 		::SetWindowText(_hSelf, label);
 	}
-	void beginNewFilesSearch()
-	{
+
+	void beginNewFilesSearch() {
 		_pFinder->beginNewFilesSearch();
 		_pFinder->addSearchLine(getText2search().c_str());
 	}
 
-	void finishFilesSearch(int count, int searchedCount, bool searchedEntireNotSelection)
-	{
-		const bool isMatchLines = false;
-		_pFinder->finishFilesSearch(count, searchedCount, isMatchLines, searchedEntireNotSelection);
+	void finishFilesSearch(int count, int searchedCount, bool searchedEntireNotSelection) {
+		_pFinder->finishFilesSearch(count, searchedCount, searchedEntireNotSelection, _env);
 	}
 
 	void focusOnFinder() {
@@ -343,8 +351,19 @@ public :
 		if (_pFinder) 
 		{
 			_pFinder->display();
-			_pFinder->_scintView.getFocus();
+			_pFinder->_scintView.grabFocus();
 		}
+	};
+
+	bool allowCopyAction() {
+		HWND focusedHwnd = GetFocus();
+		Finder* finder = getFinderFrom(focusedHwnd);
+
+		if (finder)
+		{
+			return finder->_scintView.hasSelection();
+		}
+		return false;
 	};
 
 	HWND getHFindResults() {
@@ -383,16 +402,28 @@ public :
 		}
 	};
 
-	void execSavedCommand(int cmd, uptr_t intValue, const generic_string& stringValue);
+	Finder* getMainFinder() const {
+		return _pFinder;
+	}
+
+	const std::vector<Finder*>& getFindersOfFinder() const {
+		return _findersOfFinder;
+	}
+
+	void execSavedCommand(int cmd, uptr_t intValue, const std::wstring& stringValue);
 	void clearMarks(const FindOption& opt);
-	void setStatusbarMessage(const generic_string & msg, FindStatus staus, char const *pTooltipMsg = NULL);
-	generic_string getScopeInfoForStatusBar(FindOption const *pFindOpt) const;
+	void setStatusbarMessage(const std::wstring & msg, FindStatus status, const std::wstring& tooltipMsg = L"");
+	void setStatusbarMessageWithRegExprErr(ScintillaEditView* pEditView);
+	std::wstring getScopeInfoForStatusBar(FindOption const *pFindOpt) const;
 	Finder * createFinder();
 	bool removeFinder(Finder *finder2remove);
 	DIALOG_TYPE getCurrentStatus() {return _currentStatus;};
+	Finder* getFinderFrom(HWND hwnd);
+	int regexBackwardMsgBox();
+	const wchar_t* setSearchTextWithSettings();
 
 protected :
-	void resizeDialogElements(LONG newWidth);
+	void resizeDialogElements();
 	intptr_t CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam) override;
 	static WNDPROC originalFinderProc;
 	static WNDPROC originalComboEditProc;
@@ -402,43 +433,31 @@ protected :
 	// Window procedure for the finder
 	static LRESULT FAR PASCAL finderProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 
-    void combo2ExtendedMode(int comboID);
+	void combo2ExtendedMode(int comboID);
 
-private :
-	RECT _initialWindowRect = {};
-	LONG _deltaWidth = 0;
-	LONG _initialClientWidth = 0;
+private:
+	SIZE _szMinDialog{};
+	SIZE _szBorder{};
+
 	LONG _lesssModeHeight = 0;
 
 	DIALOG_TYPE _currentStatus = DIALOG_TYPE::FIND_DLG;
-	RECT _findClosePos = {};
-	RECT _replaceClosePos = {};
-	RECT _findInFilesClosePos = {};
-	RECT _markClosePos = {};
 
-	RECT _countInSelFramePos = {};
-	RECT _replaceInSelFramePos = {};
-
-	RECT _countInSelCheckPos = {};
-	RECT _replaceInSelCheckPos = {};
-
-	RECT _collapseButtonPos = {};
-	RECT _uncollapseButtonPos = {};
-
-	ScintillaEditView **_ppEditView = nullptr;
+	ScintillaEditView** _ppEditView = nullptr;
 	Finder  *_pFinder = nullptr;
-	generic_string _findResTitle;
+	std::wstring _findResTitle;
 
 	std::vector<Finder*> _findersOfFinder{};
 
 	HWND _shiftTrickUpTip = nullptr;
 	HWND _2ButtonsTip = nullptr;
 	HWND _filterTip = nullptr;
+	HWND _dirFromActiveDocTip = nullptr;
 
 	bool _isRTL = false;
 
 	int _findAllResult = 0;
-	TCHAR _findAllResultStr[1024] = {'\0'};
+	wchar_t _findAllResultStr[1024] = {'\0'};
 
 	int _fileNameLenMax = 1024;
 	char *_uniFileName = nullptr;
@@ -448,22 +467,24 @@ private :
 	StatusBar _statusBar;
 	FindStatus _statusbarFindStatus;
 
-	generic_string _statusbarTooltipMsg;
+	std::wstring _statusbarTooltipMsg;
 	HWND _statusbarTooltipWnd = nullptr;
 	HICON _statusbarTooltipIcon = nullptr;
 	int _statusbarTooltipIconSize = 0;
 
-	HFONT _hMonospaceFont = nullptr;
+	HFONT _hComboBoxFont = nullptr;
 	HFONT _hLargerBolderFont = nullptr;
 	HFONT _hCourrierNewFont = nullptr;
 
 	std::map<int, bool> _controlEnableMap;
 
-	std::vector<int> _reduce2hide_find = { IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION, IDC_FINDALL_CURRENTFILE };
-	std::vector<int> _reduce2hide_findReplace = { IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION, IDREPLACEALL };
+	std::vector<int> _reduce2hide_find = { IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION, IDC_FINDALL_CURRENTFILE, IDCANCEL };
+	std::vector<int> _reduce2hide_findReplace = { IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION, IDREPLACEALL, IDCANCEL };
 	std::vector<int> _reduce2hide_fif = { IDD_FINDINFILES_FILTERS_STATIC, IDD_FINDINFILES_FILTERS_COMBO, IDCANCEL };
 	std::vector<int> _reduce2hide_fip = { IDD_FINDINFILES_FILTERS_STATIC, IDD_FINDINFILES_FILTERS_COMBO, IDCANCEL };
-	std::vector<int> _reduce2hide_mark = { IDC_MARKLINE_CHECK, IDC_PURGE_CHECK, IDC_IN_SELECTION_CHECK, IDC_COPY_MARKED_TEXT };
+	std::vector<int> _reduce2hide_mark = { IDC_MARKLINE_CHECK, IDC_PURGE_CHECK, IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION, IDC_COPY_MARKED_TEXT, IDCANCEL };
+
+	ControlInfoTip _maxLenOnSearchTip;
 
 	void enableFindDlgItem(int dlgItemID, bool isEnable = true);
 	void showFindDlgItem(int dlgItemID, bool isShow = true);
@@ -475,6 +496,7 @@ private :
 	void enableMarkAllControls(bool isEnable);
 	void enableMarkFunc();
 	void hideOrShowCtrl4reduceOrNormalMode(DIALOG_TYPE dlgT);
+	void calcAndSetCtrlsPos(DIALOG_TYPE dlgT, bool fromColBtn = false);
 
 	void setDefaultButton(int nID) {
 		SendMessage(_hSelf, DM_SETDEFID, nID, 0L);
@@ -493,8 +515,8 @@ private :
 	void updateCombos();
 	void updateCombo(int comboID);
 	void fillFindHistory();
-    void fillComboHistory(int id, const std::vector<generic_string> & strings);
-	int saveComboHistory(int id, int maxcount, std::vector<generic_string> & strings, bool saveEmpty);
+	void fillComboHistory(int id, const std::vector<std::wstring> & strings);
+	int saveComboHistory(int id, int maxcount, std::vector<std::wstring> & strings, bool saveEmpty);
 	static const int FR_OP_FIND = 1;
 	static const int FR_OP_REPLACE = 2;
 	static const int FR_OP_FIF = 4;
@@ -502,9 +524,9 @@ private :
 	static const int FR_OP_FIP = 16;
 	void saveInMacro(size_t cmd, int cmdType);
 	void drawItem(LPDRAWITEMSTRUCT lpDrawItemStruct);
-	bool replaceInFilesConfirmCheck(generic_string directory, generic_string fileTypes);
+	bool replaceInFilesConfirmCheck(const std::wstring& directory, const std::wstring& fileTypes);
 	bool replaceInProjectsConfirmCheck();
-	bool replaceInOpenDocsConfirmCheck(void);
+	bool replaceInOpenDocsConfirmCheck();
 
 	ContextMenu _swapPopupMenu;
 	enum SwapButtonStatus {swap, down, up} _swapButtonStatus = swap;
@@ -525,7 +547,7 @@ public :
 	void destroy() override;
 	void display(bool toShow = true) const override;
 
-	void setSearchText(const TCHAR* txt2find, bool) {
+	void setSearchText(const wchar_t* txt2find, bool) {
 		::SendDlgItemMessage(_hSelf, IDC_INCFINDTEXT, WM_SETTEXT, 0, reinterpret_cast<LPARAM>(txt2find));
 	};
 
@@ -559,7 +581,7 @@ public:
 	Progress(const Progress&) = delete;
 	const Progress& operator=(const Progress&) = delete;
 
-	HWND open(HWND hCallerWnd, const TCHAR* header = NULL);
+	HWND open(HWND hCallerWnd, const wchar_t* header = NULL);
 	void close();
 
 	bool isCancelled() const
@@ -569,17 +591,14 @@ public:
 		return false;
 	}
 
-	void setPercent(unsigned percent, const TCHAR* fileName, int nbHitsSoFar) const;
-	void setInfo(const TCHAR* info, int nbHitsSoFar = -1) const;
+	void setPercent(unsigned percent, const wchar_t* fileName, int nbHitsSoFar) const;
+	void setInfo(const wchar_t* info, int nbHitsSoFar = -1) const;
 
 private:
-	static const TCHAR cClassName[];
-	static const TCHAR cDefaultHeader[];
+	static const wchar_t cClassName[];
+	static const wchar_t cDefaultHeader[];
 	static const int cBackgroundColor;
-	static const int cPBwidth;
-	static const int cPBheight;
-	static const int cBTNwidth;
-	static const int cBTNheight;
+	static const SIZE _szClient;
 
 	static volatile LONG refCount;
 
@@ -589,10 +608,14 @@ private:
 	int thread();
 	int createProgressWindow();
 
+	RECT getDpiScaledWindowRect(UINT dpi) const;
+	void setCtrlsPos();
+	void setFont();
+
 	HINSTANCE _hInst = nullptr;
 	volatile HWND _hwnd = nullptr;
 	HWND _hCallerWnd = nullptr;
-	TCHAR _header[128] = {'\0'};
+	wchar_t _header[128] = {'\0'};
 	HANDLE _hThread = nullptr;
 	HANDLE _hActiveState = nullptr;
 	HWND _hPathText = nullptr;
@@ -601,5 +624,6 @@ private:
 	HWND _hPBar = nullptr;
 	HWND _hBtn = nullptr;
 	HFONT _hFont = nullptr;
-};
 
+	DPIManagerV2 _dpiManager;
+};

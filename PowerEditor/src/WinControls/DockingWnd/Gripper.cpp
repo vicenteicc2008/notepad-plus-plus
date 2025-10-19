@@ -84,7 +84,7 @@ void Gripper::startGrip(DockingCont* pCont, DockingManager* pDockMgr)
 
 	if (!_isRegistered)
 	{
-		WNDCLASS clz;
+		WNDCLASS clz{};
 
 		clz.style = 0;
 		clz.lpfnWndProc = staticWinProc;
@@ -108,7 +108,7 @@ void Gripper::startGrip(DockingCont* pCont, DockingManager* pDockMgr)
 	_hSelf = ::CreateWindowEx(
 					0,
 					MDLG_CLASS_NAME,
-					TEXT(""), 0,
+					L"", 0,
 					CW_USEDEFAULT, CW_USEDEFAULT,
 					CW_USEDEFAULT, CW_USEDEFAULT,
 					NULL,
@@ -179,7 +179,7 @@ LRESULT Gripper::runProc(UINT message, WPARAM wParam, LPARAM lParam)
 			POINT			ptBuf		= {0,0};
 
 			::GetCursorPos(&pt);
-			getMousePoints(&pt, &ptBuf);
+			getMousePoints(pt, ptBuf);
 
 			/* erase last drawn rectangle */
 			drawRectangle(NULL);
@@ -221,9 +221,9 @@ void Gripper::create()
     if (!hookMouse)
     {
         DWORD dwError = ::GetLastError();
-        TCHAR  str[128];
-        ::wsprintf(str, TEXT("GetLastError() returned %lu"), dwError);
-        ::MessageBox(NULL, str, TEXT("SetWindowsHookEx(MOUSE) failed on Gripper::create()"), MB_OK | MB_ICONERROR);
+        wchar_t  str[128];
+        ::wsprintf(str, L"GetLastError() returned %lu", dwError);
+        ::MessageBox(NULL, str, L"SetWindowsHookEx(MOUSE) failed on Gripper::create()", MB_OK | MB_ICONERROR);
     }
 
 	if (ver != WV_UNKNOWN && ver < WV_VISTA)
@@ -232,9 +232,9 @@ void Gripper::create()
 		if (!hookKeyboard)
 		{
 			DWORD dwError = ::GetLastError();
-			TCHAR  str[128];
-			::wsprintf(str, TEXT("GetLastError() returned %lu"), dwError);
-			::MessageBox(NULL, str, TEXT("SetWindowsHookEx(KEYBOARD) failed on Gripper::create()"), MB_OK | MB_ICONERROR);
+			wchar_t  str[128];
+			::wsprintf(str, L"GetLastError() returned %lu", dwError);
+			::MessageBox(NULL, str, L"SetWindowsHookEx(KEYBOARD) failed on Gripper::create()", MB_OK | MB_ICONERROR);
 		}
 	}
 //  Removed regarding W9x systems
@@ -243,7 +243,7 @@ void Gripper::create()
 	// calculate the mouse pt within dialog
 	::GetCursorPos(&pt);
 
-	// get tab informations
+	// get tab information
 	initTabInformation();
 
 	if (_pCont->isFloating() == true)
@@ -267,7 +267,7 @@ void Gripper::onMove()
 	POINT		ptBuf	= {0,0};
 
 	::GetCursorPos(&pt);
-	getMousePoints(&pt, &ptBuf);
+	getMousePoints(pt, ptBuf);
 
 	/* tab reordering only when tab was selected */
 	if (_startMovingFromTab == TRUE)
@@ -287,7 +287,7 @@ void Gripper::onButtonUp()
 	RECT			rcCorr		= {};
 
 	::GetCursorPos(&pt);
-	getMousePoints(&pt, &ptBuf);
+	getMousePoints(pt, ptBuf);
 
 	// do nothing, when old point is not valid
 	if (_bPtOldValid == FALSE)
@@ -473,8 +473,8 @@ void Gripper::doTabReordering(POINT pt)
 
 #if 0
 	extern HWND g_hMainWnd;
-	TCHAR str[128];
-	wsprintf(str, TEXT("Size: %i"), vCont.size());
+	wchar_t str[128];
+	wsprintf(str, L"Size: %i", vCont.size());
 	::SetWindowText(g_hMainWnd, str);
 #endif
 
@@ -594,6 +594,7 @@ void Gripper::drawRectangle(const POINT* pPt)
 		::PatBlt(hdcMem, rcOld.left  , rcOld.top  , rcOld.right  , rcOld.bottom  , PATINVERT);
 		::PatBlt(hdcMem, rcOld.left+3, rcOld.top+3, rcOld.right-6, rcOld.bottom-6, PATINVERT);
 	}
+
 	if (pPt != NULL)
 	{	// draw the new drag-rectangle
 		::PatBlt(hdcMem, rcNew.left  , rcNew.top  , rcNew.right  , rcNew.bottom  , PATINVERT);
@@ -623,10 +624,10 @@ void Gripper::drawRectangle(const POINT* pPt)
 }
 
 
-void Gripper::getMousePoints(POINT* pt, POINT* ptPrev)
+void Gripper::getMousePoints(const POINT& pt, POINT& ptPrev)
 {
-	*ptPrev	= _ptOld;
-	_ptOld	= *pt;
+	ptPrev	= _ptOld;
+	_ptOld	= pt;
 }
 
 
@@ -835,7 +836,7 @@ void Gripper::initTabInformation()
 	::SendMessage(_hTabSource, TCM_GETITEMRECT, _iItem, reinterpret_cast<LPARAM>(&_rcItem));
 
 	/* store item data */
-	static TCHAR	szText[64];
+	static wchar_t	szText[64];
 	_tcItem.mask		= TCIF_PARAM | TCIF_TEXT;
 	_tcItem.pszText		= szText;
 	_tcItem.cchTextMax	= 64;

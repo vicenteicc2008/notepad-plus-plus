@@ -5,7 +5,7 @@ Translation note:
 2. All the comments are for explanation, they are not for translation.
 -->
 <NotepadPlus>
-	<Native-Langue name="Portuguese Portugal" filename="portuguese.xml" version="8.5.3">
+	<Native-Langue name="Portuguese Portugal" filename="portuguese.xml" version="8.8.1">
 		<Menu>
 			<Main>
 				<!-- Main Menu Entries -->
@@ -29,7 +29,7 @@ Translation note:
 					<Item subMenuId="file-closeMore" name="Fechar vários documentos"/>
 					<Item subMenuId="file-recentFiles" name="Ficheiros recentes"/>
 					<Item subMenuId="edit-insert" name="Inserir"/>
-					<Item subMenuId="edit-copyToClipboard" name="Copiar p/ a área de transferência"/>
+					<Item subMenuId="edit-copyToClipboard" name="Copiar para área de transferência"/>
 					<Item subMenuId="edit-indent" name="Indentação"/>
 					<Item subMenuId="edit-convertCaseTo" name="Converter letra para"/>
 					<Item subMenuId="edit-lineOperations" name="Operações de linha"/>
@@ -39,6 +39,9 @@ Translation note:
 					<Item subMenuId="edit-blankOperations" name="Operação em branco"/>
 					<Item subMenuId="edit-pasteSpecial" name="Colar especial"/>
 					<Item subMenuId="edit-onSelection" name="Na seleção"/>
+					<Item subMenuId="edit-multiSelectALL" name="Multisseleção TUDO"/>
+					<Item subMenuId="edit-multiSelectNext" name="Multisseleção seguinte"/>
+					<Item subMenuId="search-changeHistory" name="Histórico de alterações"/>
 					<Item subMenuId="search-markAll" name="Marcar tudo"/>
 					<Item subMenuId="search-markOne" name="Marcar uma"/>
 					<Item subMenuId="search-unmarkAll" name="Desmarcar tudo"/>
@@ -47,7 +50,7 @@ Translation note:
 					<Item subMenuId="search-copyStyledText" name="Copiar texto com estilo"/>
 					<Item subMenuId="search-bookmark" name="Marcador"/>
 					<Item subMenuId="view-currentFileIn" name="Ver ficheiro atual em"/>
-					<Item subMenuId="view-showSymbol" name="Mostrar símbolo"/>
+					<Item subMenuId="view-showSymbol" name="Mostrar símbolos"/>
 					<Item subMenuId="view-zoom" name="Zoom"/>
 					<Item subMenuId="view-moveCloneDocument" name="Mover/Clonar documento atual"/>
 					<Item subMenuId="view-tab" name="Separador"/>
@@ -74,7 +77,9 @@ Translation note:
 					<Item subMenuId="language-userDefinedLanguage" name="Linguagem do utilizador"/>
 					<Item subMenuId="settings-import" name="Importar"/>
 					<Item subMenuId="tools-md5" name="MD5"/>
+					<Item subMenuId="tools-sha1" name="SHA-1"/>
 					<Item subMenuId="tools-sha256" name="SHA-256"/>
+					<Item subMenuId="tools-sha512" name="SHA-512"/>
 					<Item subMenuId="window-sortby" name="Ordenar por"/>
 				</SubEntries>
 
@@ -87,10 +92,11 @@ Translation note:
 					<Item id="41025" name="Pasta como área de trabalho"/>
 					<Item id="41003" name="Fe&amp;char"/>
 					<Item id="41004" name="F&amp;echar tudo"/>
-					<Item id="41005" name="Fechar TUDO exceto documento atual"/>
-					<Item id="41009" name="Fechar TUDO à esquerda"/>
-					<Item id="41018" name="Fechar TUDO à direita"/>
-					<Item id="41024" name="Fechar TUDO inalterado"/>
+					<Item id="41005" name="Fechar tudo EXCETO documento atual"/>
+					<Item id="41026" name="Fechar tudo EXCETO documentos afixados"/>
+					<Item id="41009" name="Fechar tudo à esquerda"/>
+					<Item id="41018" name="Fechar tudo à direita"/>
+					<Item id="41024" name="Fechar tudo inalterado"/>
 					<Item id="41006" name="&amp;Guardar"/>
 					<Item id="41007" name="Guardar tudo"/>
 					<Item id="41008" name="Guardar &amp;como..."/>
@@ -102,7 +108,7 @@ Translation note:
 					<Item id="41014" name="Recarregar do disco"/>
 					<Item id="41015" name="Guardar uma cópia como..."/>
 					<Item id="41016" name="Mover para a reciclagem"/>
-					<Item id="41017" name="Renomear..."/>
+					<Item id="41017" name="Mudar o nome..."/>
 					<Item id="41021" name="Restaurar ficheiro fechado recentemente"/>
 					<Item id="41022" name="Abrir pasta como área de trabalho..."/>
 					<Item id="41023" name="Abrir no visualizador predefinido"/>
@@ -127,16 +133,18 @@ Translation note:
 					<Item id="42013" name="Unir linhas"/>
 					<Item id="42014" name="Mover a linha atual para cima"/>
 					<Item id="42015" name="Mover a linha atual para baixo"/>
-					<Item id="42059" name="Ordenar linhas pela ordem ascendente"/>
-					<Item id="42060" name="Ordenar linhas pela ordem descendente"/>
-					<Item id="42080" name="Ordenar linhas pela ordem asc. ignorando M/m"/>
-					<Item id="42081" name="Ordenar linhas pela ordem des. ignorando M/m"/>
-					<Item id="42061" name="Ordenar linhas como inteiras ascendente"/>
-					<Item id="42062" name="Ordenar linhas como inteiras descendente"/>
-					<Item id="42063" name="Ordenar linhas como decimais (vírgula) ascendente"/>
-					<Item id="42064" name="Ordenar linhas como decimais (vírgula) descendente"/>
-					<Item id="42065" name="Ordenar linhas como decimais (ponto) ascendente"/>
-					<Item id="42066" name="Ordenar linhas como decimais (ponto) descendente"/>
+					<Item id="42059" name="Ordenar linhas por ordem lexicográfica ascendente"/>
+					<Item id="42060" name="Ordenar linhas por ordem lexicográfica descendente"/>
+					<Item id="42080" name="Ordenar linhas por ordem lexicográfica ascendente (ignorar maiúsculas/minúsculas)"/>
+					<Item id="42081" name="Ordenar linhas por ordem lexicográfica descendente (ignorar maiúsculas/minúsculas)"/>
+					<Item id="42100" name="Ordenar linhas por ordem local ascendente"/>
+					<Item id="42101" name="Ordenar linhas por ordem local descendente"/>
+					<Item id="42061" name="Ordenar linhas por ordem numérica inteira ascendente"/>
+					<Item id="42062" name="Ordenar linhas por ordem numérica inteira descendente"/>
+					<Item id="42063" name="Ordenar linhas por ordem decimal (vírgula) ascendente"/>
+					<Item id="42064" name="Ordenar linhas por ordem decimal (vírgula) descendente"/>
+					<Item id="42065" name="Ordenar linhas por ordem decimal (ponto) ascendente"/>
+					<Item id="42066" name="Ordenar linhas por ordem decimal (ponto) descendente"/>
 					<Item id="42083" name="Reverter ordem das linhas"/>
 					<Item id="42078" name="Aleatorizar ordem das linhas"/>
 					<Item id="42016" name="MAIÚSCULA"/>
@@ -151,6 +159,16 @@ Translation note:
 					<Item id="42074" name="Abrir a pasta de conteúdo no Explorador"/>
 					<Item id="42075" name="Pesquisar na Internet"/>
 					<Item id="42076" name="Mudar motor de pesquisa..."/>
+					<Item id="42090" name="Ignorar maiúsculas/minúsculas e palavra inteira"/>
+					<Item id="42091" name="Corresponder apenas a maiúsculas/minúsculas"/>
+					<Item id="42092" name="Corresponder apenas a palavra inteira"/>
+					<Item id="42093" name="Corresponder a maiúsculas/minúsculas e palavra inteira"/>
+					<Item id="42094" name="Ignorar maiúsculas/minúsculas e palavra inteira"/>
+					<Item id="42095" name="Corresponder apenas a maiúsculas/minúsculas"/>
+					<Item id="42096" name="Corresponder apenas a palavra inteira"/>
+					<Item id="42097" name="Corresponder a maiúsculas/minúsculas e palavra inteira"/>
+					<Item id="42098" name="Anular a multisseleção mais recente"/>
+					<Item id="42099" name="Ignorar a atual e Ir para multisseleção seguinte"/>
 					<Item id="42018" name="&amp;Iniciar gravação"/>
 					<Item id="42019" name="&amp;Parar gravação"/>
 					<Item id="42021" name="&amp;Reproduzir"/>
@@ -174,18 +192,18 @@ Translation note:
 					<Item id="42037" name="Modo de coluna..."/>
 					<Item id="42034" name="Editor de coluna..."/>
 					<Item id="42051" name="Painel de carateres"/>
-					<Item id="42052" name="Hístórico da área de transferência"/>
+					<Item id="42052" name="Histórico da área de transferência"/>
 					<Item id="42025" name="Guardar a macro atualmente gravada"/>
 					<Item id="42026" name="Direção do texto - direita para a esquerda"/>
 					<Item id="42027" name="Direção do texto - esquerda para a direita"/>
-					<Item id="42028" name="Definir como apenas-leitura"/>
-					<Item id="42029" name="Copiar localização do ficheiro atual"/>
+					<Item id="42028" name="Só de leitura no Notepad++"/>
+					<Item id="42029" name="Copiar caminho do ficheiro atual"/>
 					<Item id="42030" name="Copiar nome do ficheiro atual"/>
-					<Item id="42031" name="Copiar localização do dir. atual"/>
+					<Item id="42031" name="Copiar caminho da pasta atual"/>
 					<Item id="42087" name="Copiar todos os nomes de ficheiros"/>
 					<Item id="42088" name="Copiar todas as localizações de ficheiros"/>
 					<Item id="42032" name="Executar macro várias vezes..."/>
-					<Item id="42033" name="Limpar símbolo apenas-leitura"/>
+					<Item id="42033" name="Atributo só de leitura no Windows"/>
 					<Item id="42035" name="Comentar bloco"/>
 					<Item id="42036" name="Descomentar bloco"/>
 					<Item id="42055" name="Remover linhas em branco"/>
@@ -207,48 +225,51 @@ Translation note:
 					<Item id="43051" name="Remover linhas não marcadas"/>
 					<Item id="43050" name="Inverter marcador"/>
 					<Item id="43052" name="Localizar carateres..."/>
-					<Item id="43053" name="Selecionar tudo entre as chavetas correspondidas"/>
+					<Item id="43053" name="Selecionar tudo entr&amp;e {} [] ou ()"/>
 					<Item id="43009" name="Ir para a chaveta correspondida"/>
 					<Item id="43010" name="Localizar anterior"/>
 					<Item id="43011" name="Pesquisa &amp;progressiva"/>
 					<Item id="43013" name="Localizar nos ficheiros"/>
 					<Item id="43014" name="Localizar seguinte (temporário)"/>
 					<Item id="43015" name="Localizar anterior (temporário)"/>
-					<Item id="43022" name="Usar 1º Estilo"/>
-					<Item id="43023" name="Limpar 1º Estilo"/>
-					<Item id="43024" name="Usar 2º Estilo"/>
-					<Item id="43025" name="Limpar 2º Estilo"/>
-					<Item id="43026" name="Usar 3º Estilo"/>
-					<Item id="43027" name="Limpar 3º Estilo"/>
-					<Item id="43028" name="Usar 4º Estilo"/>
-					<Item id="43029" name="Limpar 4º Estilo"/>
-					<Item id="43030" name="Usar 5º Estilo"/>
-					<Item id="43031" name="Limpar 5º Estilo"/>
+					<Item id="43022" name="Usar 1.º Estilo"/>
+					<Item id="43023" name="Limpar 1.º Estilo"/>
+					<Item id="43024" name="Usar 2.º Estilo"/>
+					<Item id="43025" name="Limpar 2.º Estilo"/>
+					<Item id="43026" name="Usar 3.º Estilo"/>
+					<Item id="43027" name="Limpar 3.º Estilo"/>
+					<Item id="43028" name="Usar 4.º Estilo"/>
+					<Item id="43029" name="Limpar 4.º Estilo"/>
+					<Item id="43030" name="Usar 5.º Estilo"/>
+					<Item id="43031" name="Limpar 5.º Estilo"/>
 					<Item id="43032" name="Limpar todos os estilos"/>
-					<Item id="43033" name="1º Estilo"/>
-					<Item id="43034" name="2º Estilo"/>
-					<Item id="43035" name="3º Estilo"/>
-					<Item id="43036" name="4º Estilo"/>
-					<Item id="43037" name="5º Estilo"/>
+					<Item id="43033" name="1.º Estilo"/>
+					<Item id="43034" name="2.º Estilo"/>
+					<Item id="43035" name="3.º Estilo"/>
+					<Item id="43036" name="4.º Estilo"/>
+					<Item id="43037" name="5.º Estilo"/>
 					<Item id="43038" name="Estilo da pesquisa"/>
-					<Item id="43039" name="1º Estilo"/>
-					<Item id="43040" name="2º Estilo"/>
-					<Item id="43041" name="3º Estilo"/>
-					<Item id="43042" name="4º Estilo"/>
-					<Item id="43043" name="5º Estilo"/>
+					<Item id="43039" name="1.º Estilo"/>
+					<Item id="43040" name="2.º Estilo"/>
+					<Item id="43041" name="3.º Estilo"/>
+					<Item id="43042" name="4.º Estilo"/>
+					<Item id="43043" name="5.º Estilo"/>
 					<Item id="43044" name="Estilo da pesquisa"/>
-					<Item id="43055" name="1º Estilo"/>
-					<Item id="43056" name="2º Estilo"/>
-					<Item id="43057" name="3º Estilo"/>
-					<Item id="43058" name="4º Estilo"/>
-					<Item id="43059" name="5º Estilo"/>
+					<Item id="43055" name="1.º Estilo"/>
+					<Item id="43056" name="2.º Estilo"/>
+					<Item id="43057" name="3.º Estilo"/>
+					<Item id="43058" name="4.º Estilo"/>
+					<Item id="43059" name="5.º Estilo"/>
 					<Item id="43060" name="Todos os estilos"/>
 					<Item id="43061" name="Estilo da pesquisa (marcado)"/>
-					<Item id="43062" name="Usar 1º Estilo"/>
-					<Item id="43063" name="Usar 2º Estilo"/>
-					<Item id="43064" name="Usar 3º Estilo"/>
-					<Item id="43065" name="Usar 4º Estilo"/>
-					<Item id="43066" name="Usar 5º Estilo"/>
+					<Item id="43062" name="Usar 1.º Estilo"/>
+					<Item id="43063" name="Usar 2.º Estilo"/>
+					<Item id="43064" name="Usar 3.º Estilo"/>
+					<Item id="43065" name="Usar 4.º Estilo"/>
+					<Item id="43066" name="Usar 5.º Estilo"/>
+					<Item id="43067" name="Ir para a alteração seguinte"/>
+					<Item id="43068" name="Ir para a alteração anterior"/>
+					<Item id="43069" name="Limpar histórico de alterações"/>
 					<Item id="43045" name="Janela de resultados da pesquisa"/>
 					<Item id="43046" name="Resultados da pesquisa - seguinte"/>
 					<Item id="43047" name="Resultados da pesquisa - anterior"/>
@@ -258,7 +279,7 @@ Translation note:
 					<Item id="43501" name="Fechar selecionado"/>
 					<Item id="43502" name="Fechar outros"/>
 					<Item id="43503" name="Copiar nomes selecionados"/>
-					<Item id="43504" name="Copiar nomes de localizações selecionadas"/>
+					<Item id="43504" name="Copiar nomes dos caminhos selecionados"/>
 					<Item id="44009" name="Anotação"/>
 					<Item id="44010" name="Fechar tudo"/>
 					<Item id="44011" name="Modo sem distração"/>
@@ -277,15 +298,17 @@ Translation note:
 					<Item id="44070" name="Lista de documentos"/>
 					<Item id="44084" name="Lista de funções"/>
 					<Item id="44085" name="Pasta como área de trabalho"/>
-					<Item id="44086" name="1º Separador"/>
-					<Item id="44087" name="2º Separador"/>
-					<Item id="44088" name="3º Separador"/>
-					<Item id="44089" name="4º Separador"/>
-					<Item id="44090" name="5º Separador"/>
-					<Item id="44091" name="6º Separador"/>
-					<Item id="44092" name="7º Separador"/>
-					<Item id="44093" name="8º Separador"/>
-					<Item id="44094" name="9º Separador"/>
+					<Item id="44086" name="1.º Separador"/>
+					<Item id="44087" name="2.º Separador"/>
+					<Item id="44088" name="3.º Separador"/>
+					<Item id="44089" name="4.º Separador"/>
+					<Item id="44090" name="5.º Separador"/>
+					<Item id="44091" name="6.º Separador"/>
+					<Item id="44092" name="7.º Separador"/>
+					<Item id="44093" name="8.º Separador"/>
+					<Item id="44094" name="9.º Separador"/>
+					<Item id="44116" name="Primeiro separador"/>
+					<Item id="44117" name="Último separador"/>
 					<Item id="44095" name="Separador seguinte"/>
 					<Item id="44096" name="Separador anterior"/>
 					<Item id="44097" name="Monitorização (tail -f)"/>
@@ -297,15 +320,15 @@ Translation note:
 					<Item id="44113" name="Aplicar cor 3"/>
 					<Item id="44114" name="Aplicar cor 4"/>
 					<Item id="44115" name="Aplicar cor 5"/>
-					<Item id="44130" name="Mostrar caracteres sem representação"/>
-					<Item id="44131" name="Mostrar caracteres de controlo &amp;e EOL do Unicode"/>
+					<Item id="44130" name="Mostrar carateres sem representação"/>
+					<Item id="44131" name="Mostrar carateres de controlo &amp;e EOL do Unicode"/>
 					<Item id="44032" name="Alternar para modo de ecrã inteiro"/>
 					<Item id="44033" name="Restaurar zoom predefinido"/>
 					<Item id="44034" name="Sempre no topo"/>
 					<Item id="44035" name="Sincronizar deslocamento vertical"/>
 					<Item id="44036" name="Sincronizar deslocamento horizontal"/>
 					<Item id="44041" name="Mostrar símbolo de moldar texto"/>
-					<Item id="44072" name="Focar noutra visão"/>
+					<Item id="44072" name="Focar noutra vista"/>
 					<Item id="44081" name="Painel do projeto 1"/>
 					<Item id="44082" name="Painel do projeto 2"/>
 					<Item id="44083" name="Painel do projeto 3"/>
@@ -328,14 +351,15 @@ Translation note:
 					<Item id="45057" name="OEM 865: Nórdico"/>
 					<Item id="45053" name="OEM 860: Português"/>
 					<Item id="45056" name="OEM 863: Francês"/>
-
 					<Item id="10001" name="Mudar para outra vista"/>
 					<Item id="10002" name="Clonar para outra vista"/>
 					<Item id="10003" name="Mover para a nova instância"/>
 					<Item id="10004" name="Abrir numa nova instância"/>
-
+					<Item id="10005" name="Mover para o início"/>
+					<Item id="10006" name="Mover para o fim"/>
 					<Item id="46001" name="Configurador de estilos..."/>
-					<Item id="46250" name="Defina a sua linguagem..."/>
+					<Item id="46016" name="Nenhum (Texto Normal)"/>
+					<Item id="46250" name="Selecione a sua linguagem..."/>
 					<Item id="46300" name="Abrir pasta de linguagem definida pelo utilizador..."/>
 					<Item id="46301" name="Coleção de linguagens definidas pelo utilizador Notepad++"/>
 					<Item id="46180" name="Definida pelo utilizador"/>
@@ -352,16 +376,22 @@ Translation note:
 					<Item id="48005" name="Importar plugin(s)..."/>
 					<Item id="48006" name="Importar tema(s)..."/>
 					<Item id="48018" name="Editar janela do menu de contexto"/>
-					<Item id="48009" name="Configurador de atalho(s)..."/>
+					<Item id="48009" name="Mapeador de atalho(s)..."/>
 					<Item id="48011" name="Preferências..."/>
 					<Item id="48014" name="Abrir pasta de plugins..."/>
-					<Item id="48015" name="Admin de plugins..."/>
+					<Item id="48015" name="Administrar plugins..."/>
 					<Item id="48501" name="Gerar..."/>
 					<Item id="48502" name="Gerar dos ficheiros..."/>
 					<Item id="48503" name="Gerar da seleção para a área de transferência"/>
 					<Item id="48504" name="Gerar..."/>
 					<Item id="48505" name="Gerar dos ficheiros..."/>
 					<Item id="48506" name="Gerar da seleção para a área de transferência"/>
+					<Item id="48507" name="Gerar..."/>
+					<Item id="48508" name="Gerar dos ficheiros..."/>
+					<Item id="48509" name="Gerar da seleção para a área de transferência"/>
+					<Item id="48510" name="Gerar..."/>
+					<Item id="48511" name="Gerar dos ficheiros..."/>
+					<Item id="48512" name="Gerar da seleção para a área de transferência"/>
 					<Item id="49000" name="&amp;Executar..."/>
 
 					<Item id="50000" name="Preenchimento da função"/>
@@ -370,7 +400,7 @@ Translation note:
 					<Item id="50010" name="Dica anterior dos parâmetros da função"/>
 					<Item id="50011" name="Dica seguinte dos parâmetros da função"/>
 					<Item id="50005" name="Alternar para gravação de macro"/>
-					<Item id="50006" name="Preenchimento da localização"/>
+					<Item id="50006" name="Preenchimento do caminho"/>
 					<Item id="44042" name="Ocultar linhas"/>
 					<Item id="42040" name="Abrir todos os ficheiros recentes"/>
 					<Item id="42041" name="Limpar a lista dos ficheiros recentes"/>
@@ -380,8 +410,8 @@ Translation note:
 					<Item id="11001" name="Janelas..."/>
 					<Item id="11002" name="Nome de A a Z"/>
 					<Item id="11003" name="Nome de Z a A"/>
-					<Item id="11004" name="Localização de A a Z"/>
-					<Item id="11005" name="Localização de Z a A"/>
+					<Item id="11004" name="Caminho de A a Z"/>
+					<Item id="11005" name="Caminho de Z a A"/>
 					<Item id="11006" name="Tipo de A a Z"/>
 					<Item id="11007" name="Tipo de Z a A"/>
 					<Item id="11008" name="Tamanho de menor a maior"/>
@@ -391,10 +421,12 @@ Translation note:
 			<TabBar>
 				<Item CMDID="41003" name="Fechar"/>
 				<Item CMDID="0" name="Fechar vários separadores"/>
-				<Item CMDID="41005" name="Fechar TUDO EXCETO este"/>
-				<Item CMDID="41009" name="Fechar TUDO à esquerda"/>
-				<Item CMDID="41018" name="Fechar TUDO à direita"/>
-				<Item CMDID="41024" name="Fechar TUDO inalterado"/>
+				<Item CMDID="41005" name="Fechar tudo EXCETO este"/>
+				<Item CMDID="41026" name="Fechar tudo EXCETO afixados"/>
+				<Item CMDID="41009" name="Fechar tudo à esquerda"/>
+				<Item CMDID="41018" name="Fechar tudo à direita"/>
+				<Item CMDID="41024" name="Fechar tudo inalterado"/>
+				<Item CMDID="44048" name="Afixar separador" alternativeName="Desafixar separador"/>
 				<Item CMDID="41006" name="Guardar"/>
 				<Item CMDID="41008" name="Guardar como..."/>
 				<Item CMDID="1" name="Abrir em"/>
@@ -402,17 +434,19 @@ Translation note:
 				<Item CMDID="41020" name="Abrir a pasta de conteúdo na Linha de comandos"/>
 				<Item CMDID="41025" name="Abrir a pasta de conteúdo como Área de trabalho"/>
 				<Item CMDID="41023" name="Abrir no visualizador predefinido"/>
-				<Item CMDID="41017" name="Renomear..."/>
+				<Item CMDID="41017" name="Mudar o nome..."/>
 				<Item CMDID="41016" name="Mover para a Reciclagem"/>
 				<Item CMDID="41014" name="Recarregar"/>
 				<Item CMDID="41010" name="Imprimir..."/>
-				<Item CMDID="42028" name="Apenas-leitura"/>
-				<Item CMDID="42033" name="Limpar símbolo apenas-leitura"/>
+				<Item CMDID="42028" name="Só de leitura"/>
+				<Item CMDID="42033" name="Atributo só de leitura no Windows"/>
 				<Item CMDID="2" name="Copiar para a área de transferência"/>
-				<Item CMDID="42029" name="Copiar caminho completo do ficheiro"/>
+				<Item CMDID="42029" name="Copiar caminho do ficheiro atual"/>
 				<Item CMDID="42030" name="Copiar nome do ficheiro"/>
-				<Item CMDID="42031" name="Copiar caminho do diretório atual"/>
+				<Item CMDID="42031" name="Copiar caminho da pasta atual"/>
 				<Item CMDID="3" name="Mover documento"/>
+				<Item CMDID="10005" name="Mover para o início"/>
+				<Item CMDID="10006" name="Mover para o fim"/>
 				<Item CMDID="10001" name="Mover para outra visualização"/>
 				<Item CMDID="10002" name="Clonar para outra visualização"/>
 				<Item CMDID="10003" name="Mover para nova instância"/>
@@ -438,18 +472,18 @@ Translation note:
 		<Dialog>
 			<Find title="" titleFind="Localizar" titleReplace="Substituir" titleFindInFiles="Localizar nos ficheiros" titleFindInProjects="Localizar nos projetos" titleMark="Marcar">
 				<Item id="1" name="Localizar seguinte"/>
-				<Item id="1722" name="Direção para trás"/>
+				<Item id="1722" name="&amp;Sentido inverso"/>
 				<Item id="2" name="Fechar"/>
-				<Item id="1620" name="Localizar o quê?"/>
-				<Item id="1603" name="Corresponder à &amp;palavra completa"/>
-				<Item id="1604" name="Corresponder &amp;MAI/MIN"/>
+				<Item id="1620" name="Localizar:"/>
+				<Item id="1603" name="Corresponder a &amp;palavra inteira"/>
+				<Item id="1604" name="Corresponder a &amp;maiúsculas/minúsculas"/>
 				<Item id="1605" name="&amp;Expressão regular "/>
 				<Item id="1606" name="&amp;Voltar ao início"/>
 				<Item id="1614" name="Contar"/>
 				<Item id="1615" name="Localizar tudo"/>
 				<Item id="1616" name="Marcar linha"/>
 				<Item id="1618" name="Limpar para cada pesquisa"/>
-				<Item id="1611" name="Subs&amp;tituir com:"/>
+				<Item id="1611" name="Subs&amp;tituir por:"/>
 				<Item id="1608" name="&amp;Substituir"/>
 				<Item id="1609" name="Substituir &amp;tudo"/>
 				<Item id="1687" name="Ao deixar a janela"/>
@@ -465,16 +499,15 @@ Translation note:
 				<Item id="1659" name="Nas pastas ocultas"/>
 				<Item id="1624" name="Modo de pesquisa"/>
 				<Item id="1625" name="&amp;Normal"/>
-				<Item id="1626" name="Estendido (\n, \r, \t, \0, \x...)"/>
+				<Item id="1626" name="&amp;Avançada (\n, \r, \t, \0, \x...)"/>
 				<Item id="1660" name="Substituir nos ficheiros"/>
 				<Item id="1665" name="Substituir em projetos"/>
-				<Item id="1661" name="Seguir documento atual"/>
 				<Item id="1662" name="Painel do projeto 1"/>
 				<Item id="1663" name="Painel do projeto 2"/>
 				<Item id="1664" name="Painel do projeto 3"/>
 				<Item id="1641" name="Localizar tudo no documento atual"/>
 				<Item id="1686" name="Transparência"/>
-				<Item id="1703" name="&amp;. Corresponde EOL"/>
+				<Item id="1703" name="&amp;. para nova linha"/>
 				<Item id="1721" name="▲"/>
 				<Item id="1723" name="▼ Localizar seguinte"/>
 				<Item id="1725" name="Copiar texto marcado"/>
@@ -486,15 +519,15 @@ Translation note:
 			</Find>
 
 			<IncrementalFind title="">
-				<Item id="1681" name="Localizar"/>
-				<Item id="1685" name="Letra correspondente"/>
-				<Item id="1690" name="Destacar tudo"/>
+				<Item id="1681" name="Localizar:"/>
+				<Item id="1685" name="&amp;Correspondência de maiúsculas"/>
+				<Item id="1690" name="&amp;Destacar tudo"/>
 			</IncrementalFind>
 
-			<FindCharsInRange title="Localizar caracteres no alcance...">
+			<FindCharsInRange title="Localizar carateres no alcance...">
 				<Item id="2" name="&amp;Fechar"/>
-				<Item id="2901" name="Caracteres &amp;Não-ASCII (128–255)"/>
-				<Item id="2902" name="Caracteres &amp;ASCII (0–127)"/>
+				<Item id="2901" name="Carateres &amp;Não-ASCII (128–255)"/>
+				<Item id="2902" name="Carateres &amp;ASCII (0–127)"/>
 				<Item id="2903" name="Alcance &amp;personalizado (0–255):"/>
 				<Item id="2906" name="&amp;Cima"/>
 				<Item id="2907" name="&amp;Baixo"/>
@@ -508,9 +541,9 @@ Translation note:
 				<Item id="2008" name="Posição"/>
 				<Item id="1" name="&amp;Ir"/>
 				<Item id="2" name="Sair"/>
-				<Item id="2004" name="Está aqui:"/>
-				<Item id="2005" name="Deseja ir para:"/>
-				<Item id="2006" name="Não pode ir além de:"/>
+				<Item id="2004" name="Está na linha/posição:"/>
+				<Item id="2005" name="Ir para linha/posição:"/>
+				<Item id="2006" name="Última linha/posição disponível:"/>
 			</GoToLine>
 
 			<Run title="Executar...">
@@ -544,6 +577,29 @@ Translation note:
 				<Item id="2" name="&amp;Fechar"/>
 			</SHA256FromTextDlg>
 
+			<SHA1FromFilesDlg title="Gerar resumo SHA-1 de ficheiros">
+				<Item id="1922" name="Escolher ficheiros para &amp;gerar SHA-1..."/>
+				<Item id="1924" name="Co&amp;piar p/ a área de transferência"/>
+				<Item id="2" name="&amp;Fechar"/>
+			</SHA1FromFilesDlg>
+
+			<SHA1FromTextDlg title="Gerar resumo SHA-1">
+				<Item id="1932" name="Tratar cada linha como uma frase &amp;separada"/>
+				<Item id="1934" name="Co&amp;piar p/ a área de transferência"/>
+				<Item id="2" name="&amp;Fechar"/>
+			</SHA1FromTextDlg>
+
+			<SHA512FromFilesDlg title="Gerar resumo SHA-512 de ficheiros">
+				<Item id="1922" name="Escolher ficheiros para &amp;gerar SHA-512..."/>
+				<Item id="1924" name="Co&amp;piar p/ a área de transferência"/>
+				<Item id="2" name="&amp;Fechar"/>
+			</SHA512FromFilesDlg>
+
+			<SHA512FromTextDlg title="Gerar resumo SHA-512">
+				<Item id="1932" name="Tratar cada linha como uma frase &amp;separada"/>
+				<Item id="1934" name="Co&amp;piar p/ a área de transferência"/>
+				<Item id="2" name="&amp;Fechar"/>
+			</SHA512FromTextDlg>
 			<PluginsAdminDlg title="Admin de plugins" titleAvailable="Disponível" titleUpdates="Atualizações" titleInstalled="Instalado" titleIncompatible="Incompatível">
 				<ColumnPlugin name="Plugin"/>
 				<ColumnVersion name="Versão"/>
@@ -578,14 +634,16 @@ Translation note:
 					<Item id="2219" name="Palavras-chave predefinidas"/>
 					<Item id="2221" name="Palavras-chave do utilizador"/>
 					<Item id="2225" name="Linguagem:"/>
-					<Item id="2226" name="Ativar cor do primeiro plano global"/>
-					<Item id="2227" name="Ativar cor do fundo global"/>
-					<Item id="2228" name="Ativar tipo de letra global"/>
-					<Item id="2229" name="Ativar tamanho do tipo de letra global"/>
-					<Item id="2230" name="Ativar estilo do tipo de letra global"/>
-					<Item id="2231" name="Ativar estilo do tipo de letra Itálico global"/>
-					<Item id="2232" name="Ativar estilo do tipo de letra sublinhada global"/>
-					<Item id="2234" name="Ir para as definições"/>
+					<Item id="2226" name="Forçar cor de primeiro plano para todos os estilos"/>
+					<Item id="2227" name="Forçar cor de plano de fundo para todos os estilos"/>
+					<Item id="2228" name="Forçar tipo de letra para todos os estilos"/>
+					<Item id="2229" name="Forçar tamanho de tipo de letra para todos os estilos"/>
+					<Item id="2230" name="Forçar tipo de letra em negrito para todos os estilos"/>
+					<Item id="2231" name="Forçar tipo de letra em itálico para todos os estilos"/>
+					<Item id="2232" name="Forçar tipo de letra sublinhada para todos os estilos"/>
+					<Item id="2234" name="Ir para definições"/>
+					<!-- Don't translate "&quot;Global override&quot; -->
+					<Item id="2235" name="O que é Global override?"/>
 				</SubDialog>
 			</StyleConfig>
 
@@ -606,17 +664,7 @@ Translation note:
 				<ScintillaCommandsTab name="Comandos de Scintilla"/>
 				<ConflictInfoOk name="Sem conflito de atalhos para este item."/>
 				<ConflictInfoEditing name="Sem conflitos . . ."/>
-				<WindowCategory name="Janela"/>
-				<FileCategory name="Ficheiro"/>
-				<EditCategory name="Editar"/>
-				<SearchCategory name="Procurar"/>
-				<ViewCategory name="Visualização"/>
-				<FormatCategory name="Formato"/>
-				<LangCategory name="Linguagem"/>
 				<AboutCategory name="Acerca"/>
-				<SettingCategory name="Configuração"/>
-				<ToolCategory name="Ferramenta"/>
-				<ExecuteCategory name="Executar"/>
 				<ModifyContextMenu name="Modificar"/>
 				<DeleteContextMenu name="Eliminar"/>
 				<ClearContextMenu name="Limpar"/>
@@ -627,39 +675,39 @@ Translation note:
 					<Item id="45001" name="EOL conversão para Windows (CR LF)"/>
 					<Item id="45002" name="EOL conversão para Unix (LF)"/>
 					<Item id="45003" name="EOL conversão para Macintosh (CR)"/>
-					<Item id="43022" name="Marcar tudo usando o 1º Estilo"/>
-					<Item id="43024" name="Marcar tudo usando o 2º Estilo"/>
-					<Item id="43026" name="Marcar tudo usando o 3º Estilo"/>
-					<Item id="43028" name="Marcar tudo usando o 4º Estilo"/>
-					<Item id="43030" name="Marcar tudo usando o 5º Estilo"/>
-					<Item id="43062" name="Marcar um usando o 1º Estilo"/>
-					<Item id="43063" name="Marcar um usando o 2º Estilo"/>
-					<Item id="43064" name="Marcar um usando o 3º Estilo"/>
-					<Item id="43065" name="Marcar um usando o 4º Estilo"/>
-					<Item id="43066" name="Marcar um usando o 5º Estilo"/>
-					<Item id="43023" name="Limpar marcações usando o 1º Estilo"/>
-					<Item id="43025" name="Limpar marcações usando o 2º Estilo"/>
-					<Item id="43027" name="Limpar marcações usando o 3º Estilo"/>
-					<Item id="43029" name="Limpar marcações usando o 4º Estilo"/>
-					<Item id="43031" name="Limpar marcações usando o 5º Estilo"/>
-					<Item id="43032" name="Limpar marcações usando qualquer estilo"/>
-					<Item id="43033" name="Marca anterior usando o 1º Estilo"/>
-					<Item id="43034" name="Marca anterior usando o 2º Estilo"/>
-					<Item id="43035" name="Marca anterior usando o 3º Estilo"/>
-					<Item id="43036" name="Marca anterior usando o 4º Estilo"/>
-					<Item id="43037" name="Marca anterior usando o 5º Estilo"/>
+					<Item id="43022" name="Marcar tudo utilizando o 1.º Estilo"/>
+					<Item id="43024" name="Marcar tudo utilizando o 2.º Estilo"/>
+					<Item id="43026" name="Marcar tudo utilizando o 3.º Estilo"/>
+					<Item id="43028" name="Marcar tudo utilizando o 4.º Estilo"/>
+					<Item id="43030" name="Marcar tudo utilizando o 5.º Estilo"/>
+					<Item id="43062" name="Marcar um utilizando o 1.º Estilo"/>
+					<Item id="43063" name="Marcar um utilizando o 2.º Estilo"/>
+					<Item id="43064" name="Marcar um utilizando o 3.º Estilo"/>
+					<Item id="43065" name="Marcar um utilizando o 4.º Estilo"/>
+					<Item id="43066" name="Marcar um utilizando o 5.º Estilo"/>
+					<Item id="43023" name="Limpar marcações utilizando o 1.º Estilo"/>
+					<Item id="43025" name="Limpar marcações utilizando o 2.º Estilo"/>
+					<Item id="43027" name="Limpar marcações utilizando o 3.º Estilo"/>
+					<Item id="43029" name="Limpar marcações utilizando o 4.º Estilo"/>
+					<Item id="43031" name="Limpar marcações utilizando o 5.º Estilo"/>
+					<Item id="43032" name="Limpar marcações utilizando qualquer estilo"/>
+					<Item id="43033" name="Marca anterior utilizando o 1.º Estilo"/>
+					<Item id="43034" name="Marca anterior utilizando o 2.º Estilo"/>
+					<Item id="43035" name="Marca anterior utilizando o 3.º Estilo"/>
+					<Item id="43036" name="Marca anterior utilizando o 4.º Estilo"/>
+					<Item id="43037" name="Marca anterior utilizando o 5.º Estilo"/>
 					<Item id="43038" name="Marca anterior criada com marcação"/>
-					<Item id="43039" name="Marca seguinte usando o 1º Estilo"/>
-					<Item id="43040" name="Marca seguinte usando o 2º Estilo"/>
-					<Item id="43041" name="Marca seguinte usando o 3º Estilo"/>
-					<Item id="43042" name="Marca seguinte usando o 4º Estilo"/>
-					<Item id="43043" name="Marca seguinte usando o 5º Estilo"/>
+					<Item id="43039" name="Marca seguinte utilizando o 1.º Estilo"/>
+					<Item id="43040" name="Marca seguinte utilizando o 2.º Estilo"/>
+					<Item id="43041" name="Marca seguinte utilizando o 3.º Estilo"/>
+					<Item id="43042" name="Marca seguinte utilizando o 4.º Estilo"/>
+					<Item id="43043" name="Marca seguinte utilizando o 5.º Estilo"/>
 					<Item id="43044" name="Marca seguinte criada com marcação"/>
-					<Item id="43055" name="Copiar texto estilizado - 1º Estilo"/>
-					<Item id="43056" name="Copiar texto estilizado - 2º Estilo"/>
-					<Item id="43057" name="Copiar texto estilizado - 3º Estilo"/>
-					<Item id="43058" name="Copiar texto estilizado - 4º Estilo"/>
-					<Item id="43059" name="Copiar texto estilizado - 5º Estilo"/>
+					<Item id="43055" name="Copiar texto estilizado - 1.º Estilo"/>
+					<Item id="43056" name="Copiar texto estilizado - 2.º Estilo"/>
+					<Item id="43057" name="Copiar texto estilizado - 3.º Estilo"/>
+					<Item id="43058" name="Copiar texto estilizado - 4.º Estilo"/>
+					<Item id="43059" name="Copiar texto estilizado - 5.º Estilo"/>
 					<Item id="43060" name="Copiar texto estilizado - todos os estilos"/>
 					<Item id="43061" name="Copiar texto estilizado - localizar estilo (marcado)"/>
 					<Item id="44100" name="Ver ficheiro atual no Firefox"/>
@@ -706,8 +754,8 @@ Translation note:
 					<Item id="44115" name="Aplicar a cor do separador 5"/>
 					<Item id="11002" name="Ordenar por nome de A a Z"/>
 					<Item id="11003" name="Ordenar por nome de Z a A"/>
-					<Item id="11004" name="Ordenar por localização de A a Z"/>
-					<Item id="11005" name="Ordenar por localização de Z a A"/>
+					<Item id="11004" name="Ordenar por caminho de A a Z"/>
+					<Item id="11005" name="Ordenar por caminho de Z a A"/>
 					<Item id="11006" name="Ordenar por tipo de A a Z"/>
 					<Item id="11007" name="Ordenar por tipo de Z a A"/>
 					<Item id="11008" name="Ordenar por tamanho de menor a maior"/>
@@ -725,18 +773,18 @@ Translation note:
 				<Item id="5012" name="CONFLITO ENCONTRADO!"/>
 			</ShortcutMapperSubDialg>
 			<UserDefine title="Definido pelo utilizador">
-				<Item id="20001" name="Inic. rápida"/>
-				<Item id="20002" name="Renomear"/>
+				<Item id="20001" name="Afixar"/>
+				<Item id="20002" name="Mudar o nome"/>
 				<Item id="20003" name="Criar novo..."/>
 				<Item id="20004" name="Remover"/>
 				<Item id="20005" name="Guardar como..."/>
-				<Item id="20007" name="Linguagem: "/>
+				<Item id="20007" name="Linguagem do utilizador: "/>
 				<Item id="20009" name="Ext.:"/>
-				<Item id="20012" name="Ignorar MAI/MIN"/>
+				<Item id="20012" name="Ignorar maiúsculas/minúsculas"/>
 				<Item id="20011" name="Transparência"/>
 				<Item id="20015" name="Importar..."/>
 				<Item id="20016" name="Exportar..."/>
-				<Item id="20017" name="Remover Inic. rápida"/>
+				<Item id="20017" name="Desafixar"/>
 				<StylerDialog title="Janela do estilo">
 					<Item id="25030" name="Opções do tipo de letra:"/>
 					<Item id="25006" name="Cor do primeiro plano"/>
@@ -776,8 +824,8 @@ Translation note:
 				<Folder title="Pasta &amp;predefinida">
 					<Item id="21101" name="Estilo predefinido"/>
 					<Item id="21102" name="Estilizar"/>
+					<Item id="21103" name="Ajuda online para linguagens definidas pelo utilizador"/>
 					<Item id="21105" name="Documentação:"/>
-					<Item id="21104" name="Site do doc. temporário:"/>
 					<Item id="21106" name="Dobrar compacto (também dobrar linhas sem dados)"/>
 					<Item id="21220" name="Dobrar no código estilo 1:"/>
 					<Item id="21224" name="Abrir:"/>
@@ -796,14 +844,14 @@ Translation note:
 					<Item id="21427" name="Estilizar"/>
 				</Folder>
 				<Keywords title="Listas das palavras-chave">
-					<Item id="22101" name="1º Grupo"/>
-					<Item id="22201" name="2º Grupo"/>
-					<Item id="22301" name="3º Grupo"/>
-					<Item id="22401" name="4º Grupo"/>
-					<Item id="22451" name="5º Grupo"/>
-					<Item id="22501" name="6º Grupo"/>
-					<Item id="22551" name="7º Grupo"/>
-					<Item id="22601" name="8º Grupo"/>
+					<Item id="22101" name="1.º Grupo"/>
+					<Item id="22201" name="2.º Grupo"/>
+					<Item id="22301" name="3.º Grupo"/>
+					<Item id="22401" name="4.º Grupo"/>
+					<Item id="22451" name="5.º Grupo"/>
+					<Item id="22501" name="6.º Grupo"/>
+					<Item id="22551" name="7.º Grupo"/>
+					<Item id="22601" name="8.º Grupo"/>
 					<Item id="22121" name="Modo prefixo"/>
 					<Item id="22221" name="Modo prefixo"/>
 					<Item id="22321" name="Modo prefixo"/>
@@ -850,7 +898,7 @@ Translation note:
 					<Item id="23246" name="Vírgula"/>
 					<Item id="23247" name="Ambos"/>
 				</Comment>
-				<Operator title="Operadores">
+				<Operator title="Operadores e delimitadores">
 					<Item id="24101" name="Operadores ativados:"/>
 					<Item id="24113" name="Estilizar"/>
 					<Item id="24116" name="Operadores 1"/>
@@ -900,45 +948,64 @@ Translation note:
 			<Preference title="Preferências">
 				<Item id="6001" name="Fechar"/>
 				<Global title="Geral">
-					<Item id="6101" name="Barra de ferramentas"/>
+				    <Item id="6123" name="Idioma"/>
+				    <Item id="6131" name="Menu"/>
+				    <Item id="6122" name="Ocultar menu (Alt ou F10 para alternar)"/>
+				    <Item id="6132" name="Ocultar atalhos ＋ ▼ ✕ (necessário reiniciar)"/>
+				    <Item id="6133" name="Barra de estado"/>
+				    <Item id="6134" name="Ocultar"/>
+				</Global>
+				
+				<Toolbar title="Barra de ferramentas">	
 					<Item id="6102" name="Ocultar"/>
 					<Item id="6103" name="Ícones sem preenchimento: pequenos"/>
 					<Item id="6104" name="Ícones sem preenchimento: grandes"/>
 					<Item id="6129" name="Ícones com preenchimento: pequenos"/>
 					<Item id="6130" name="Ícones com preenchimento: grandes"/>
 					<Item id="6105" name="Ícones predefinidos: pequenos"/>
-
-					<Item id="6106" name="Barra do separador"/>
+					<Item id="6011" name="Coloração"/>
+					<Item id="6012" name="Completa"/>
+					<Item id="6013" name="Parcial"/>
+					<Item id="6014" name="Escolha de cor"/>
+					<Item id="6015" name="Predefinida"/>
+					<Item id="6016" name="Vermelho"/>
+					<Item id="6017" name="Verde"/>
+					<Item id="6018" name="Azul"/>
+					<Item id="6019" name="Roxo"/>
+					<Item id="6020" name="Ciano"/>
+					<Item id="6021" name="Azeitona"/>
+					<Item id="6022" name="Amarelo"/>
+					<Item id="6023" name="Realce do sistema"/>
+					<Item id="6024" name="Personalizada"/>
+				</Toolbar>
+					
+				<Tabbar title="Barra de separadores">
 					<Item id="6107" name="Reduzir"/>
 					<Item id="6108" name="Bloquear (sem arrastar e largar)"/>
 					<Item id="6109" name="Escurecer separadores inativos"/>
 					<Item id="6110" name="Barra colorida no separador ativo"/>
-					<Item id="6112" name="Botão de fechar em cada separador"/>
+					<Item id="6111" name="Mostrar botões nos separadores inativos"/>
+					<Item id="6112" name="Mostrar o botão de fechar"/>
 					<Item id="6113" name="Clique duplo para fechar documento"/>
+					<Item id="6115" name="Ativar a funcionalidade de fixar separador"/>
+					<Item id="6135" name="Mostrar apenas o botão afixado"/>
 					<Item id="6118" name="Ocultar"/>
 					<Item id="6119" name="Múltiplas linhas"/>
 					<Item id="6120" name="Vertical"/>
 					<Item id="6121" name="Sair ao fechar o último separador"/>
 					<Item id="6128" name="Ícones alternativos"/>
-
-					<Item id="6133" name="Barra de estado"/>
-					<Item id="6134" name="Ocultar"/>
-
-					<Item id="6131" name="Menu"/>
-					<Item id="6122" name="Ocultar barra de menu (utilizar Alt ou F10 para alternar)"/>
-					<Item id="6132" name="Ocultar atalhos ＋ ▼ ✕ da barra de menu (é necessário reiniciar)"/>
+					<Item id="6125" name="Comportamento"/>
+					<Item id="6126" name="Aspeto visual"/>
+				</Tabbar>
 					
-					<Item id="6123" name="Idioma"/>
-				</Global>
-				<Scintillas title="Edição">
+				<Scintillas title="Edição 1">
 					<Item id="6216" name="Definições do cursor"/>
 					<Item id="6217" name="Largura:"/>
 					<Item id="6219" name="Cintilação:"/>
 					<Item id="6221" name="R"/><!-- Rápida -->
 					<Item id="6222" name="L"/><!-- Lenta -->
 					<Item id="6246" name="Tornar os comandos de dobrar/desdobrar do nível atual comutáveis"/>
-					<Item id="6225" name="Ativar (Ctrl+Clique do rato/seleção)"/>
-					<Item id="6227" name="Continuar linha"/>
+					<Item id="6227" name="Ajustar linha"/>
 					<Item id="6228" name="Predefinição"/>
 					<Item id="6229" name="Alinhada"/>
 					<Item id="6230" name="Indentar"/>
@@ -947,26 +1014,36 @@ Translation note:
 					<Item id="6236" name="Ativar deslizamento para além da última linha"/>
 					<Item id="6239" name="Manter seleção quando clicar com o botão direito do rato fora da seleção"/>
 					<Item id="6245" name="Ativar o espaço virtual"/>
+					<Item id="6214" name="Ativar Copiar/Cortar linha sem seleção"/>
+					<Item id="6225" name="Aplicar cor personalizada ao primeiro plano do texto selecionado"/>
 					<Item id="6651" name="Indicador da linha atual"/>
 					<Item id="6652" name="Nenhum"/>
 					<Item id="6653" name="Realçar fundo"/>
 					<Item id="6654" name="Contorno"/>
 					<Item id="6655" name="Espessura:"/>
-					<Item id="6247" name="EOL (CRLF)"/><!-- Don't translate "(CRLF)" -->
+				</Scintillas>
+
+				<Scintillas2 title="Edição 2">
+					<Item id="6521" name="Multiedição"/>
+					<Item id="6522" name="Ativar multiedição (Ctrl+Clique do rato/seleção)"/>
+					<Item id="6523" name="Ativar a seleção de colunas para multiedição"/>
+					<Item id="6247" name="Fim de linha (CRLF)"/><!-- Don't translate "(CRLF)" -->
 					<Item id="6248" name="Predefinição"/>
 					<Item id="6249" name="Texto simples"/>
 					<Item id="6250" name="Cor personalizada"/>
-					<Item id="6252" name="Caracteres sem representação"/>
+					<Item id="6252" name="Carateres não imprimíveis"/>
+					<Item id="6260" name="Aspeto"/>
 					<Item id="6254" name="Abreviatura"/>
 					<Item id="6255" name="Ponto de código"/>
 					<Item id="6256" name="Cor personalizada"/>
-					<Item id="6258" name="Aplicar a caracteres C0, C1 &amp;e EOL do Unicode"/>
-				</Scintillas>
+					<Item id="6258" name="Aplicar definições de Aspeto a carateres C0, C1 &amp;e Fim de linha do Unicode"/>
+					<Item id="6259" name="Impedir a introdução de carateres de controlo (código C0) no documento"/>
+				</Scintillas2>
 
-				<DarkMode title="Modo Escuro">
+				<DarkMode title="Modo escuro">
 					<Item id="7131" name="Modo claro"/>
 					<Item id="7132" name="Modo escuro"/>
-					<Item id="7133" name="Seguir o Windows"/>
+					<Item id="7133" name="Igual ao Windows"/>
 					<Item id="7102" name="Preto"/>
 					<Item id="7103" name="Vermelho"/>
 					<Item id="7104" name="Verde"/>
@@ -1003,11 +1080,11 @@ Translation note:
 					<Item id="6292" name="Largura dinâmica"/>
 					<Item id="6293" name="Largura constante"/>
 					<Item id="6207" name="Mostrar marcador"/>
-					<Item id="6223" name="Mostrar histórico de alterações"/>
+					<Item id="6295" name="Histórico de alterações"/>
+					<Item id="6223" name="Mostrar na margem"/>
+					<Item id="6296" name="Mostrar no texto"/>
 					<Item id="6211" name="Definições de limites verticais"/>
 					<Item id="6213" name="Modo de fundo"/>
-					<Item id="6237" name="Adicione o seu marcador de coluna, indicando a sua posição com um número decimal.
-Pode definir vários marcadores de coluna utilizando espaço branco para separar os diferentes números."/>
 					<Item id="6231" name="Largura da borda"/>
 					<Item id="6235" name="Sem limite"/>
 					<Item id="6208" name="Preenchimento"/>
@@ -1029,14 +1106,16 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="6410" name="UTF-16 Little Endian com BOM"/>
 					<Item id="6411" name="Linguagem predefinida:"/>
 					<Item id="6419" name="Novo documento"/>
-					<Item id="6420" name="Aplicar aos ficheiros abertos ANSI"/>
+					<Item id="6420" name="Aplicar a ficheiros ANSI abertos"/>
+					<Item id="6432" name="Abrir sempre um novo documento adicionalmente ao arranque"/>
+					<Item id="6433" name="Utilizar a primeira linha do documento como nome do separador sem título"/>
 				</NewDoc>
 
-				<DefaultDir title="Pasta Predefinida">
+				<DefaultDir title="Pasta predefinida">
 					<Item id="6413" name="Pasta Predefinida (Abrir/Guardar)"/>
 					<Item id="6414" name="Acompanhar o documento atual"/>
 					<Item id="6415" name="Lembrar a última pasta utilizada"/>
-					<Item id="6431" name="Abrir todos os ficheiros da pasta em vez de lançar a Pasta como área de trabalho ao largar a pasta"/>
+					<Item id="6431" name="Abrir todos os ficheiros da pasta em vez de abrir a Pasta como área de trabalho ao largar a pasta"/>
 				</DefaultDir>
 
 				<FileAssoc title="Associação de ficheiro">
@@ -1044,28 +1123,40 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="4009" name="Extensões suportadas:"/>
 					<Item id="4010" name="Extensões registadas:"/>
 				</FileAssoc>
+				
+
 				<Language title="Linguagem">
 					<Item id="6505" name="Itens disponíveis"/>
 					<Item id="6506" name="Itens desativados"/>
 					<Item id="6507" name="Compactar o menu da linguagem"/>
 					<Item id="6508" name="Menu da linguagem"/>
-					<Item id="6301" name="Definições das tabulações"/>
-					<Item id="6302" name="Substituir com espaço"/>
-					<Item id="6303" name="Tamanho do separador: "/>
-					<Item id="6510" name="Usar valor predefinido"/>
 					<Item id="6335" name="Tratar a barra invertida como caráter escape para SQL"/>
 				</Language>
 
-				<Highlighting title="Destacar">
-					<Item id="6351" name="Marcar tudo"/>
-					<Item id="6352" name="Letra correspondente"/>
+				<Indentation title="Identação">
+					<Item id="7161" name="Identação automática"/>
+					<Item id="7162" name="Nenhuma"/>
+					<Item id="7163" name="Básica"/>
+					<Item id="7164" name="Avançada"/>
+					<Item id="6301" name="Definições de indentação"/>
+					<Item id="6302" name="Caráter(es) de espaço"/>
+					<Item id="6303" name="Tamanho de indentação:"/>
+					<Item id="6310" name="Indentar utilizando:"/>
+					<Item id="6311" name="Caráter de tabulação"/>
+					<Item id="6510" name="Utilizar valor predefinido"/>
+					<Item id="6512" name="A tecla Backspace remove a identação em vez do espaço"/>
+				</Indentation>
+
+				<Highlighting title="Destaque">
+					<Item id="6351" name="Aplicar o estilo a todas as correspondências"/>
+					<Item id="6352" name="Corresponder a maiúsculas/minúsculas"/>
 					<Item id="6353" name="Corresponder apenas a palavra inteira"/>
 					<Item id="6333" name="Destaque inteligente"/>
 					<Item id="6326" name="Ativar"/>
 					<Item id="6354" name="Correspondente"/>
-					<Item id="6332" name="Letra correspondente"/>
+					<Item id="6332" name="Corresponder a maiúsculas/minúsculas"/>
 					<Item id="6338" name="Corresponder apenas a palavra inteira"/>
-					<Item id="6339" name="Usar as definições da janela Localizar"/>
+					<Item id="6339" name="Utilizar as definições da janela Localizar"/>
 					<Item id="6340" name="Destacar outra vista"/>
 					<Item id="6329" name="Etiquetas de correspondência em destaque"/>
 					<Item id="6327" name="Ativar"/>
@@ -1099,9 +1190,9 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="6722" name="Di&amp;reita"/>
 					<Item id="6723" name="&amp;Adicionar"/>
 					<ComboBox id="6724">
-						<Element name="Localização do nome completo do ficheiro"/>
+						<Element name="Caminho completo do nome do ficheiro"/>
 						<Element name="Nome do ficheiro"/>
-						<Element name="Diretório do ficheiro"/>
+						<Element name="Pasta do ficheiro"/>
 						<Element name="Página"/>
 						<Element name="Data e Hora (curto)"/>
 						<Element name="Data e Hora (longo)"/>
@@ -1112,45 +1203,47 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="6728" name="Cabeçalho e Rodapé"/>
 				</Print>
 
-				<Searching title="Pesquisar">
-					<Item id="6902" name="Usar letra monoespaçada na janela Localizar (é necessário reiniciar o Notepad ++)"/>
+				<Searching title="Pesquisa">
+					<Item id="6902" name="Usar letra monoespaçada na janela Localizar (é necessário reiniciar o Notepad++)"/>
 					<Item id="6903" name="A janela Localizar permanece aberta após a pesquisa que resulta na janela de resultados"/>
 					<Item id="6904" name="Confirmar o substituir tudo em todos os documentos abertos"/>
 					<Item id="6905" name="Substituir: não mover para a seguinte ocorrência"/>
-					<Item id="6906" name="Janela de resultado da pesquisa: mostrar apenas uma entrada por linha encontrada"/>
+					<Item id="6906" name="Janela de resultado da pesquisa: mostrar apenas uma entrada por linha encontrada se possível"/>
 					<Item id="6907" name="Quando a caixa de diálogo Localizar é invocada"/>
 					<Item id="6908" name="Preencher o campo Localizar com o texto selecionado"/>
 					<Item id="6909" name="Selecionar a palavra sob acento circunflexo quando nada selecionado"/>
+					<Item id="6910" name="Tamanho mínimo para Verificação automática &quot;Na seleção&quot;:"/>
+					<Item id="6913" name="Preencher o campo Localizar na pasta de ficheiros com base no documento ativo"/>
 				</Searching>
 
-				<RecentFilesHistory title="Histórico fic. recentes">
-					<Item id="6304" name="Histórico dos ficheiros recentes"/>
+				<RecentFilesHistory title="Histórico de ficheiros recentes">
+					<Item id="6304" name="Histórico de ficheiros recentes"/>
 					<Item id="6306" name="Número máximo de entradas:"/>
 					<Item id="6305" name="Não verificar ao iniciar"/>
 					<Item id="6429" name="Mostrar"/>
 					<Item id="6424" name="Sem submenu"/>
 					<Item id="6425" name="Só nome do ficheiro"/>
-					<Item id="6426" name="Localização completa nome ficheiro"/>
+					<Item id="6426" name="Caminho completo do nome do ficheiro"/>
 					<Item id="6427" name="Personalizar comprimento máximo:"/>
 				</RecentFilesHistory>
 
 				<Backup title="Cópia de segurança">
-					<Item id="6817" name="Captura de ecrã da sessão e cópia periódica"/>
-					<Item id="6818" name="Ativar a captura de ecrã da sessão e cópia periódica"/>
-					<Item id="6819" name="Efetuar cópia a cada"/>
+					<Item id="6817" name="Cópia de segurança periódica e de instantâneo da sessão"/>
+					<Item id="6818" name="Ativar cópia de segurança periódica e de instantâneo da sessão"/>
+					<Item id="6819" name="Acionar a cópia de segurança em caso de modificação a cada"/>
 					<Item id="6821" name="segundos"/>
-					<Item id="6822" name="Localização da cópia:"/>
+					<Item id="6822" name="Caminho para cópia:"/>
 					<Item id="6309" name="Lembrar a sessão atual para a próxima execução"/>
-					<Item id="6801" name="Cópia de segurança"/>
+					<Item id="6825" name="Lembrar ficheiros inacessíveis da sessão anterior"/>
+					<Item id="6801" name="Efetuar cópia de segurança ao guardar"/>
 					<Item id="6315" name="Nenhuma"/>
 					<Item id="6316" name="Cópia de segurança simples"/>
 					<Item id="6317" name="Cópia de segurança completa"/>
 					<Item id="6804" name="Personalizar pasta"/>
-					<Item id="6803" name="Pasta: "/>
+					<Item id="6803" name="Pasta:"/>
 				</Backup>
 
 				<AutoCompletion title="Preenchimento automático">
-					<Item id="6115" name="Indentação automática"/>
 					<Item id="6807" name="Preenchimento automático"/>
 					<Item id="6808" name="Ativar preenchimento automático"/>
 					<Item id="6809" name="Preencher função"/>
@@ -1173,25 +1266,25 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="6866" name="Par correspondente 3:"/>
 				</AutoCompletion>
 
-				<MultiInstance title="Multi-instância e Data">
-					<Item id="6151" name="Definições de multi-instância *"/>
+				<MultiInstance title="Múltiplas instâncias e data">
+					<Item id="6151" name="Definições de múltiplas instâncias *"/>
 					<Item id="6152" name="Abrir sessão numa nova instância (e guardar sessão automaticamente ao sair)"/>
-					<Item id="6153" name="Sempre no modo de multi-instância"/>
-					<Item id="6154" name="Predefinição (mono-instância)"/>
+					<Item id="6153" name="Sempre no modo de múltiplas instâncias"/>
+					<Item id="6154" name="Predefinição (instância única) ()"/>
 					<Item id="6155" name="* Deve reiniciar o Notepad++ depois de modificar estas definições"/>
 					<Item id="6171" name="Personalizar inserção de Data e Hora"/>
-					<Item id="6175" name="Inverter ordem predefenida de data e hora (formatos curto e longo)"/>
+					<Item id="6175" name="Inverter ordem predefinida de data e hora (formatos curto e longo)"/>
 					<Item id="6172" name="Formato personalizado:"/>
 					<Item id="6181" name="Estado do painel e [-nosession] *"/>
-					<Item id="6182" name="Lembrar o estado do painel (o painel está aberto) noutras instâncias (modo multi-instância) ou quando se usa o parâmetro de linha de comandos [-nosession]"/>
-					<Item id="6183" name="Histórico da Área de transferência"/>
+					<Item id="6182" name="Lembrar o estado do painel (o painel está aberto) noutras instâncias (modo múltiplas instâncias) ou quando se usa o parâmetro de linha de comandos [-nosession]"/>
+					<Item id="6183" name="Histórico de área de transferência"/>
 					<Item id="6184" name="Lista de documentos"/>
-					<Item id="6185" name="Painel de caracteres"/>
+					<Item id="6185" name="Painel de carateres"/>
 					<Item id="6186" name="Pasta como área de trabalho"/>
-					<Item id="6187" name="Painéis de Projeto"/>
+					<Item id="6187" name="Painéis de projeto"/>
 					<Item id="6188" name="Mapa de documentos"/>
 					<Item id="6189" name="Lista de funções"/>
-					<Item id="6190" name="Painéis de Plugins"/>
+					<Item id="6190" name="Painéis de plugins"/>
 				</MultiInstance>
 
 				<Delimiter title="Delimitador">
@@ -1199,8 +1292,8 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="6252" name="Abrir"/>
 					<Item id="6255" name="Fechar"/>
 					<Item id="6256" name="Permitir em várias linhas"/>
-					<Item id="6161" name="Lista de caracteres de palavras"/>
-					<Item id="6162" name="Usar a lista de caracteres de palavra predefinida como está"/>
+					<Item id="6161" name="Lista de carateres de palavras"/>
+					<Item id="6162" name="Utilizar a lista de carateres de palavra predefinida como está"/>
 					<Item id="6163" name="Adicione o seu caráter como parte da palavra
 (não o escolha a menos que saiba o que está a fazer)"/>
 				</Delimiter>
@@ -1209,18 +1302,19 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="7141" name="Restrição de ficheiros grandes"/>
 					<Item id="7143" name="Ativar restrição de ficheiros grandes (sem destaque de sintaxe)"/>
 					<Item id="7144" name="Definir tamanho de ficheiro grande:"/>
-					<Item id="7146" name="MB   (1 - 4096)"/>
+					<Item id="7146" name="MB   (1 - 2046)"/>
 					<Item id="7147" name="Permitir a coloração simétrica do delimitador"/>
 					<Item id="7148" name="Permitir preenchimento automático"/>
 					<Item id="7149" name="Permitir destaque inteligente"/>
 					<Item id="7150" name="Desativar Quebra de linha globalmente"/>
 					<Item id="7151" name="Permitir ligação URL clicável"/>
+					<Item id="7152" name="Suprimir o aviso ao abrir ficheiros com mais de 2GB"/>
 				</Performance>
 
-				<Cloud title="Nuvem e Ligação">
+				<Cloud title="Nuvem e ligação">
 					<Item id="6262" name="Definições na nuvem"/>
 					<Item id="6263" name="Sem nuvem"/>
-					<Item id="6267" name="Defina o caminho de localização na nuvem aqui:"/>
+					<Item id="6267" name="Selecione a localização da sua pasta na nuvem:"/>
 					<Item id="6318" name="Definições de ligações clicáveis"/>
 					<Item id="6319" name="Ativar"/>
 					<Item id="6320" name="Sem sublinhar"/>
@@ -1234,27 +1328,45 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 					<Item id="6273" name="Google"/>
 					<Item id="6274" name="Bing"/>
 					<Item id="6275" name="Yahoo!"/>
-					<Item id="6276" name="Defina aqui o seu motor de pesquisa:"/>
+					<Item id="6276" name="Selecione aqui o seu motor de pesquisa:"/>
 					<!-- Don't change anything after Example: -->
 					<Item id="6278" name="Exemplo: https://www.google.com/search?q=$(CURRENT_WORD)"/>
 				</SearchEngine>
 
 				<MISC title="Diversos">
 					<ComboBox id="6347">
-						<Element name="Ativar"/>
+						<Element name="Ativar para o ficheiro atual"/>
 						<Element name="Ativar para todos os ficheiros abertos"/>
 						<Element name="Desativar"/>
 					</ComboBox>
-					<Item id="6308" name="Minimizar para a área de notificação"/>
+					<ComboBox id="6307">
+						<Element name="Sem ação para"/>
+						<Element name="Minimizar para"/>
+						<Element name="Fechar para"/>
+						<Element name="Minimizar/Fechar para"/>
+					</ComboBox>
+					<ComboBox id="6362">
+						<Element name="GDI (mais compatível)"/>
+						<Element name="DirectWrite (predefinição)"/>
+						<Element name="DirectWrite (manter frames)"/>
+						<Element name="DirectWrite (desenhar para DC GDI)"/>
+						<Element name="DirectWrite (DirectX 11)"/>
+					</ComboBox>
+					<ComboBox id="6364">
+						<Element name="Desativar"/>
+						<Element name="Ativar no arranque do Notepad++"/>
+						<Element name="Ativar ao sair do Notepad++"/>
+					</ComboBox>
+					<Item id="6308" name="área de notificação"/>
+					<Item id="6363" name="modo de renderização"/>
 					<Item id="6312" name="Deteção automática do estado do ficheiro"/>
 					<Item id="6313" name="Atualizar em segundo plano"/>
 					<Item id="6325" name="Depois de atualizar, ir para a última linha"/>
 					<Item id="6322" name="Extensão do ficheiro da sessão:"/>
-					<Item id="6323" name="Ativar atualização Autom. do Notepad++"/>
-					<Item id="6324" name="Mudança de documento (Ctrl+TAB)"/>
-					<Item id="6331" name="Apenas mostrar o nome do ficheiro na barra do título"/>
+					<Item id="6323" name="Ativar atualização autom. do Notepad++"/>
+					<Item id="6324" name="Alternador de documento (Ctrl+TAB)"/>
+					<Item id="6331" name="Mostrar apenas o nome do ficheiro na barra do título"/>
 					<Item id="6334" name="Detetar automaticamente a codificação de caráter"/>
-					<Item id="6349" name="Usar DirectWrite (pode melhorar a renderização de caracteres especiais, é necessário reiniciar o Notepad ++)"/>
 					<Item id="6337" name="Extensão de ficheiro da área de trabalho:"/>
 					<Item id="6114" name="Ativar"/>
 					<Item id="6117" name="Ativar comportamento MRU"/>
@@ -1266,8 +1378,8 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 				</MISC>
 			</Preference>
 			<MultiMacro title="Executar uma macro várias vezes">
-				<Item id="1" name="Executar"/>
-				<Item id="2" name="Cancelar"/>
+				<Item id="1" name="Executa&amp;r"/>
+				<Item id="2" name="&amp;Cancelar"/>
 				<Item id="8006" name="Macro a executar"/>
 				<Item id="8001" name="Executar"/>
 				<Item id="8005" name="vez(es)"/>
@@ -1303,14 +1415,14 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 			<FindInFinder title="Localizar em resultados de pesquisa">
 				<Item id="1" name="Localizar tudo"/>
 				<Item id="2" name="Fechar"/>
-				<Item id="1711" name="Localizar o quê:"/>
+				<Item id="1711" name="Localizar:"/>
 				<Item id="1713" name="Pesquisar &amp;apenas em linhas encontradas"/>
 				<Item id="1714" name="Corresponder apenas a palavra inteira"/>
-				<Item id="1715" name="Letra correspondente"/>
+				<Item id="1715" name="Corresponder a maiúsculas/minúsculas"/>
 				<Item id="1716" name="Modo Pesquisa"/>
 				<Item id="1717" name="&amp;Normal"/>
 				<Item id="1719" name="Expressão re&amp;gular"/>
-				<Item id="1718" name="Estendido (\n, \r, \t, \0, \x...)"/>
+				<Item id="1718" name="Avançada (\n, \r, \t, \0, \x...)"/>
 				<Item id="1720" name="&amp;. corresponde a nova linha"/>
 			</FindInFinder>
 			<DoSaveOrNot title="Guardar">
@@ -1318,8 +1430,8 @@ Pode definir vários marcadores de coluna utilizando espaço branco para separar
 				<Item id="6" name="Sim"/>
 				<Item id="7" name="&amp;Não"/>
 				<Item id="2" name="&amp;Cancelar"/>
-				<Item id="4" name="Sim a tudo"/>
-				<Item id="5" name="Não a tudo"/>
+				<Item id="4" name="Sim &amp;a tudo"/>
+				<Item id="5" name="Nã&amp;o a tudo"/>
 			</DoSaveOrNot>
 			<DoSaveAll title="Guardar toda a confirmação">
 				<Item id="1766" name="Tem a certeza que quer guardar todos os documentos modificados?
@@ -1329,7 +1441,12 @@ Pode reativar esta janela de diálogo nas preferências mais tarde."/>
 				<Item id="6" name="Sim"/>
 				<Item id="7" name="&amp;Não"/>
 				<Item id="4" name="Sempre Sim"/>
-			</DoSaveAll><!-- HowToReproduce: Check the 'Enable Save All confirm dialog' checkbox in Preference->MISC, now click 'Save all' -->
+			</DoSaveAll><!-- HowToReproduce: Check the "Enable Save All confirm dialog" checkbox in Preference->MISC, now click "Save all" -->
+
+			<DebugInfo title="Informação de Depuração">
+				<Item id="1752" name="&amp;Copiar informação de depuração para a área de transferência"/>
+				<Item id="1" name="OK"/>
+			</DebugInfo>
 		</Dialog>
 		<MessageBox>
 			<!-- $INT_REPLACE$ and $STR_REPLACE$ are place holders, don't translate these place holders. -->
@@ -1345,21 +1462,25 @@ Todas as modificações guardadas não podem ser anuladas.
 Continuar?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Mover para nova instância do Notepad++" message="Documento modificado, guarde-o e tente novamente."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Recarregar" message="Tem a certeza que quer recarregar o ficheiro atual e perder as alterações efetuadas no Notepad++?"/>
-			<FileLockedWarning title="Falha ao Guardar" message="Por favor, verifique se o ficheiro está aberto noutro programa."/>
+			<FileLockedWarning title="Ocorreu um erro ao Guardar" message="Por favor, verifique se o ficheiro está aberto noutro programa."/>
 			<FileAlreadyOpenedInNpp title="" message="O ficheiro já está aberto no Notepad++."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
-			<RenameTabTemporaryNameAlreadyInUse title="Falha ao Renomear" message="O nome especificado já está a ser utilizado noutro separador."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<DeleteFileFailed title="Eliminar ficheiro" message="Falha ao eliminar o ficheiro."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
+			<RenameTabTemporaryNameAlreadyInUse title="Ocorreu um erro ao mudar o nome" message="O nome especificado já está a ser utilizado noutro separador."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
+			<RenameTabTemporaryNameIsEmpty title="Ocorreu um erro ao mudar o nome" message="O nome especificado não pode estar em branco ou conter apenas espaço(s) ou TAB(s)."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<DeleteFileFailed title="Eliminar ficheiro" message="Ocorreu um erro ao eliminar o ficheiro."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="Está a tentar abrir demasiados ficheiros." message="Está prestes a abrir $INT_REPLACE$ ficheiros.
 Tem a certeza que os deseja abrir?"/><!-- HowToReproduce: Check "Open all files of folder instead of launching Folder as Workspace on folder dropping" in "Default Directory" of Preferences dialog, then drop a folder which contains more then 200 files into Notepad++. -->
-			<SettingsOnCloudError title="Definições na Nuvem" message="Parece que o caminho das definições na nuvem é definido numa unidade de leitura apenas,
-ou sobre uma pasta com direitos de privilégio necessários para acesso à escrita.
-As suas definições na nuvem serão canceladas. Por favor, reponha um valor coerente através da caixa de diálogo de Preferência."/>
+			<SettingsOnCloudError title="Definições na Nuvem" message="Parece que as definições na nuvem estão definidas numa unidade só de leitura,
+ou numa pasta com privilégios necessários para acesso de escrita.
+As suas definições na nuvem serão canceladas. Por favor, reponha um valor coerente através da caixa de diálogo de Preferências."/>
 			<FilePathNotFoundWarning title="Abrir Ficheiro" message="O ficheiro que está a tentar abrir não existe."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 			<SessionFileInvalidError title="Não foi possível carregar a sessão" message="O ficheiro da sessão ou está corrompido ou não é válido."/><!-- HowToReproduce: Save current session via menu "File -> Save Session...", use another editor to modify the session you saved to make it an invalid xml file. Then load this invalid session via menu "File -> Load Session...". -->
-			<DroppingFolderAsProjectModeWarning title="Ação inválida" message="Só pode largar ficheiros ou pastas, mas não ambos, porque está a largar pasta como Modo projeto.
-tem de ativar &quot;Abrir todos os ficheiros da pasta em vez de lançar pasta a pasta como àrea de trabalho na pasta a largar&quot; na secção de diálogo de Preferências do &quot;Diretório predefinido&quot; para que esta operação funcione."/>
+			<DroppingFolderAsProjectModeWarning title="Ação inválida" message="Só pode largar ficheiros ou pastas, mas não ambos, porque está a largar a pasta como Modo projeto.
+Tem de ativar a opção &quot;Abrir todos os ficheiros da pasta em vez de abrir a Pasta como área de trabalho ao largar a pasta&quot; na secção &quot;Pasta predefinida&quot; da caixa de diálogo de Preferências para que esta operação funcione."/>
 			<SortingError title="Erro de Ordenação" message="Incapaz de efectuar a triagem numérica devido à linha $INT_REPLACE$."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
+			<SortLocaleMultiple title="Ordenação não realizada" message="A ordenação de seleções múltiplas não é suportada."/><!-- HowToReproduce: Make a multiple selection and choose Edit | Line Operations | Sort Lines In Locale Order. -->
+			<SortLocaleUnknown title="Falha na ordenação" message="Não é possível determinar a razão pela qual a ordenação falhou."/><!-- HowToReproduce: This condition is theoretical; it is unknown what could cause it. -->
+			<SortLocaleExcept title="Falha na ordenação" message="$STR_REPLACE$"/><!-- HowToReproduce: Open a large file, e.g. 500MB / 90k lines, in 32-bit Notepad++ and choose Edit | Line Operations | Sort Lines In Locale Order. -->
 			<ColumnModeTip title="Dica de Modo Coluna" message="
 Existem 3 maneiras de mudar para o modo de selecção de coluna:
 
@@ -1372,7 +1493,7 @@ Existem 3 maneiras de mudar para o modo de selecção de coluna:
        execute o comando &quot;Selecionar Início/Fim no modo de coluna&quot;
       Mova o cursor para o fim desejado da posição do bloco da coluna, depois
        execute o comando &quot;Selecionar Início/Fim no modo de coluna&quot; novamente"/>
-			<BufferInvalidWarning title="Falha ao guardar" message="Não é possível guardar: O Buffer é inválido."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
+			<BufferInvalidWarning title="Ocorreu um erro ao guardar" message="Não é possível guardar: O Buffer é inválido."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 			<DoCloseOrNot title="Manter ficheiro não existente" message="O ficheiro &quot;$STR_REPLACE$&quot; já não existe.
 Mantenha este ficheiro no editor?"/>
 			<DoDeleteOrNot title="Eliminar ficheiro" message="O ficheiro &quot;$STR_REPLACE$&quot;
@@ -1391,7 +1512,7 @@ Este ficheiro foi modificado por outro programa.
 Deseja recarregá-lo e perder as alterações feitas no Notepad++?"/>
 			<PrehistoricSystemDetected title="Sistema pré-histórico detetado" message="Parece que ainda se utiliza um sistema pré-histórico. Esta recurso funciona apenas num sistema moderno, desculpe."/><!-- HowToReproduce: Launch "Document Map" under Windows XP. -->
 			<XpUpdaterProblem title="Atualizador do Notepad++" message="O atualizador do Notepad++ não é compatível com XP devido à segurança obsoleta no XP.
-Deseja ir à página Notepad++ para descarregar a versão mais recente?"/><!-- HowToReproduce: Run menu "? -> Update Notepad++" under Windows XP. -->
+Deseja ir à página Notepad++ para transferir a versão mais recente?"/><!-- HowToReproduce: Run menu "? -> Update Notepad++" under Windows XP. -->
 			<GUpProxyConfNeedAdminMode title="Definições Proxy" message="iniciar novamente o notepad++ no modo Admin para configurar o proxy."/>
 			<DocTooDirtyToMonitor title="Problema de monitorização" message="O documento está corrompido. Guarde a modificação antes de a monitorizar."/>
 			<DocNoExistToMonitor title="Problema de monitorização" message="O ficheiro deve existir para ser monitorizado."/>
@@ -1401,16 +1522,16 @@ Deseja ir à página Notepad++ para descarregar a versão mais recente?"/><!-- H
 Deseja abri-lo?"/>
 			<CreateNewFileOrNot title="Criar novo ficheiro" message="&quot;$STR_REPLACE$&quot; não existe. Criá-lo?"/>
 			<CreateNewFileError title="Criar novo ficheiro" message="Não é possível criar o ficheiro &quot;$STR_REPLACE$&quot;."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
-			<OpenFileError title="ERRO" message="Não pode abrir ficheiro &quot;$STR_REPLACE$&quot;."/>
+			<OpenFileError title="ERRO" message="Não é possível abrir o ficheiro &quot;$STR_REPLACE$&quot;."/>
 			<OpenFileNoFolderError title="Não é possível abrir o ficheiro" message="&quot;$STR_REPLACE1$&quot; não pode ser aberto:
 A pasta &quot;$STR_REPLACE2$&quot; não existe."/>
-			<FileBackupFailed title="Ficheiro de cópia de segurança falhou" message="A versão anterior do ficheiro não pôde ser guardada no diretório de cópia de segurança em &quot;$STR_REPLACE$&quot;.
+			<FileBackupFailed title="Ficheiro de cópia de segurança falhou" message="A versão anterior do ficheiro não pôde ser guardada na pasta de cópia de segurança em &quot;$STR_REPLACE$&quot;.
 
 Quer guardar o ficheiro atual de qualquer forma?"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
-			<LoadStylersFailed title="Falha ao carregar stylers.xml" message="Falha ao carregar &quot;$STR_REPLACE$&quot;!"/>
-			<LoadLangsFailed title="Configurador" message="Falha ao carregar langs.xml!
+			<LoadStylersFailed title="Ocorreu um erro ao carregar stylers.xml" message="Ocorreu um erro ao carregar &quot;$STR_REPLACE$&quot;!"/>
+			<LoadLangsFailed title="Configurador" message="Ocorreu um erro ao carregar langs.xml!
 Deseja recuperar o seu langs.xml?"/><!-- HowToReproduce: Close Notepad++. Use another editor to remove all content of "langs.xml" (0 length) then save it. Open Notepad++. -->
-			<LoadLangsFailedFinal title="Configurador" message="Falha ao carregar langs.xml!"/><!-- HowToReproduce: Close Notepad++. Use another editor to make "langs.xml" an invalid xml file then save it. Open Notepad++. -->
+			<LoadLangsFailedFinal title="Configurador" message="Ocorreu um erro ao carregar langs.xml!"/><!-- HowToReproduce: Close Notepad++. Use another editor to make "langs.xml" an invalid xml file then save it. Open Notepad++. -->
 			<FolderAsWorspaceSubfolderExists title="Problema de adição de pasta como área de trabalho" message="Existe uma subpasta da pasta que deseja adicionar.
 Por favor remova a sua raiz do painel antes de adicionar a pasta &quot;$STR_REPLACE$&quot;."/><!-- HowToReproduce: Add a folder like "c:\temp\aFolder\" into "Folder as Workspace" panel, then try to add "c:\temp\". -->
 
@@ -1430,13 +1551,18 @@ Deseja continuar?"/>
 			<UDLNewNameError title="Erro UDL" message="Este nome é usado por outra linguagem,
 por favor dê outra."/>
 			<UDLRemoveCurrentLang title="Remover a linguagem atual" message="Tem a certeza?"/>
+			<UDL_importSuccessful title="Linguagem definida pelo utilizador" message="Importação concluída com sucesso."/>
+			<UDL_importFails title="Linguagem definida pelo utilizador" message="Falha na importação."/>
+			<UDL_saveBeforeImport title="Linguagem definida pelo utilizador" message="Antes de exportar, guarde a definição de linguagem clicando no botão &quot;Guardar como...&quot;."/>
+			<UDL_exportSuccessful title="Linguagem definida pelo utilizador" message="Exportação concluída com sucesso."/>
+			<UDL_exportFails title="Linguagem definida pelo utilizador" message="Falha na exportação."/>
 			<SCMapperDoDeleteOrNot title="Tem a certeza?" message="Tem a certeza que deseja eliminar este atalho?"/>
-			<FindCharRangeValueError title="Problema de valor" message="Deve introduzir entre 0 e 255."/>
-			<OpenInAdminMode title="Falha ao guardar" message="O ficheiro não pode ser guardado e pode estar protegido.
+			<FindCharRangeValueError title="Problema de valor" message="Deve introduzir entre 0 e 255."/><!-- HowToReproduce: Search menu, then Find characters in range, select Custom range, enter 999 in either edit box, press Find. -->
+			<OpenInAdminMode title="Ocorreu um erro ao guardar" message="O ficheiro não pode ser guardado e pode estar protegido.
 Deseja iniciar o Notepad++ em modo de Administrador?"/>
-			<OpenInAdminModeWithoutCloseCurrent title="Falha ao guardar" message="O ficheiro não pode ser guardado e pode estar protegido.
+			<OpenInAdminModeWithoutCloseCurrent title="Ocorreu um erro ao guardar" message="O ficheiro não pode ser guardado e pode estar protegido.
 Deseja iniciar o Notepad++ em modo de Administrador?"/>
-			<OpenInAdminModeFailed title="Falha ao abrir em modo de Administrador" message="O Notepad++ não pode ser aberto em modo Administrador."/><!-- HowToReproduce: When you have no Admin privilege and you try to save a modified file in a protected location (for example: any file in sub-folder of "C:\Program Files\". This message will appear after replying "Yes" to "Open in Admin mode" dialog. -->
+			<OpenInAdminModeFailed title="Ocorreu um erro ao abrir em modo de Administrador" message="O Notepad++ não pode ser aberto em modo Administrador."/><!-- HowToReproduce: When you have no Admin privilege and you try to save a modified file in a protected location (for example: any file in sub-folder of "C:\Program Files\". This message will appear after replying "Yes" to "Open in Admin mode" dialog. -->
 			<ViewInBrowser title="Ver ficheiro atual no Navegador" message="A aplicação não pode ser encontrada no seu sistema."/>
 			<ExitToUpdatePlugins title="O Notepad++ está prestes a terminar" message="Se clicar SIM, sairá do Notepad++ para continuar as operações.
 O Notepad++ será reiniciado após a conclusão de todas as operações.
@@ -1452,7 +1578,30 @@ Teste esses comandos e, se necessário, edite-os novamente.
 
 Em alternativa, pode reverter para o Notepad++ v8.5.2 e restaurar os dados anteriores.
 O Notepad++ fará uma cópia de segurança do seu antigo &quot;shortcuts.xml&quot; e guardá-lo-á como &quot;shortcuts.xml.v8.5.2.backup&quot;.
-A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quot;, os seus comandos devem estar restaurados e a funcionar corretamente."/><!-- HowToReproduce: Close Notepad++, remove shortcuts.xml.v8.5.2.backup & v852ShortcutsCompatibilityWarning.xml if present, relaunch Notepad++, delete or modify a shortcuts via Shortcut Mapper, close Notepad++, then the message will show up -->
+A mudar o nome &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quot;, os seus comandos devem estar restaurados e a funcionar corretamente."/><!-- HowToReproduce: Close Notepad++, remove shortcuts.xml.v8.5.2.backup & v852ShortcutsCompatibilityWarning.xml if present, relaunch Notepad++, delete or modify a shortcuts via Shortcut Mapper, close Notepad++, then the message will show up -->
+			<NotEnoughRoom4Saving title="Erro ao guardar" message="Ocorreu um erro ao guardar o ficheiro.
+É possível que não haja espaço suficiente em disco para guardar o ficheiro. O seu ficheiro não foi guardado."/>
+			<FileInaccessibleUserSession title="Ficheiro inacessível" message="Alguns ficheiros da sua sessão guardada &quot;$STR_REPLACE$&quot; não podem ser acedidos. Podem ser abertos como ficheiros vazios e só de leitura para que permaneçam na lista de documentos.
+
+Gostaria de criar esses substitutos?
+
+NOTA: Se optar por não criar os substitutos ou se os fechar mais tarde, a sua sessão guardada manualmente NÃO será modificada ao sair."/>
+			<FileInaccessibleDefaultSessionXml title="Ficheiro inacessível" message="Alguns ficheiros da sua sessão anterior estão inacessíveis. Podem ser abertos como documentos vazios e só de leitura como substitutos.
+
+Gostaria de criar esses substitutos?
+
+NOTA: Se optar por não criar os substitutos ou fechá-los mais tarde, a sua sessão SERÁ MODIFICADA AO SAIR! Sugerimos que faça uma cópia de segurança do seu ficheiro &quot;session.xml&quot; agora."/>
+			<RTLvsDirectWrite title="Não foi possível executar o RTL" message="O RTL (Orientação de texto da Direita para a Esquerda) não é compatível com o modo DirectWrite. Desative a opção &quot;Usar DirectWrite&quot; na secção &quot;Diversos&quot; da opção &quot;Preferências&quot; do menu &quot;Definições&quot;, e reinicie o Notepad++."/>
+			<FileMemoryAllocationFailed title="Exceção: falha na atribuição da memória do ficheiro" message="Provavelmente não existe memória livre contígua suficiente para o ficheiro que está a ser carregado pelo Notepad++."/><!-- HowToReproduce: Try to open multiple files with total size > ~700MB in the x86 Notepad++ (it will depend on the PC memory configuration and the current system memory usage...). -->
+			<FindRegexBackwardDisabled title="Pesquisa Regex retroativa desativada" message="Por predefinição, a pesquisa regex retroativa está desativada devido a resultados potencialmente inesperados. Para efetuar uma pesquisa retroativa, abra a janela Localizar e selecione o modo de pesquisa normal ou avançada em vez da expressão regular.
+Prima o botão OK para abrir a caixa de diálogo Localizar ou definir o foco na mesma.
+			
+Se necessitar da funcionalidade de pesquisa regex retroativa, consulte o manual do utilizador para obter instruções sobre como ativá-la."/>
+			<PrintError title="0" message="Não foi posssível iniciar a impressão do documento."/><!-- Use title="0" to use Windows OS default translated "Error" title. -->
+			<FindAutoChangeOfInSelectionWarning title="Aviso de pesquisa" message="O estado da caixa de verificação &quot;Na seleção&quot; foi automaticamente modificado.
+Verifique a condição de localização antes de continuar."/><!-- HowToReproduce: https://github.com/notepad-plus-plus/notepad-plus-plus/issues/14897#issuecomment-2564316224 -->
+			<Need2Restart2ShowMenuShortcuts title="O Notepad++ precisa de ser reiniciado" message="O Notepad++ precisa de ser reiniciado para mostrar os atalhos do menu do botão direito."/>
+			<NoAdminRight2ChangeReadOnlyFileAttribute title="Falha na alteração dos atributos só de leitura do ficheiro" message="Executa o Notepad++ como administrador para alterar os atributos do ficheiro."/>
 		</MessageBox>
 		<ClipboardHistory>
 			<PanelTitle name="Histórico da área de transferência"/>
@@ -1461,17 +1610,17 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 			<PanelTitle name="Lista de documentos"/>
 			<ColumnName name="Nome"/>
 			<ColumnExt name="Ext."/>
-			<ColumnPath name="Localização"/>
-			<ListGroups name="Agrupar por visualização"/>
+			<ColumnPath name="Caminho"/>
+			<ListGroups name="Agrupar por vista"/>
 		</DocList>
 		<WindowsDlg>
 			<ColumnName name="Nome"/>
-			<ColumnPath name="Localização"/>
+			<ColumnPath name="Caminho"/>
 			<ColumnType name="Tipo"/>
 			<ColumnSize name="Tamanho"/>
 			<NbDocsTotal name="total de documentos:"/>
 			<MenuCopyName name="Copiar nome(s)"/>
-			<MenuCopyPath name="Copiar nome da localização(ões)"/>
+			<MenuCopyPath name="Copiar nome do(s) caminhos(s)"/>
 		</WindowsDlg>
 		<AsciiInsertion>
 			<PanelTitle name="Painel de inserção ASCII"/>
@@ -1504,7 +1653,7 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 				<Item id="3513" name="Adicionar"/>
 				<Item id="3514" name="Executado pelo sistema"/>
 				<Item id="3515" name="Abrir"/>
-				<Item id="3516" name="Copiar localização"/>
+				<Item id="3516" name="Copiar caminho"/>
 				<Item id="3517" name="Localizar em Ficheiros..."/>
 				<Item id="3518" name="Explorar aqui"/>
 				<Item id="3519" name="CMD aqui"/>
@@ -1532,7 +1681,7 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 					<Item id="3128" name="Localizar em projetos..."/>
 				</WorkspaceMenu>
 				<ProjectMenu>
-					<Item id="3111" name="Renomear"/>
+					<Item id="3111" name="Mudar o nome"/>
 					<Item id="3112" name="Adicionar pasta"/>
 					<Item id="3113" name="Adicionar ficheiros..."/>
 					<Item id="3117" name="Adicionar ficheiros da pasta..."/>
@@ -1541,7 +1690,7 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 					<Item id="3119" name="Mover para baixo"/>
 				</ProjectMenu>
 				<FolderMenu>
-					<Item id="3111" name="Renomear"/>
+					<Item id="3111" name="Mudar o nome"/>
 					<Item id="3112" name="Adicionar pasta"/>
 					<Item id="3113" name="Adicionar ficheiros..."/>
 					<Item id="3117" name="Adicionar ficheiros da pasta..."/>
@@ -1550,9 +1699,9 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 					<Item id="3119" name="Mover para baixo"/>
 				</FolderMenu>
 				<FileMenu>
-					<Item id="3111" name="Renomear"/>
+					<Item id="3111" name="Mudar o nome"/>
 					<Item id="3115" name="Remover"/>
-					<Item id="3116" name="Modificar localização do ficheiro"/>
+					<Item id="3116" name="Modificar caminho do ficheiro"/>
 					<Item id="3118" name="Mover para cima"/>
 					<Item id="3119" name="Mover Para baixo"/>
 				</FileMenu>
@@ -1560,7 +1709,7 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 		</ProjectManager>
 		<MiscStrings>
 			<!-- $INT_REPLACE$ and $STR_REPLACE$ are place holders, don't translate these place holders. -->
-			<word-chars-list-tip value="Isto permite que inclua caracteres adicionais nos caracteres da palavra atual ao clicar duas vezes para selecionar ou pesquisar com a opção &quot;Corresponder apenas à palavra inteira&quot; marcada."/><!-- HowToReproduce: In "Delimiter" section of Preferences dialog, hover your mouse on the "?" button. -->
+			<word-chars-list-tip value="Isto permite que inclua carateres adicionais nos carateres da palavra atual ao clicar duas vezes para selecionar ou pesquisar com a opção &quot;Corresponder apenas a palavra inteira&quot; marcada."/><!-- HowToReproduce: In "Delimiter" section of Preferences dialog, hover your mouse on the "?" button. -->
 
 			<!-- Don't translate "(&quot;EOL custom color&quot;)" -->
 			<eol-custom-color-tip value="Ir para o Configurador de estilos para alterar a cor personalizada EOL predefinida (&quot;EOL custom color&quot;).."/>
@@ -1568,15 +1717,14 @@ A renomear &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quo
 			<word-chars-list-warning-begin value="Esteja ciente: "/>
 			<word-chars-list-space-warning value="$INT_REPLACE$ espaço(s)"/>
 			<word-chars-list-tab-warning value="$INT_REPLACE$ TAB(s)"/>
-			<word-chars-list-warning-end value="  na sua lista de caracteres."/><!-- HowToReproduce: In "Delimiter" section of Preferences dialog, check "Add your character as part of word\r(don't choose it unless you know what you're doing)", then type a white-space in the text field. -->
-			<backup-select-folder value="Selecione uma pasta como diretório de backup"/><!-- HowToReproduce: Settings > Preferences > Backup > [...] -->
+			<word-chars-list-warning-end value="  na sua lista de carateres."/><!-- HowToReproduce: In "Delimiter" section of Preferences dialog, check "Add your character as part of word\r(don't choose it unless you know what you're doing)", then type a white-space in the text field. -->
+			<backup-select-folder value="Selecione uma localização para a pasta de cópia de segurança"/><!-- HowToReproduce: Settings > Preferences > Backup > [...] -->
 			<cloud-invalid-warning value="Localização inválida."/>
 			<cloud-restart-warning value="Reinicie o Notepad++ para ter efeito."/>
-			<cloud-select-folder value="Selecione uma pasta de/para onde o Notepad++ lê/grava as suas definições"/><!-- HowToReproduce: In "Cloud" section of Preferences dialog, check "Set your cloud location path here: ", then click the button "...". This message is displayed in the "Browse For Folder" dialog. -->
-			<default-open-save-select-folder value="Selecione uma pasta como diretório predefinido"/><!-- HowToReproduce: Settings > Preferences > Default Directory > [...] -->
+			<cloud-select-folder value="Selecione uma pasta a partir da qual o Notepad++ pode ler ou gravar as suas definições"/><!-- HowToReproduce: In "Cloud" section of Preferences dialog, check "Set your cloud location path here: ", then click the button "...". This message is displayed in the "Browse For Folder" dialog. -->
+			<default-open-save-select-folder value="Selecione uma localização para a pasta predefinida"/><!-- HowToReproduce: Settings > Preferences > Default Directory > [...] -->
 			<shift-change-direction-tip value="Use Shift+Enter para pesquisar na direção oposta"/>
 			<two-find-buttons-tip value="Modo de 2 botões de localização"/>
-			<file-rename-title value="Renomear"/>
 			<find-in-files-filter-tip value="Localizar em cpp, cxx, h, hxx &amp;e hpp:
 *.cpp *.cxx *.h *.hxx *.hpp
 
@@ -1589,33 +1737,31 @@ Localizar em todos os ficheiros mas excluir testes de pastas, bin &amp;e bin64:
 Localizar em todos os ficheiros mas excluir todos os registos de pastas ou registos recursivamente:
 *.* !+\log*"/><!-- HowToReproduce: Tip of mouse hovered on "Filters" label in "Find in Files" section of Find dialog. -->
 			<find-in-files-select-folder value="Selecione uma pasta para pesquisar dentro"/><!-- HowToReproduce: Search > Find in Files > [...] -->
-			<find-status-top-reached value="Localizar: Encontrada a 1ª ocorrência a partir do final. O início do documento foi alcançado."/>
-			<find-status-end-reached value="Localizar: Encontrada a 1ª ocorrência a partir do início. O final do documento foi alcançado.."/>
-			<find-status-replaceinfiles-1-replaced value="Substituir em Ficheiros: 1 ocorrência foi substituída"/>
-			<find-status-replaceinfiles-nb-replaced value="Substituir em Ficheiros: $INT_REPLACE$ ocorrências foram substituídas"/>
-			<find-status-replaceinfiles-re-malformed value="Substituir em ficheiros abertos: A expressão regular está mal formada"/>
+			<find-in-files-dir-from-active-doc-tip value="Preencher o campo Pasta com base no documento ativo"/><!-- HowToReproduce: Search > Find in Files > [<<] -->
+			<find-status-top-reached value="Localizar: O início do documento foi alcançado, a primeira ocorrência a partir do final foi encontrada."/>
+			<find-status-end-reached value="Localizar: O final do documento foi alcançado, a primeira ocorrência a partir do início foi encontrada."/>
+			<find-status-replaceinfiles-1-replaced value="Substituir em ficheiros: 1 ocorrência foi substituída"/>
+			<find-status-replaceinfiles-nb-replaced value="Substituir em ficheiros: $INT_REPLACE$ ocorrências foram substituídas"/>
 			<find-status-replaceinopenedfiles-1-replaced value="Substituir em ficheiros abertos: 1 ocorrência foi substituída"/>
 			<find-status-replaceinopenedfiles-nb-replaced value="Substituir em ficheiros abertos: $INT_REPLACE$ ocorrências foram substituídas"/>
-			<find-status-mark-re-malformed value="Marcar: A expressão regular da pesquisa está mal formada"/>
 			<find-status-invalid-re value="Localizar: Expressão regular inválida"/>
-			<find-status-search-failed value="Localizar: Falha ao pesquisar"/>
+			<find-status-search-failed value="Localizar: Ocorreu um erro ao pesquisar"/>
 			<find-status-mark-1-match value="Marcar: 1 correspondência"/>
 			<find-status-mark-nb-matches value="Marcar: $INT_REPLACE$ correspondências"/>
-			<find-status-count-re-malformed value="Total: A expressão regular da pesquisa está mal formada"/>
 			<find-status-count-1-match value="Total: 1 correspondência"/>
 			<find-status-count-nb-matches value="Total: $INT_REPLACE$ correspondências"/>
-			<find-status-replaceall-re-malformed value="Substituir tudo: A expressão regular está mal formada"/>
 			<find-status-replaceall-1-replaced value="Substituir tudo: 1 ocorrência foi substituída"/>
 			<find-status-replaceall-nb-replaced value="Substituir tudo: $INT_REPLACE$ ocorrências foram substituídas"/>
-			<find-status-replaceall-readonly value="Substituir tudo: Texto não substituído. O documento é apenas de leitura"/>
-			<find-status-replace-end-reached value="Substituir: Substituída a 1ª ocorrência a partir do início. O final do documento foi alcançado"/>
-			<find-status-replace-top-reached value="Substituir: Substituída a 1ª ocorrência a partir do final. O início do documento foi alcançado"/>
+			<find-status-replaceall-readonly value="Substituir tudo: Texto não substituído. O documento é só de leitura"/>
+			<find-status-replace-end-reached value="Substituir: O final do documento foi alcançado, a primeira ocorrência a partir do início foi substituída."/>
+			<find-status-replace-top-reached value="Substituir: O início do documento foi alcançado, a primeira ocorrência a partir do final foi substituída."/>
 			<find-status-replaced-next-found value="Substituir: 1 ocorrência foi substituída. A ocorrência seguinte encontrada."/>
 			<find-status-replaced-without-continuing value="Substituir: 1 ocorrência foi substituída."/>
 			<find-status-replaced-next-not-found value="Substituir: 1 ocorrência foi substituída. Não foram encontradas mais ocorrências."/>
 			<find-status-replace-not-found value="Substituir: nenhuma ocorrência encontrada"/>
-			<find-status-replace-readonly value="Substituir: Texto não substituído. O documento é apenas de leitura"/>
+			<find-status-replace-readonly value="Substituir: Texto não substituído. O documento é só de leitura"/>
 			<find-status-cannot-find value="Localizar: Texto &quot;$STR_REPLACE$&quot; não localizado"/>
+			<find-status-cannot-find-pebkac-maybe value="Não foi possível localizar a ocorrência em causa. Poderá ter-se esquecido de selecionar as opções &quot;Voltar ao início&quot; (para Ativado), &quot;Corresponder a maiúsculas/minúsculas&quot; (para Desativado), ou &quot;Corresponder apenas a palavra inteira&quot; (para Desativado)."/>
 			<find-status-scope-selection value="no texto selecionado"/>
 			<find-status-scope-all value="em todo o ficheiro"/>
 			<find-status-scope-backward value="do início do ficheiro ao cursor"/>
@@ -1625,41 +1771,38 @@ Localizar em todos os ficheiros mas excluir todos os registos de pastas ou regis
 			<finder-collapse-all value="Recolher tudo"/>
 			<finder-uncollapse-all value="Expandir tudo"/>
 			<finder-copy value="Copiar linha(s) selecionada(s)"/>
-			<finder-copy-verbatim value="Copiar"/>
-			<finder-copy-paths value="Copiar nome da localização(ões)"/>
-			<finder-select-all value="Selecionar tudo"/>
+			<finder-copy-selected-paths value="Copiar nome do caminho selecionado(s)"/>
 			<finder-clear-all value="Limpar tudo"/>
-			<finder-open-all value="Abrir tudo"/>
+			<finder-open-selected-paths value="Abrir nome do caminho selecionado(s)"/>
 			<finder-purge-for-every-search value="Eliminar para cada pesquisa"/>
 			<finder-wrap-long-lines value="Quebra de linha em linhas longas"/>
 			<common-ok value="Confirmar"/>
 			<common-cancel value="Cancelar"/>
-			<common-name value="Nome: "/>
-			<tabrename-title value="Renomear separador atual"/>
-			<tabrename-newname value="Novo nome: "/>
+			<common-name value="Nome"/>
+			<tabrename-title value="Mudar o nome do separador atual"/>
+			<tabrename-newname value="Novo nome"/>
 			<splitter-rotate-left value="Rodar para a esquerda"/>
 			<splitter-rotate-right value="Rodar para a direita"/>
 			<userdefined-title-new value="Criar nova linguagem..."/>
 			<userdefined-title-save value="Guardar o nome da linguagem atual como..."/>
-			<userdefined-title-rename value="Renomear nome da linguagem atual"/>
+			<userdefined-title-rename value="Mudar o nome da linguagem atual"/>
 			<summary value="Resumo"/>
-			<summary-filepath value="Localização completa: "/>
+			<summary-filepath value="Caminho completo: "/>
 			<summary-filecreatetime value="Criado em: "/>
 			<summary-filemodifytime value="Modificado em: "/>
-			<summary-nbchar value="Caracteres (sem quebras de linha): "/>
+			<summary-nbchar value="Carateres (sem quebras de linha): "/>
 			<summary-nbword value="Palavras: "/>
 			<summary-nbline value="Linhas: "/>
 			<summary-nbbyte value="Comprimento: "/>
-			<summary-nbsel1 value=" caracteres selecionados ("/>
+			<summary-nbsel1 value=" carateres selecionados ("/>
 			<summary-nbsel2 value=" bytes) em "/>
 			<summary-nbrange value=" intervalos"/>
 			<progress-hits-title value="Resultados:"/>
-			<progress-cancel-button value="Cancelar"/>
 			<progress-cancel-info value="A cancelar a operação, aguarde..."/>
 			<find-in-files-progress-title value="Localizar em ficheiros em curso..."/>
 			<replace-in-files-confirm-title value="Tem a certeza?"/>
-			<replace-in-files-confirm-directory value="Tem a certeza de que quer substituir todas as ocorrências em: "/>
-			<replace-in-files-confirm-filetype value="Para tipo de ficheiro :"/>
+			<replace-in-files-confirm-directory value="Tem a certeza de que quer substituir todas as ocorrências em:"/>
+			<replace-in-files-confirm-filetype value="Para tipo de ficheiro:"/>
 			<replace-in-files-progress-title value="Substituir em ficheiros em curso..."/>
 			<replace-in-projects-confirm-title value="Tem a certeza?"/>
 			<replace-in-projects-confirm-message value="Quer substituir todas as ocorrências em todos os documentos do Painel(éis) do projeto selecionado?"/>
@@ -1667,17 +1810,22 @@ Localizar em todos os ficheiros mas excluir todos os registos de pastas ou regis
 			<replace-in-open-docs-confirm-message value="Tem a certeza que pretende substituir todas as ocorrências em todos os documentos abertos?"/>
 			<find-result-caption value="Resultados de pesquisa"/>
 			<find-result-title value="Pesquisar"/><!-- Must not begin with space or tab character -->
-			<find-result-title-info value="($INT_REPLACE1$ encontrado(s) em $INT_REPLACE2$ ficheiro(s) de $INT_REPLACE3$ pesquisado(s))"/>
-			<find-result-title-info-selections value="($INT_REPLACE1$ encontrado(s) em $INT_REPLACE2$ seleções de $INT_REPLACE3$ pesquisados)"/>
-			<find-result-title-info-extra value=" - Modo de filtro de linha: mostrar apenas os resultados filtrados"/>
-			<find-result-hits value="($INT_REPLACE$ encontrado(s))"/>
+			<find-result-title-info value="($INT_REPLACE1$ ocorrência(s) encontrada(s) em $INT_REPLACE2$ ficheiro(s) de $INT_REPLACE3$ pesquisado(s))"/>
+			<find-result-title-info-selections value="($INT_REPLACE1$ ocorrência(s) encontrada(s) em $INT_REPLACE2$ seleções de $INT_REPLACE3$ pesquisados)"/>
+			<find-result-title-info-options-searchmode-normal value="Normal"/>
+			<find-result-title-info-options-searchmode-extended value="Avançada"/>
+			<find-result-title-info-options-searchmode-regexp value="RegEx"/>
+			<find-result-title-info-options-case value="Diferenciar maiúsc/minúsc."/>
+			<find-result-title-info-options-word value="Palavra"/>
+			<find-result-title-info-extra value=" - Modo filtro de linha: mostrar apenas os resultados filtrados"/>
+			<find-result-hits value="($INT_REPLACE$ ocorrência(s))"/>
 			<find-result-line-prefix value="Linha"/><!-- Must not begin with space or tab character -->
 			<find-regex-zero-length-match value="correspondência de comprimento zero"/>
 			<session-save-folder-as-workspace value="Guardar pasta como área de trabalho"/>
 			<tab-untitled-string value="novo "/>
 			<file-save-assign-type value="&amp;Adicionar extensão"/>
 			<close-panel-tip value="Fechar"/>
-			<IncrementalFind-FSFound value="$INT_REPLACE$ corresponde"/>
+			<IncrementalFind-FSFound value="$INT_REPLACE$ ocorrência(s)"/>
 			<IncrementalFind-FSNotFound value="Frase não encontrada"/>
 			<IncrementalFind-FSTopReached value="Atingido o topo da página, continuou do final"/>
 			<IncrementalFind-FSEndReached value="Atingido o final da página, continuou do topo"/>
@@ -1690,33 +1838,57 @@ Localizar em todos os ficheiros mas excluir todos os registos de pastas ou regis
 NOTA:
 1. Modificar as opções de aqui requer a reabertura de ficheiros grandes atualmente abertos para obter um comportamento adequado.
 
-2. If &quot;Desativar a quebra de linha globalmente&quot; é verificada e abre-se um ficheiro grande, a &quot;Quebra de linha&quot; será desativada para todos os ficheiros. Pode voltar a ativá-la através do menu &quot;Visualização-&gt;Quebra de linha&quot;."/>
-			<npcNote-tip value="Representação de caracteres selecionados &quot;não-ASCII&quot; espaços em branco e caracteres sem representação (controlo).
+2. Se a opção &quot;Desativar Quebra de linha globalmente&quot; estiver selecionada e abrir um ficheiro grande, a opção &quot;Moldar o texto&quot; será desativada para todos os ficheiros. Pode voltar a ativá-la através do menu &quot;Visualização-&gt;Moldar o texto&quot;."/>
+			<npcNote-tip value="Representação de carateres selecionados &quot;não-ASCII&quot; espaços em branco e carateres sem representação (controlo).
 
 NOTA:
-A utilização da representação desactivará os efeitos de caracteres no texto.
+A utilização da representação desativará os efeitos de carateres no texto.
 
-Para a lista completa dos espaços em branco selecionados e caracteres sem representação, consulte o Manual do Utilizador.
+Para a lista completa dos espaços em branco selecionados e carateres sem representação, consulte o Manual do Utilizador.
 
-Clique neste botão para abrir o website com Manual do Utilizador."/>
-			<npcAbbreviation-tip value="Abreviatura : nome
-NBSP : no-break space
-ZWSP : zero-width space
-ZWNBSP : zero-width no-break space
-
-Para ver a lista completa, consulte o Manual do Utilizador.
-Clique no botão &quot;?&quot; à direita para abrir o website com Manual do Utilizador."/>
-			<npcCodepoint-tip value="Codepoint : nome
-U+00A0 : no-break space
-U+200B : zero-width space
-U+FEFF : zero-width no-break space
+Clique neste botão para abrir o site com o Manual do Utilizador."/>
+			<npcAbbreviation-tip value="Abreviatura: nome
+NBSP: no-break space
+ZWSP: zero-width space
+ZWNBSP: zero-width no-break space
 
 Para ver a lista completa, consulte o Manual do Utilizador.
-Clique no botão &quot;?&quot; à direita para abrir o website com Manual do Utilizador."/>
+Clique no botão &quot;?&quot; à direita para abrir o site com o Manual do Utilizador."/>
+			<npcCodepoint-tip value="Codepoint: nome
+U+00A0: no-break space
+U+200B: zero-width space
+U+FEFF: zero-width no-break space
+
+Para ver a lista completa, consulte o Manual do Utilizador.
+Clique no botão &quot;?&quot; à direita para abrir o site com o Manual do Utilizador."/>
 
 			<!-- Don't translate "(&quot;Non-printing characters custom color&quot;)" -->
-			<npcCustomColor-tip value="Ir para o Configurador de estilos para alterar a cor personalizada predefinida para espaços em branco selecionados e caracteres não-impressos (&quot;Cor personalizada de caracteres sem representação&quot;)."/>
-			<npcIncludeCcUniEol-tip value="Aplicar as definições de caracteres sem representação para os caracteres C0, C1 e EOL do Unicode (linha seguinte, separador de linha e separador de parágrafo)."/>
+			<npcCustomColor-tip value="Ir para o Configurador de estilos para alterar a cor personalizada predefinida para espaços em branco selecionados e carateres não-impressos (&quot;Cor personalizada de carateres sem representação&quot;)."/>
+			<npcIncludeCcUniEol-tip value="Aplicar as definições de carateres sem representação para os carateres C0, C1 e EOL do Unicode (linha seguinte, separador de linha e separador de parágrafo)."/>
+			<searchingInSelThresh-tip value="Número de carateres selecionados na zona de edição para verificar automaticamente a caixa de verificação &quot;Na seleção&quot; quando a caixa de diálogo Localizar é ativada. O valor máximo é 1024. Defina o valor para 0 para desativar a verificação automática."/>
+			<verticalEdge-tip value="Adicione o seu marcador de coluna, indicando a sua posição com um número decimal. É possível definir vários marcadores de coluna utilizando um espaço em branco para separar os diferentes números."/>
+			<fileSaveAsCopySaveButton-tip value="Mantenha premida a tecla Shift enquanto prime Guardar para abrir a cópia depois de a guardar."/>
+			<autoIndentBasic-tip value="Garantir que a indentação da linha atual (por exemplo, a nova linha criada ao premir a tecla ENTER) seja igual à indentação da linha anterior."/>
+			<autoIndentAdvanced-tip value="Ativar a indentação inteligente para linguagens com regras baseadas nas linguagens &quot;C&quot; e Python. As linguagens baseadas em &quot;C&quot; incluem:
+C, C++, Java, C#, Objective-C, PHP, JavaScript, JSP, CSS, Perl, Rust, PowerShell e JSON.
+
+Se selecionar o modo avançado mas não editar ficheiros nas linguagens acima mencionadas, a indentação manter-se-á no modo básico."/>
+			
+			<!-- Don't translate "&quot;Global override&quot; and &quot;Default Style&quot; -->
+			<global-override-tip value="Ativar o &quot;Global override&quot; aqui irá substituir esse parâmetro em todos os estilos de linguagem. O que provavelmente pretende é usar as definições de &quot;Default Style&quot; em vez disso"/>
+			<scintillaRenderingTechnology-tip value="Pode melhorar a renderização de carateres especiais ou resolver alguns problemas gráficos, reinicie o Notepad++ para aplicar as alterações."/>
+
+			<!-- Due to the limited space on the status bar, if the translations for 'length' & 'lines' are much longer than the English words, please leave them in English instead of translating them. -->
+			<statusbar-length-lines value="comprimento: $STR_REPLACE1$    linhas: $STR_REPLACE2$"/>
+
+			<!-- Due to the limited space on the status bar, if the translations for 'Ln' & 'Col' are longer than the English words, please leave them in English instead of translating them. -->
+			<statusbar-Ln-Col value="Linha: $STR_REPLACE1$    Coluna: $STR_REPLACE2$"/>
+
+			<!-- Due to the limited space on the status bar, if the translations for 'Pos' & 'Sel' are longer than the English words, please leave them in English instead of translating them. -->
+			<statusbar-Pos value="Posição: "/>
+			<statusbar-Sel value="Sel: "/>
+			<statusbar-Sel-number value="Sel"/>
+			<toolbar-accent-tip value="Esta opção faz com que os ícones da barra de ferramentas sigam a cor de realce do sistema do Windows. A cor de realce é a cor utilizada para destacar os botões, bordas e os blocos do menu Iniciar no Windows. Para alterá-la, aceda a Definições &gt; Personalização &gt; Cores e selecione a cor de realce desejada."/>
 		</MiscStrings>
 	</Native-Langue>
 </NotepadPlus>
@@ -1740,18 +1912,14 @@ João Pereira <joaopereira@openmailbox.org>
 29/07/2015
 
 Hugo Carvalho <hugokarvalho@hotmail.com>
-07/04/2021 (version 8.0, 8.1, 8.2, 8.3, 8.4, 8.5)
+07/04/2021 (version 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8)
 
 Filipe Mota <blackspirits@gmail.com>
-27/03/2023 (version 8.5.1)
+27/03/2023 (version 8.5, 8.6, 8.7, 8.8)
 
-Last modified: 22 May 2023 by Filipe Mota / Hugo Carvalho
-
-Changelog:
-PT- Corrigidos erros de tradução, palavras por interpretar, ordem das frases e novas traduções concluídas.
-EN - Corrected translation errors, missing translations for some words, sentence order and new translations completed.
+Last modified: 24 June 2025 by Filipe Mota (BlackSpirits)
 
 TRADUÇÃO DE ACORDO COM O NOVO ACORDO ORTOGRÁFICO
-POR FAVOR, NÃO ALTEREM A ORDEM PORQUE TORNA-SE MAIS DIFÍCIL A COMPARAÇÃO ENTRE OS FICHEIROS PT E EN
-SE PRETENDE TRADUZIR ESTE FICHEIRO, PRIMEIRO ENTRE EM CONTACTO COM O ÚLTIMO TRADUTOR VIA E-MAIL
+POR FAVOR, NÃO ALTERE A ORDEM, POIS ISSO TORNA MAIS DIFÍCIL A COMPARAÇÃO ENTRE OS FICHEIROS PT E EN
+SE TIVER A INTENÇÃO DE TRADUZIR ESTE FICHEIRO, PRIMEIRO ENTRE EM CONTACTO COM O ÚLTIMO TRADUTOR VIA E-MAIL
 -->

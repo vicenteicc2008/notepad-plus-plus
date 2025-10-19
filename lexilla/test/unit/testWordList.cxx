@@ -3,7 +3,7 @@
  ** Tests WordList, WordClassifier, and SubStyles
  **/
 
-#include <string.h>
+#include <cassert>
 
 #include <string>
 #include <string_view>
@@ -11,6 +11,7 @@
 #include <map>
 
 #include "WordList.h"
+#include "CharacterSet.h"
 #include "SubStyles.h"
 
 #include "catch.hpp"
@@ -43,6 +44,24 @@ TEST_CASE("WordList") {
 		REQUIRE(!wl.InList(sClass));
 	}
 
+	SECTION("StringViewInList") {
+		wl.Set("else struct i ^gtk");
+		std::string_view svStruct = "struct";
+		REQUIRE(wl.InList(svStruct));
+		std::string_view svClass = "class";
+		REQUIRE(!wl.InList(svClass));
+
+		// Test single characters
+		std::string_view svI = "i";
+		REQUIRE(wl.InList(svI));
+		std::string_view svA = "a";
+		REQUIRE(!wl.InList(svA));
+
+		// Test prefix
+		std::string_view svPrefix = "gtk_prefix";
+		REQUIRE(wl.InList(svPrefix));
+	}
+
 	SECTION("InListUnicode") {
 		// "cheese" in English
 		// "kase" ('k', 'a with diaeresis', 's', 'e') in German
@@ -71,7 +90,7 @@ TEST_CASE("WordList") {
 
 	SECTION("WordAt") {
 		wl.Set("else struct");
-		REQUIRE(0 == strcmp(wl.WordAt(0), "else"));
+		REQUIRE_THAT(wl.WordAt(0), Catch::Matchers::Equals("else"));
 	}
 
 	SECTION("InListAbbreviated") {
@@ -150,8 +169,8 @@ TEST_CASE("WordClassifier") {
 
 	SECTION("ValueFor") {
 		wc.Allocate(key, 2);
-		wc.SetIdentifiers(key, "else if then");
-		wc.SetIdentifiers(type, "double float int long");
+		wc.SetIdentifiers(key, "else if then", false);
+		wc.SetIdentifiers(type, "double float int long", false);
 		REQUIRE(wc.ValueFor("if") == key);
 		REQUIRE(wc.ValueFor("double") == type);
 		REQUIRE(wc.ValueFor("fish") < 0);

@@ -73,7 +73,7 @@ using CharacterSet = CharacterSetArray<0x80>;
 template <typename T, typename... Args>
 constexpr bool AnyOf(T t, Args... args) noexcept {
 #if defined(__clang__)
-	static_assert(__is_integral(T));
+	static_assert(__is_integral(T) || __is_enum(T));
 #endif
 	return ((t == args) || ...);
 }
@@ -187,7 +187,12 @@ constexpr T MakeLowerCase(T ch) noexcept {
 }
 
 int CompareCaseInsensitive(const char *a, const char *b) noexcept;
+bool EqualCaseInsensitive(std::string_view a, std::string_view b) noexcept;
 int CompareNCaseInsensitive(const char *a, const char *b, size_t len) noexcept;
+
+constexpr bool StartsWith(std::string_view s, char start) noexcept {
+	return !s.empty() && (s.front() == start);
+}
 
 }
 

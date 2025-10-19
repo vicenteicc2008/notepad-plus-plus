@@ -46,8 +46,8 @@ u78 Utf8_16_Read::utf8_7bits_8bits()
 {
 	int rv = 1;
 	int ASCII7only = 1;
-	utf8 *sx	= (utf8 *)m_pBuf;
-	utf8 *endx	= sx + m_nLen;
+	utf8* sx = (utf8 *)m_pBuf;
+	utf8* endx = sx + m_nLen;
 
 	while (sx<endx)
 	{
@@ -70,10 +70,12 @@ u78 Utf8_16_Read::utf8_7bits_8bits()
 		else if ((*sx & (0x80+0x40+0x20)) == (0x80+0x40))
 		{					  // 110xxxvv 10nnnnnn, 11 bit character
 			ASCII7only=0;
-			if (std::distance(sx, endx) < 2) {
+			if (std::distance(sx, endx) < 2)
+			{
 				rv=0; break;
 			}
-			if ( (sx[1]&(0x80+0x40)) != 0x80) {
+			if ( (sx[1]&(0x80+0x40)) != 0x80)
+			{
 				rv=0; break;
 			}
 			sx+=2;
@@ -81,10 +83,12 @@ u78 Utf8_16_Read::utf8_7bits_8bits()
 		else if ((*sx & (0x80+0x40+0x20+0x10)) == (0x80+0x40+0x20))
 		{								// 1110qqqq 10xxxxvv 10nnnnnn, 16 bit character
 			ASCII7only=0;
-			if (std::distance(sx, endx) < 3) {
+			if (std::distance(sx, endx) < 3)
+			{
 				rv=0; break;
 			}
-			if ((sx[1]&(0x80+0x40)) != 0x80 || (sx[2]&(0x80+0x40)) != 0x80) {
+			if ((sx[1]&(0x80+0x40)) != 0x80 || (sx[2]&(0x80+0x40)) != 0x80)
+			{
 				rv=0; break;
 			}
 			sx+=3;
@@ -92,10 +96,12 @@ u78 Utf8_16_Read::utf8_7bits_8bits()
 		else if ((*sx & (0x80+0x40+0x20+0x10+0x8)) == (0x80+0x40+0x20+0x10))
 		{								// 11110qqq 10xxxxvv 10nnnnnn 10mmmmmm, 21 bit character
 			ASCII7only=0;
-			if (std::distance(sx, endx) < 4) {
+			if (std::distance(sx, endx) < 4)
+			{
 				rv=0; break;
 			}
-			if ((sx[1]&(0x80+0x40)) != 0x80 || (sx[2]&(0x80+0x40)) != 0x80 || (sx[3]&(0x80+0x40)) != 0x80) {
+			if ((sx[1]&(0x80+0x40)) != 0x80 || (sx[2]&(0x80+0x40)) != 0x80 || (sx[3]&(0x80+0x40)) != 0x80)
+			{
 				rv=0; break;
 			}
 			sx+=4;
@@ -134,50 +140,62 @@ size_t Utf8_16_Read::convert(char* buf, size_t len)
     {
 		case uni7Bit:
         case uni8Bit:
-        case uniCookie: {
+        case uniCookie:
+		{
             // Do nothing, pass through
 			m_nAllocatedBufSize = 0;
             m_pNewBuf = m_pBuf;
 			m_nNewBufSize = len;
-            break;
         }
-        case uniUTF8: {
+		break;
+
+        case uniUTF8:
+		{
             // Pass through after BOM
 			m_nAllocatedBufSize = 0;
             m_pNewBuf = m_pBuf + nSkip;
 			m_nNewBufSize = len - nSkip;
-            break;
-        }    
+        }
+		break;
+
         case uni16BE_NoBOM:
         case uni16LE_NoBOM:
         case uni16BE:
-        case uni16LE: {
-            size_t newSize = len + len / 2 + 1;
+        case uni16LE:
+		{
+            size_t newSize = (len + len % 2) + (len + len % 2) / 2;
             
 			if (m_nAllocatedBufSize != newSize)
             {
 				if (m_pNewBuf)
 					delete [] m_pNewBuf;
                 m_pNewBuf  = NULL;
+				m_nAllocatedBufSize = 0;
                 m_pNewBuf  = new ubyte[newSize];
-				m_nAllocatedBufSize = newSize;
+				if (m_pNewBuf)
+				{
+					m_nAllocatedBufSize = newSize;
+				}
             }
-            
-            ubyte* pCur = m_pNewBuf;
-            
-            m_Iter16.set(m_pBuf + nSkip, len - nSkip, m_eEncoding);
 
-			while (m_Iter16)
+			if (m_nAllocatedBufSize)
 			{
-				++m_Iter16;
-				utf8 c;
-				while (m_Iter16.get(&c))
-					*pCur++ = c;
-			}
-			m_nNewBufSize = pCur - m_pNewBuf;
+				ubyte* pCur = m_pNewBuf;
 
-            break;
+				m_Iter16.set(m_pBuf + nSkip, len - nSkip, m_eEncoding);
+
+				while (m_Iter16)
+				{
+					++m_Iter16;
+					utf8 c;
+					while (m_Iter16.get(&c))
+						*pCur++ = c;
+				}
+				m_nNewBufSize = pCur - m_pNewBuf;
+			}
         }
+		break;
+
         default:
             break;
     }
@@ -274,6 +292,7 @@ Utf8_16_Write::Utf8_16_Write()
 	m_pNewBuf = NULL;
 	m_bFirstWrite = true;
 	m_nBufSize = 0;
+	m_dwLastFileError = NO_ERROR;
 }
 
 Utf8_16_Write::~Utf8_16_Write()
@@ -281,12 +300,15 @@ Utf8_16_Write::~Utf8_16_Write()
 	closeFile();
 }
 
-bool Utf8_16_Write::openFile(const TCHAR *name)
+bool Utf8_16_Write::openFile(const wchar_t *name)
 {
-	m_pFile = std::make_unique<Win32_IO_File>(name);
+	m_dwLastFileError = NO_ERROR;
 
+	m_pFile = std::make_unique<Win32_IO_File>(name);
 	if (!m_pFile)
 		return false;
+
+	m_dwLastFileError = m_pFile->getLastErrorCode();
 
 	if (!m_pFile->isOpened())
 	{
@@ -301,137 +323,180 @@ bool Utf8_16_Write::openFile(const TCHAR *name)
 
 bool Utf8_16_Write::writeFile(const void* p, size_t _size)
 {
-    // no file open
+	m_dwLastFileError = NO_ERROR;
+
+	// no file open
 	if (!m_pFile)
-    {
 		return false;
-	}
 
 	if (m_bFirstWrite)
-    {
-        switch (m_eEncoding)
-        {
-            case uniUTF8: {
-                if (!m_pFile->write(k_Boms[m_eEncoding], 3))
+	{
+		switch (m_eEncoding)
+		{
+			case uniUTF8:
+			{
+				if (!m_pFile->write(k_Boms[m_eEncoding], 3))
+				{
+					m_dwLastFileError = m_pFile->getLastErrorCode();
 					return false;
-                break;
-            }    
-            case uni16BE:
-            case uni16LE:
-                if (!m_pFile->write(k_Boms[m_eEncoding], 2))
+				}
+			}
+			break;
+
+			case uni16BE:
+			case uni16LE:
+			{
+				if (!m_pFile->write(k_Boms[m_eEncoding], 2))
+				{
+					m_dwLastFileError = m_pFile->getLastErrorCode();
 					return false;
-                break;
-            default:
-                // nothing to do
-                break;
-        }
+				}
+			}
+			break;
+
+			default:
+			{
+				// nothing to do
+			}
+			break;
+		}
 		m_bFirstWrite = false;
-    }
+	}
 
-    bool isOK = false;
+	bool isOK = false;
 
-    switch (m_eEncoding)
-    {
+	switch (m_eEncoding)
+	{
 		case uni7Bit:
-        case uni8Bit:
-        case uniCookie:
-        case uniUTF8: {
-            // Normal write
+		case uni8Bit:
+		case uniCookie:
+		case uniUTF8:
+		{
+			// Normal write
 			if (m_pFile->write(p, _size))
 				isOK = true;
-            break;
-        }
-        case uni16BE_NoBOM:
-        case uni16LE_NoBOM:
-        case uni16BE:
-        case uni16LE: {
-			static const unsigned int bufSize = 64*1024;
+			m_dwLastFileError = m_pFile->getLastErrorCode();
+		}
+		break;
+
+		case uni16BE_NoBOM:
+		case uni16LE_NoBOM:
+		case uni16BE:
+		case uni16LE:
+		{
+			static const unsigned int bufSize = 64 * 1024;
 			utf16* buf = new utf16[bufSize];
-            
-            Utf8_Iter iter8;
-            iter8.set(static_cast<const ubyte*>(p), _size, m_eEncoding);
+
+			Utf8_Iter iter8;
+			iter8.set(static_cast<const ubyte*>(p), _size, m_eEncoding);
 
 			unsigned int bufIndex = 0;
-			while (iter8) {
+			while (iter8)
+			{
 				++iter8;
 				while ((bufIndex < bufSize) && iter8.canGet())
-					iter8.get(&buf [bufIndex++]);
+					iter8.get(&buf[bufIndex++]);
 
-				if (bufIndex == bufSize || !iter8) {
-					if (!m_pFile->write(buf, bufIndex*sizeof(utf16))) return 0;
+				if (bufIndex == bufSize || !iter8)
+				{
+					if (!m_pFile->write(buf, bufIndex * sizeof(utf16)))
+					{
+						m_dwLastFileError = m_pFile->getLastErrorCode();
+						delete[] buf;
+						return 0;
+					}
 					bufIndex = 0;
 				}
 			}
 			isOK = true;
 			delete[] buf;
-            break;
-        }    
-        default:
-            break;
-    }
+		}
+		break;
 
-    return isOK;
+		default:
+			break;
+	}
+
+	return isOK;
 }
 
 
 size_t Utf8_16_Write::convert(char* p, size_t _size)
 {
 	if (m_pNewBuf)
-    {
+	{
 		delete [] m_pNewBuf;
 		m_pNewBuf = NULL;
+		m_nBufSize = 0;
 	}
 
-    switch (m_eEncoding)
-    {
+	try
+	{
+		switch (m_eEncoding)
+		{
 		case uni7Bit:
-        case uni8Bit:
-        case uniCookie: {
-            // Normal write
-            m_nBufSize = _size;
-            m_pNewBuf = (ubyte*)new ubyte[m_nBufSize];
-            memcpy(m_pNewBuf, p, _size);
-            break;
-        }
-        case uniUTF8: {
-            m_nBufSize = _size + 3;
-            m_pNewBuf = (ubyte*)new ubyte[m_nBufSize];
-            memcpy(m_pNewBuf, k_Boms[m_eEncoding], 3);
-            memcpy(&m_pNewBuf[3], p, _size);
-            break;
-        }
-        case uni16BE_NoBOM:
-        case uni16LE_NoBOM:
-        case uni16BE:
-        case uni16LE:
+		case uni8Bit:
+		case uniCookie:
+		{
+			// Normal write
+			m_pNewBuf = new ubyte[_size];
+			m_nBufSize = _size;
+			memcpy(m_pNewBuf, p, _size);
+		}
+		break;
+
+		case uniUTF8:
+		{
+			m_pNewBuf = new ubyte[_size + 3];
+			m_nBufSize = _size + 3;
+			memcpy(m_pNewBuf, k_Boms[m_eEncoding], 3);
+			memcpy(&m_pNewBuf[3], p, _size);
+		}
+		break;
+
+		case uni16BE_NoBOM:
+		case uni16LE_NoBOM:
+		case uni16BE:
+		case uni16LE:
 		{
 			utf16* pCur = NULL;
-            
-            if (m_eEncoding == uni16BE || m_eEncoding == uni16LE) {
-                // Write the BOM
-				m_pNewBuf = (ubyte*)new ubyte[sizeof(utf16) * (_size + 1)];
-                memcpy(m_pNewBuf, k_Boms[m_eEncoding], 2);
-	            pCur = (utf16*)&m_pNewBuf[2];
-            } else {
-				m_pNewBuf = (ubyte*)new ubyte[sizeof(utf16) * _size];
-	            pCur = (utf16*)m_pNewBuf;
+
+			if (m_eEncoding == uni16BE || m_eEncoding == uni16LE)
+			{
+				// Write the BOM
+				m_pNewBuf = new ubyte[sizeof(utf16) * (_size + 1)];
+				memcpy(m_pNewBuf, k_Boms[m_eEncoding], 2);
+				pCur = (utf16*)&m_pNewBuf[2];
+			}
+			else
+			{
+				m_pNewBuf = new ubyte[sizeof(utf16) * _size];
+				pCur = (utf16*)m_pNewBuf;
 			}
 
-            Utf8_Iter iter8;
-            iter8.set(reinterpret_cast<const ubyte*>(p), _size, m_eEncoding);
-            
-            for (; iter8; ++iter8) {
-                if (iter8.canGet()) {
-                    iter8.get(pCur++);
-                }
-            }
-            m_nBufSize = (const char*)pCur - (const char*)m_pNewBuf;
+			Utf8_Iter iter8;
+			iter8.set(reinterpret_cast<const ubyte*>(p), _size, m_eEncoding);
+
+			for (; iter8; ++iter8)
+			{
+				if (iter8.canGet())
+				{
+					iter8.get(pCur++);
+				}
+			}
+			m_nBufSize = (const char*)pCur - (const char*)m_pNewBuf;
+		}
+		break;
+
+		default:
 			break;
-        }
-        default:
-            break;
-    }
-    
+		}
+	}
+	catch (const std::bad_alloc&)
+	{
+		m_nBufSize = 0;
+	}
+
 	return m_nBufSize;
 }
 
@@ -451,7 +516,15 @@ void Utf8_16_Write::closeFile()
 	}
 
 	if (m_pFile)
+	{
+		m_pFile->close(); // explicit closing for getting the possible flushing/closing error code
+		m_dwLastFileError = m_pFile->getLastErrorCode();
 		m_pFile = nullptr;
+	}
+	else
+	{
+		m_dwLastFileError = NO_ERROR;
+	}
 }
 
 
@@ -499,30 +572,41 @@ void Utf8_Iter::operator++()
 	switch (m_eState)
     {
         case eStart:
-            if (*m_pRead < 0x80) {
-                m_code = *m_pRead;
+		{
+			if (*m_pRead < 0x80)
+			{
+				m_code = *m_pRead;
 				toStart();
-            } else if (*m_pRead < 0xE0) {
-                m_code = static_cast<utf16>(0x1f & *m_pRead);
-                m_eState = eFollow;
+			}
+			else if (*m_pRead < 0xE0)
+			{
+				m_code = static_cast<utf16>(0x1f & *m_pRead);
+				m_eState = eFollow;
 				m_count = 1;
-			} else if (*m_pRead < 0xF0) {
+			}
+			else if (*m_pRead < 0xF0)
+			{
 				m_code = static_cast<utf16>(0x0f & *m_pRead);
 				m_eState = eFollow;
 				m_count = 2;
-            } else {
-                m_code = static_cast<utf16>(0x07 & *m_pRead);
-                m_eState = eFollow;
+			}
+			else
+			{
+				m_code = static_cast<utf16>(0x07 & *m_pRead);
+				m_eState = eFollow;
 				m_count = 3;
-            }
-            break;
+			}
+		}
+        break;
 
         case eFollow:
-            m_code = (m_code << 6) | static_cast<utf8>(0x3F & *m_pRead);
+		{
+			m_code = (m_code << 6) | static_cast<utf8>(0x3F & *m_pRead);
 			m_count--;
 			if (m_count == 0)
 				toStart();
-            break;
+		}
+		break;
 	}
 	++m_pRead;
 }
@@ -625,36 +709,47 @@ void Utf16_Iter::operator++()
 	switch (m_eState)
 	{
         case eStart:
+		{
 			read();
-			if ((m_nCur16 >= 0xd800) && (m_nCur16 < 0xdc00)) {
+			if ((m_nCur16 >= 0xd800) && (m_nCur16 < 0xdc00))
+			{
 				m_eState = eSurrogate;
 				m_highSurrogate = m_nCur16;
 			}
-            else if (m_nCur16 < 0x80) {
-                pushout(static_cast<ubyte>(m_nCur16));
-                m_eState = eStart;
-            } else if (m_nCur16 < 0x800) {
-                pushout(static_cast<ubyte>(0xC0 | m_nCur16 >> 6));
-                pushout(static_cast<ubyte>(0x80 | (m_nCur16 & 0x3f)));
-                m_eState = eStart;
-            } else {
-                pushout(static_cast<ubyte>(0xE0 | (m_nCur16 >> 12)));
-                pushout(static_cast<ubyte>(0x80 | ((m_nCur16 >> 6) & 0x3f)));
-                pushout(static_cast<ubyte>(0x80 | (m_nCur16 & 0x3f)));
-                m_eState = eStart;
-            }
-            break;
+			else if (m_nCur16 < 0x80)
+			{
+				pushout(static_cast<ubyte>(m_nCur16));
+				m_eState = eStart;
+			}
+			else if (m_nCur16 < 0x800)
+			{
+				pushout(static_cast<ubyte>(0xC0 | m_nCur16 >> 6));
+				pushout(static_cast<ubyte>(0x80 | (m_nCur16 & 0x3f)));
+				m_eState = eStart;
+			}
+			else
+			{
+				pushout(static_cast<ubyte>(0xE0 | (m_nCur16 >> 12)));
+				pushout(static_cast<ubyte>(0x80 | ((m_nCur16 >> 6) & 0x3f)));
+				pushout(static_cast<ubyte>(0x80 | (m_nCur16 & 0x3f)));
+				m_eState = eStart;
+			}
+		}
+		break;
+
 		case eSurrogate:
+		{
 			read();
 			if ((m_nCur16 >= 0xDC00) && (m_nCur16 < 0xE000))
 			{ // valid surrogate pair
 				UINT code = 0x10000 + ((m_highSurrogate & 0x3ff) << 10) + (m_nCur16 & 0x3ff);
 				pushout(0xf0 | ((code >> 18) & 0x07));
 				pushout(0x80 | ((code >> 12) & 0x3f));
-				pushout(0x80 | ((code >>  6) & 0x3f));
+				pushout(0x80 | ((code >> 6) & 0x3f));
 				pushout(0x80 | (code & 0x3f));
 			}
 			m_eState = eStart;
-			break;
+		}
+		break;
     }
 }

@@ -35,6 +35,7 @@
 #include "sha-256.h"
 #include "calc_sha1.h"
 #include "sha512.h"
+#include "SortLocale.h"
 
 using namespace std;
 
@@ -82,19 +83,19 @@ void Notepad_plus::command(int id)
 			GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, dateFlag, &currentTime, NULL, dateStr, sizeof(dateStr) / sizeof(dateStr[0]), NULL);
 			GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, &currentTime, NULL, timeStr, sizeof(timeStr) / sizeof(timeStr[0]));
 
-			generic_string dateTimeStr;
+			wstring dateTimeStr;
 			if (NppParameters::getInstance().getNppGUI()._dateTimeReverseDefaultOrder)
 			{
 				// reverse default order: DATE + TIME
 				dateTimeStr = dateStr;
-				dateTimeStr += TEXT(" ");
+				dateTimeStr += L" ";
 				dateTimeStr += timeStr;
 			}
 			else
 			{
 				// default: TIME + DATE (Microsoft Notepad behaviour)
 				dateTimeStr = timeStr;
-				dateTimeStr += TEXT(" ");
+				dateTimeStr += L" ";
 				dateTimeStr += dateStr;
 			}
 			_pEditView->execute(SCI_BEGINUNDOACTION);
@@ -112,7 +113,7 @@ void Notepad_plus::command(int id)
 			::GetLocalTime(&currentTime);
 
 			NppGUI& nppGUI = NppParameters::getInstance().getNppGUI();
-			generic_string dateTimeStr = getDateTimeStrFrom(nppGUI._dateTimeFormat, currentTime);
+			wstring dateTimeStr = getDateTimeStrFrom(nppGUI._dateTimeFormat, currentTime);
 
 			_pEditView->execute(SCI_BEGINUNDOACTION);
 
@@ -131,7 +132,7 @@ void Notepad_plus::command(int id)
 
 		case IDM_FILE_OPEN_FOLDER:
 		{
-			Command cmd(TEXT("explorer /select,\"$(FULL_CURRENT_PATH)\""));
+			Command cmd(L"explorer /select,\"$(FULL_CURRENT_PATH)\"");
 			cmd.run(_pPublicInterface->getHSelf());
 		}
 		break;
@@ -139,26 +140,31 @@ void Notepad_plus::command(int id)
 		case IDM_FILE_OPEN_CMD:
 		{
 			Command cmd(NppParameters::getInstance().getNppGUI()._commandLineInterpreter.c_str());
-			cmd.run(_pPublicInterface->getHSelf(), TEXT("$(CURRENT_DIRECTORY)"));
+			cmd.run(_pPublicInterface->getHSelf(), L"$(CURRENT_DIRECTORY)");
 		}
 		break;
 
 		case IDM_FILE_CONTAININGFOLDERASWORKSPACE:
 		{
-			TCHAR currentFile[CURRENTWORD_MAXLENGTH] = { '\0' };
-			TCHAR currentDir[CURRENTWORD_MAXLENGTH] = { '\0' };
-			::SendMessage(_pPublicInterface->getHSelf(), NPPM_GETFULLCURRENTPATH, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentFile));
-			::SendMessage(_pPublicInterface->getHSelf(), NPPM_GETCURRENTDIRECTORY, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentDir));
+			const int strSize = CURRENTWORD_MAXLENGTH;
+			auto currentFile = std::make_unique<wchar_t[]>(strSize);
+			std::fill_n(currentFile.get(), strSize, L'\0');
+
+			auto currentDir = std::make_unique<wchar_t[]>(strSize);
+			std::fill_n(currentDir.get(), strSize, L'\0');
+
+			::SendMessage(_pPublicInterface->getHSelf(), NPPM_GETFULLCURRENTPATH, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentFile.get()));
+			::SendMessage(_pPublicInterface->getHSelf(), NPPM_GETCURRENTDIRECTORY, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentDir.get()));
 	
 			if (!_pFileBrowser)
 			{
 				command(IDM_VIEW_FILEBROWSER);
 			}
 
-			vector<generic_string> folders;
-			folders.push_back(currentDir);
+			vector<wstring> folders;
+			folders.push_back(currentDir.get());
 			
-			launchFileBrowser(folders, currentFile);
+			launchFileBrowser(folders, currentFile.get());
 		}
 		break;
 
@@ -167,7 +173,7 @@ void Notepad_plus::command(int id)
 			// Opens file in its default viewer. 
             // Has the same effect as double–clicking this file in Windows Explorer.
             BufferID buf = _pEditView->getCurrentBufferID();
-			HINSTANCE res = ::ShellExecute(NULL, TEXT("open"), buf->getFullPathName(), NULL, NULL, SW_SHOW);
+			HINSTANCE res = ::ShellExecute(NULL, L"open", buf->getFullPathName(), NULL, NULL, SW_SHOW);
 
 			// As per MSDN (https://msdn.microsoft.com/en-us/library/windows/desktop/bb762153(v=vs.85).aspx)
 			// If the function succeeds, it returns a value greater than 32.
@@ -175,33 +181,33 @@ void Notepad_plus::command(int id)
 			int retResult = static_cast<int>(reinterpret_cast<intptr_t>(res));
 			if (retResult <= 32)
 			{
-				generic_string errorMsg;
+				wstring errorMsg;
 				errorMsg += GetLastErrorAsString(retResult);
-				errorMsg += TEXT("An attempt was made to execute the below command.");
-				errorMsg += TEXT("\n----------------------------------------------------------");
-				errorMsg += TEXT("\nCommand: ");
+				errorMsg += L"An attempt was made to execute the below command.";
+				errorMsg += L"\n----------------------------------------------------------";
+				errorMsg += L"\nCommand: ";
 				errorMsg += buf->getFullPathName();
-				errorMsg += TEXT("\nError Code: ");
+				errorMsg += L"\nError Code: ";
 				errorMsg += intToString(retResult);
-				errorMsg += TEXT("\n----------------------------------------------------------");
+				errorMsg += L"\n----------------------------------------------------------";
 				
-				::MessageBox(_pPublicInterface->getHSelf(), errorMsg.c_str(), TEXT("ShellExecute - ERROR"), MB_ICONINFORMATION | MB_APPLMODAL);
+				::MessageBox(_pPublicInterface->getHSelf(), errorMsg.c_str(), L"ShellExecute - ERROR", MB_ICONINFORMATION | MB_APPLMODAL);
 			}
 		}
 		break;
 
-		case IDM_FILE_OPENFOLDERASWORSPACE:
+		case IDM_FILE_OPENFOLDERASWORKSPACE:
 		{
-			NativeLangSpeaker* pNativeSpeaker = NppParameters::getInstance().getNativeLangSpeaker();
-			generic_string openWorkspaceStr = pNativeSpeaker->getAttrNameStr(TEXT("Select a folder to add in Folder as Workspace panel"),
+			const NativeLangSpeaker* pNativeSpeaker = NppParameters::getInstance().getNativeLangSpeaker();
+			wstring openWorkspaceStr = pNativeSpeaker->getAttrNameStr(L"Select a folder to add in Folder as Workspace panel",
 				FOLDERASWORKSPACE_NODE, "SelectFolderFromBrowserString");
-			generic_string folderPath = folderBrowser(_pPublicInterface->getHSelf(), openWorkspaceStr);
+			wstring folderPath = folderBrowser(_pPublicInterface->getHSelf(), openWorkspaceStr);
 			if (!folderPath.empty())
 			{
 				if (_pFileBrowser == nullptr) // first launch, check in params to open folders
 				{
-					vector<generic_string> dummy;
-					generic_string emptyStr;
+					vector<wstring> dummy;
+					wstring emptyStr;
 					launchFileBrowser(dummy, emptyStr);
 					if (_pFileBrowser != nullptr)
 					{
@@ -255,7 +261,7 @@ void Notepad_plus::command(int id)
 				auto files = _pDocumentListPanel->getSelectedFiles(false);
 				for (auto&& sel : files)
 					buffers.push_back(MainFileManager.getBufferByID(sel._bufID));
-				buf2Clipborad(buffers, id == IDM_DOCLIST_COPYPATHS, _pDocumentListPanel->getHSelf());
+				buf2Clipboard(buffers, id == IDM_DOCLIST_COPYPATHS, _pDocumentListPanel->getHSelf());
 			}
 			break;
 
@@ -277,13 +283,18 @@ void Notepad_plus::command(int id)
 		{
 			bool isSnapshotMode = NppParameters::getInstance().getNppGUI().isSnapshotMode();
 			fileCloseAll(isSnapshotMode, false);
-            checkDocState();
+			checkDocState();
 			break;
 		}
 
 		case IDM_FILE_CLOSEALL_BUT_CURRENT :
 			fileCloseAllButCurrent();
-            checkDocState();
+			checkDocState();
+			break;
+
+		case IDM_FILE_CLOSEALL_BUT_PINNED :
+			fileCloseAllButPinned();
+			checkDocState();
 			break;
 
 		case IDM_FILE_CLOSEALL_TOLEFT :
@@ -354,16 +365,55 @@ void Notepad_plus::command(int id)
 			checkUndoState();
 			break;
 		}
-
+		
 		case IDM_EDIT_CUT:
-			_pEditView->execute(WM_CUT);
-			checkClipboard();
+		{
+			HWND focusedHwnd = ::GetFocus();
+			if (focusedHwnd == _pEditView->getHSelf())
+			{
+				if (_pEditView->hasSelection()) // Cut normally
+				{
+					_pEditView->execute(WM_CUT);
+				}
+				else if (NppParameters::getInstance().getSVP()._lineCopyCutWithoutSelection) // Cut the entire line with EOL
+				{
+					_pEditView->execute(SCI_COPYALLOWLINE);
+					_pEditView->execute(SCI_LINEDELETE);
+				}
+			}
+			else
+			{
+				::SendMessage(focusedHwnd, WM_CUT, 0, 0);
+			}
+			checkClipboard(); // for enabling possible Paste command
 			break;
+		}
 
 		case IDM_EDIT_COPY:
-			_pEditView->execute(WM_COPY);
-			checkClipboard();
+		{
+			HWND focusedHwnd = ::GetFocus();
+			if (focusedHwnd == _pEditView->getHSelf())
+			{
+				if (_pEditView->hasSelection())
+				{
+					_pEditView->execute(WM_COPY);
+				}
+				else if (NppParameters::getInstance().getSVP()._lineCopyCutWithoutSelection)
+				{
+					_pEditView->execute(SCI_COPYALLOWLINE); // Copy without selected text, it will copy the whole line with EOL, for pasting before any line where the caret is.
+				}
+			}
+			else
+			{
+				Finder* finder = _findReplaceDlg.getFinderFrom(focusedHwnd);
+				if (finder)  // Search result
+					finder->scintillaExecute(WM_COPY);
+				else
+					::SendMessage(focusedHwnd, WM_COPY, 0, 0);
+			}
+			checkClipboard(); // for enabling possible Paste command
 			break;
+		}
 
 		case IDM_EDIT_COPY_LINK:
 		{
@@ -385,66 +435,107 @@ void Notepad_plus::command(int id)
 			if (!textLen)
 				return;
 
-			char *pBinText = new char[textLen + 1];
-			_pEditView->getSelectedText(pBinText, textLen + 1);
+			const size_t strSize = textLen + 1;
+			auto pBinText = std::make_unique<char[]>(strSize);
+			std::fill_n(pBinText.get(), strSize, '\0');
 
-			// Open the clipboard, and empty it.
-			if (!OpenClipboard(NULL))
+			_pEditView->getSelectedTextToMultiChar(pBinText.get(), textLen + 1);
+
+			// Open the clipboard and empty it.
+			if (!::OpenClipboard(NULL))
 				return;
-			EmptyClipboard();
+			if (!::EmptyClipboard())
+			{
+				::CloseClipboard();
+				return;
+			}
 
 			// Allocate a global memory object for the text.
-			HGLOBAL hglbCopy = GlobalAlloc(GMEM_MOVEABLE, (textLen + 1) * sizeof(unsigned char));
-			if (hglbCopy == NULL)
+			HGLOBAL hglbCopy = ::GlobalAlloc(GMEM_MOVEABLE, (textLen + 1) * sizeof(unsigned char));
+			if (!hglbCopy)
 			{
-				CloseClipboard();
+				::CloseClipboard();
 				return;
 			}
 
 			// Lock the handle and copy the text to the buffer.
-			unsigned char *lpucharCopy = (unsigned char *)GlobalLock(hglbCopy);
-			memcpy(lpucharCopy, pBinText, textLen * sizeof(unsigned char));
+			unsigned char *lpucharCopy = (unsigned char *)::GlobalLock(hglbCopy);
+			if (!lpucharCopy)
+			{
+				::GlobalFree(hglbCopy);
+				::CloseClipboard();
+				return;
+			}
+			memcpy(lpucharCopy, pBinText.get(), textLen * sizeof(unsigned char));
 			lpucharCopy[textLen] = 0;    // null character
 
-			delete[] pBinText;
+			::GlobalUnlock(hglbCopy);
 
-			GlobalUnlock(hglbCopy);
+			pBinText.reset(nullptr); // free possible big membuf ASAP
 
 			// Place the handle on the clipboard.
-			SetClipboardData(CF_TEXT, hglbCopy);
-
+			if (!::SetClipboardData(CF_TEXT, hglbCopy))
+			{
+				::GlobalFree(hglbCopy);
+				::CloseClipboard();
+				return;
+			}
 
 			// Allocate a global memory object for the text length.
-			HGLOBAL hglbLenCopy = GlobalAlloc(GMEM_MOVEABLE, sizeof(unsigned long));
-			if (hglbLenCopy == NULL)
+			HGLOBAL hglbLenCopy = ::GlobalAlloc(GMEM_MOVEABLE, sizeof(unsigned long));
+			if (!hglbLenCopy)
 			{
-				CloseClipboard();
+				::CloseClipboard();
 				return;
 			}
 
 			// Lock the handle and copy the text to the buffer.
-			unsigned long *lpLenCopy = (unsigned long *)GlobalLock(hglbLenCopy);
+			unsigned long *lpLenCopy = (unsigned long *)::GlobalLock(hglbLenCopy);
+			if (!lpLenCopy)
+			{
+				::CloseClipboard();
+				return;
+			}
 			*lpLenCopy = static_cast<unsigned long>(textLen);
 
-			GlobalUnlock(hglbLenCopy);
+			::GlobalUnlock(hglbLenCopy);
 
 			// Place the handle on the clipboard.
-			UINT f = RegisterClipboardFormat(CF_NPPTEXTLEN);
-			SetClipboardData(f, hglbLenCopy);
+			UINT cf_nppTextLen = ::RegisterClipboardFormat(CF_NPPTEXTLEN);
+			::SetClipboardData(cf_nppTextLen, hglbLenCopy);
 
-			CloseClipboard();
+			::CloseClipboard();
 
 			if (id == IDM_EDIT_CUT_BINARY)
 				_pEditView->execute(SCI_REPLACESEL, 0, reinterpret_cast<LPARAM>(""));
+
+			checkClipboard(); // for enabling possible Paste command
 		}
 		break;
 
 		case IDM_EDIT_PASTE:
 		{
 			std::lock_guard<std::mutex> lock(command_mutex);
-			intptr_t eolMode = _pEditView->execute(SCI_GETEOLMODE);
-			_pEditView->execute(SCI_PASTE);
-			_pEditView->execute(SCI_CONVERTEOLS, eolMode);
+			HWND focusedHwnd = ::GetFocus();
+			if (focusedHwnd == _pEditView->getHSelf())
+			{
+				size_t nbSelections = _pEditView->execute(SCI_GETSELECTIONS);
+				Buffer* buf = getCurrentBuffer();
+				bool isRO = buf->isReadOnly();
+				LRESULT selectionMode = _pEditView->execute(SCI_GETSELECTIONMODE);
+				if (nbSelections > 1 && !isRO && selectionMode == SC_SEL_STREAM)
+				{
+					bool isPasteDone = _pEditView->pasteToMultiSelection();
+					if (isPasteDone)
+						return;
+				}
+
+				_pEditView->execute(SCI_PASTE);
+			}
+			else
+			{
+				::SendMessage(focusedHwnd, WM_PASTE, 0, 0);
+			}
 		}
 		break;
 
@@ -498,54 +589,62 @@ void Notepad_plus::command(int id)
 				return;
 
 			HWND hwnd = _pPublicInterface->getHSelf();
-			TCHAR curentWord[CURRENTWORD_MAXLENGTH] = { '\0' };
-			::SendMessage(hwnd, NPPM_GETFILENAMEATCURSOR, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(curentWord));
+
+			const int strSize = CURRENTWORD_MAXLENGTH;
+			auto currentWord = std::make_unique<wchar_t[]>(strSize);
+			std::fill_n(currentWord.get(), strSize, L'\0');
+
+			::SendMessage(hwnd, NPPM_GETFILENAMEATCURSOR, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentWord.get()));
 			
-			TCHAR cmd2Exec[CURRENTWORD_MAXLENGTH] = { '\0' };
+			wchar_t cmd2Exec[CURRENTWORD_MAXLENGTH] = { '\0' };
 			if (id == IDM_EDIT_OPENINFOLDER)
 			{
-				wcscpy_s(cmd2Exec, TEXT("explorer"));
+				wcscpy_s(cmd2Exec, L"explorer");
 			}
 			else
 			{
 				::SendMessage(hwnd, NPPM_GETNPPFULLFILEPATH, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(cmd2Exec));
 			}
 
-			// Full file path
-			if (::PathFileExists(curentWord))
+			// Full file path: could be a folder or a file
+			if (doesPathExist(currentWord.get()))
 			{
-				generic_string fullFilePath = id == IDM_EDIT_OPENINFOLDER ? TEXT("/select,") : TEXT("");
-				fullFilePath += TEXT("\"");
-				fullFilePath += curentWord;
-				fullFilePath += TEXT("\"");
+				wstring fullFilePath = id == IDM_EDIT_OPENINFOLDER ? L"/select," : L"";
+				fullFilePath += L"\"";
+				fullFilePath += currentWord.get();
+				fullFilePath += L"\"";
 
 				if (id == IDM_EDIT_OPENINFOLDER ||
-					(id == IDM_EDIT_OPENASFILE && !::PathIsDirectory(curentWord)))
-					::ShellExecute(hwnd, TEXT("open"), cmd2Exec, fullFilePath.c_str(), TEXT("."), SW_SHOW);
+					(id == IDM_EDIT_OPENASFILE && !doesDirectoryExist(currentWord.get())))
+					::ShellExecute(hwnd, L"open", cmd2Exec, fullFilePath.c_str(), L".", SW_SHOW);
 			}
-			else // Full file path - need concatenate with current full file path
+			else // Relative file path - need concatenate with current full file path
 			{
-				TCHAR currentDir[CURRENTWORD_MAXLENGTH] = { '\0' };
-				::SendMessage(hwnd, NPPM_GETCURRENTDIRECTORY, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentDir));
+				auto currentDir = std::make_unique<wchar_t[]>(strSize);
+				std::fill_n(currentDir.get(), strSize, L'\0');
 
-				generic_string fullFilePath = id == IDM_EDIT_OPENINFOLDER ? TEXT("/select,") : TEXT("");
-				fullFilePath += TEXT("\"");
-				fullFilePath += currentDir;
-				fullFilePath += TEXT("\\");
-				fullFilePath += curentWord;
+				::SendMessage(hwnd, NPPM_GETCURRENTDIRECTORY, CURRENTWORD_MAXLENGTH, reinterpret_cast<LPARAM>(currentDir.get()));
 
-				if ((id == IDM_EDIT_OPENASFILE &&
-					(!::PathFileExists(fullFilePath.c_str() + 1) || ::PathIsDirectory(fullFilePath.c_str() + 1))))
+				wstring fullFilePath = id == IDM_EDIT_OPENINFOLDER ? L"/select," : L"";
+				fullFilePath += L"\"";
+				fullFilePath += currentDir.get();
+				fullFilePath += L"\\";
+				fullFilePath += currentWord.get();
+
+				if ((id == IDM_EDIT_OPENASFILE && 
+					(!doesFileExist(fullFilePath.c_str() + 1)))) // + 1 for skipping the 1st char '"'
 				{
 					_nativeLangSpeaker.messageBox("FilePathNotFoundWarning",
 						_pPublicInterface->getHSelf(),
-						TEXT("The file you're trying to open doesn't exist."),
-						TEXT("File Open"),
+						L"The file you're trying to open doesn't exist.",
+						L"File Open",
 						MB_OK | MB_APPLMODAL);
 					return;
 				}
-				fullFilePath += TEXT("\"");
-				::ShellExecute(hwnd, TEXT("open"), cmd2Exec, fullFilePath.c_str(), TEXT("."), SW_SHOW);
+				// else id == IDM_EDIT_OPENINFOLDER - do it anyway. (even the last part does not exist, it doesn't matter)
+
+				fullFilePath += L"\"";
+				::ShellExecute(hwnd, L"open", cmd2Exec, fullFilePath.c_str(), L".", SW_SHOW);
 			}
 		}
 		break;
@@ -556,36 +655,36 @@ void Notepad_plus::command(int id)
 				return;
 
 			const NppGUI & nppGui = (NppParameters::getInstance()).getNppGUI();
-			generic_string url;
+			wstring url;
 			if (nppGui._searchEngineChoice == nppGui.se_custom)
 			{
 				url = nppGui._searchEngineCustom;
 				url.erase(std::remove_if(url.begin(), url.end(), [](_TUCHAR x) {return _istspace(x); }),
 					url.end());
 
-				auto httpPos = url.find(TEXT("http://"));
-				auto httpsPos = url.find(TEXT("https://"));
+				auto httpPos = url.find(L"http://");
+				auto httpsPos = url.find(L"https://");
 
 				if (url.empty() || (httpPos != 0 && httpsPos != 0)) // if string is not a url (for launching only browser)
 				{
-					url = TEXT("https://www.google.com/search?q=$(CURRENT_WORD)");
+					url = L"https://www.google.com/search?q=$(CURRENT_WORD)";
 				}
 			}
 			else if (nppGui._searchEngineChoice == nppGui.se_duckDuckGo || nppGui._searchEngineChoice == nppGui.se_bing)
 			{
-				url = TEXT("https://duckduckgo.com/?q=$(CURRENT_WORD)");
+				url = L"https://duckduckgo.com/?q=$(CURRENT_WORD)";
 			}
 			else if (nppGui._searchEngineChoice == nppGui.se_google)
 			{
-				url = TEXT("https://www.google.com/search?q=$(CURRENT_WORD)");
+				url = L"https://www.google.com/search?q=$(CURRENT_WORD)";
 			}
 			else if (nppGui._searchEngineChoice == nppGui.se_yahoo)
 			{
-				url = TEXT("https://search.yahoo.com/search?q=$(CURRENT_WORD)");
+				url = L"https://search.yahoo.com/search?q=$(CURRENT_WORD)";
 			}
 			else if (nppGui._searchEngineChoice == nppGui.se_stackoverflow)
 			{
-				url = TEXT("https://stackoverflow.com/search?q=$(CURRENT_WORD)");
+				url = L"https://stackoverflow.com/search?q=$(CURRENT_WORD)";
 			}
 
 			Command cmd(url.c_str());
@@ -596,7 +695,7 @@ void Notepad_plus::command(int id)
 		case IDM_EDIT_CHANGESEARCHENGINE:
 		{
 			command(IDM_SETTING_PREFERENCE);
-			_preference.showDialogByName(TEXT("SearchEngine"));
+			_preference.showDialogByName(L"SearchEngine");
 		}
 		break;
 
@@ -750,8 +849,8 @@ void Notepad_plus::command(int id)
 
 				_nativeLangSpeaker.messageBox("SortingError",
 					_pPublicInterface->getHSelf(),
-					TEXT("Unable to perform numeric sorting due to line $INT_REPLACE$."),
-					TEXT("Sorting Error"),
+					L"Unable to perform numeric sorting due to line $INT_REPLACE$.",
+					L"Sorting Error",
 					MB_OK | MB_ICONINFORMATION | MB_APPLMODAL,
 					static_cast<int>(lineNo),
 					0);
@@ -765,6 +864,21 @@ void Notepad_plus::command(int id)
 				_pEditView->execute(SCI_SETSELECTIONSTART, posStart);
 				_pEditView->execute(SCI_SETSELECTIONEND, posEnd);
 			}
+		}
+		break;
+
+		case IDM_EDIT_SORTLINES_LOCALE_ASCENDING:
+		case IDM_EDIT_SORTLINES_LOCALE_DESCENDING:
+		{
+			std::lock_guard<std::mutex> lock(command_mutex);
+			SortLocale sortLocale;
+			auto result = sortLocale.sort(_pEditView, id == IDM_EDIT_SORTLINES_LOCALE_DESCENDING);
+			if (result.status)
+				_nativeLangSpeaker.messageBox(result.tagName.data(),
+					_pPublicInterface->getHSelf(),
+					result.message.data(),
+					result.status == MB_ICONERROR ? L"Sort Failed" : L"Sort not performed",
+					result.status | MB_OK | MB_APPLMODAL, 0, result.message.data());
 		}
 		break;
 
@@ -818,7 +932,7 @@ void Notepad_plus::command(int id)
 		{
 			if (_pDocumentListPanel && _pDocumentListPanel->isVisible())
 			{
-				_pDocumentListPanel->getFocus();
+				_pDocumentListPanel->grabFocus();
 			}
 			else
 			{
@@ -900,7 +1014,7 @@ void Notepad_plus::command(int id)
 		{
 			if (_pFileBrowser == nullptr) // first launch, check in params to open folders
 			{
-				NppParameters& nppParam = NppParameters::getInstance();
+				const NppParameters& nppParam = NppParameters::getInstance();
 				launchFileBrowser(nppParam.getFileBrowserRoots(), nppParam.getFileBrowserSelectedItemPath());
 				if (_pFileBrowser != nullptr)
 				{
@@ -920,8 +1034,8 @@ void Notepad_plus::command(int id)
 				}
 				else
 				{
-					vector<generic_string> dummy;
-					generic_string emptyStr;
+					vector<wstring> dummy;
+					wstring emptyStr;
 					launchFileBrowser(dummy, emptyStr);
 					checkMenuItem(IDM_VIEW_FILEBROWSER, true);
 					_toolBar.setCheck(IDM_VIEW_FILEBROWSER, true);
@@ -958,7 +1072,7 @@ void Notepad_plus::command(int id)
 		{
 			if (_pFuncList && _pFuncList->isVisible())
 			{
-				_pFuncList->getFocus();
+				_pFuncList->grabFocus();
 			}
 			else
 			{
@@ -1037,6 +1151,14 @@ void Notepad_plus::command(int id)
 		}
 		break;
 
+		case IDM_VIEW_TAB_START:
+		case IDM_VIEW_TAB_END:
+		{
+			size_t index = id == IDM_VIEW_TAB_START ? 0 : _pDocTab->nbItem() - 1;
+			switchToFile(_pDocTab->getBufferByIndex(index));
+		}
+		break;
+
 		case IDM_VIEW_TAB_NEXT:
 		{
 			const int current_index = _pDocTab->getCurrentTabIndex();
@@ -1091,8 +1213,8 @@ void Notepad_plus::command(int id)
 			tciMove.mask = tciShift.mask = TCIF_IMAGE | TCIF_TEXT | TCIF_PARAM;
 
 			const int strSizeMax = 256;
-			TCHAR strMove[strSizeMax] = { '\0' };
-			TCHAR strShift[strSizeMax] = { '\0' };
+			wchar_t strMove[strSizeMax] = { '\0' };
+			wchar_t strShift[strSizeMax] = { '\0' };
 
 			tciMove.pszText = strMove;
 			tciMove.cchTextMax = strSizeMax;
@@ -1191,17 +1313,17 @@ void Notepad_plus::command(int id)
 			Buffer * buf = _pEditView->getCurrentBuffer();
 			if (id == IDM_EDIT_FULLPATHTOCLIP)
 			{
-				str2Cliboard(buf->getFullPathName());
+				str2Clipboard(buf->getFullPathName(), _pPublicInterface->getHSelf());
 			}
 			else if (id == IDM_EDIT_CURRENTDIRTOCLIP)
 			{
-				generic_string dir(buf->getFullPathName());
-				PathRemoveFileSpec(dir);
-				str2Cliboard(dir);
+				wstring dir(buf->getFullPathName());
+				pathRemoveFileSpec(dir);
+				str2Clipboard(dir, _pPublicInterface->getHSelf());
 			}
 			else if (id == IDM_EDIT_FILENAMETOCLIP)
 			{
-				str2Cliboard(buf->getFileName());
+				str2Clipboard(buf->getFileName(), _pPublicInterface->getHSelf());
 			}
 		}
 		break;
@@ -1226,7 +1348,7 @@ void Notepad_plus::command(int id)
 							buffers.push_back(buf);
 					}
 				}
-				buf2Clipborad({ buffers.begin(), buffers.end() }, id == IDM_EDIT_COPY_ALL_PATHS, _pPublicInterface->getHSelf());
+				buf2Clipboard({ buffers.begin(), buffers.end() }, id == IDM_EDIT_COPY_ALL_PATHS, _pPublicInterface->getHSelf());
 			}
 			break;
 
@@ -1234,9 +1356,6 @@ void Notepad_plus::command(int id)
 		case IDM_SEARCH_REPLACE :
 		case IDM_SEARCH_MARK :
 		{
-			const int strSize = FINDREPLACE_MAXLENGTH;
-			TCHAR str[strSize] = { '\0' };
-
 			bool isFirstTime = !_findReplaceDlg.isCreated();
 
 			DIALOG_TYPE dlgID = FIND_DLG;
@@ -1246,15 +1365,7 @@ void Notepad_plus::command(int id)
 				dlgID = MARK_DLG;
 			_findReplaceDlg.doDialog(dlgID, _nativeLangSpeaker.isRTL());
 
-			const NppGUI & nppGui = (NppParameters::getInstance()).getNppGUI();
-			if (nppGui._fillFindFieldWithSelected)
-			{
-				_pEditView->getGenericSelectedText(str, strSize, nppGui._fillFindFieldSelectCaret);
-				if (lstrlen(str) <= FINDREPLACE_INSEL_TEXTSIZE_THRESHOLD)
-				{
-					_findReplaceDlg.setSearchText(str);
-				}
-			}
+			_findReplaceDlg.setSearchTextWithSettings();
 
 			setFindReplaceFolderFilter(NULL, NULL);
 
@@ -1271,9 +1382,6 @@ void Notepad_plus::command(int id)
 
 		case IDM_SEARCH_FINDINCREMENT :
 		{
-			const int strSize = FINDREPLACE_MAXLENGTH;
-			TCHAR str[strSize] = { '\0' };
-
 			static bool isFirstTime = true;
 			if (isFirstTime)
 			{
@@ -1281,8 +1389,8 @@ void Notepad_plus::command(int id)
 				isFirstTime = false;
 			}
 
-			_pEditView->getGenericSelectedText(str, strSize, false);
-			if (0 != str[0])         // the selected text is not empty, then use it
+			auto str = _pEditView->getSelectedTextToWChar(false);
+			if (str)         // the selected text is not empty, then use it
 				_incrementFindDlg.setSearchText(str, _pEditView->getCurrentBuffer()->getUnicodeMode() != uni8Bit);
 
 			_incrementFindDlg.display();
@@ -1295,26 +1403,28 @@ void Notepad_plus::command(int id)
 			if (_findReplaceDlg.isCreated())
 			{
 				FindOption op = _findReplaceDlg.getCurrentOptions();
-				NppParameters& nppParams = NppParameters::getInstance();
+				const NppParameters& nppParams = NppParameters::getInstance();
 				if ((id == IDM_SEARCH_FINDPREV) && (op._searchType == FindRegex) && !nppParams.regexBackward4PowerUser())
 				{
 					// regex upward search is disabled
 					// make this a no-action command
+
+					_findReplaceDlg.regexBackwardMsgBox();
 				}
 				else
 				{
 					op._whichDirection = (id == IDM_SEARCH_FINDNEXT ? DIR_DOWN : DIR_UP);
-					generic_string s = _findReplaceDlg.getText2search();
+					wstring s = _findReplaceDlg.getText2search();
 					FindStatus status = FSNoMessage;
 					_findReplaceDlg.processFindNext(s.c_str(), &op, &status);
 					if (status == FSEndReached)
 					{
-						generic_string msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-end-reached", TEXT("Find: Found the 1st occurrence from the top. The end of the document has been reached."));
+						wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-end-reached", FIND_STATUS_END_REACHED_TEXT);
 						_findReplaceDlg.setStatusbarMessage(msg, FSEndReached);
 					}
 					else if (status == FSTopReached)
 					{
-						generic_string msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-top-reached", TEXT("Find: Found the 1st occurrence from the bottom. The beginning of the document has been reached."));
+						wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-top-reached", FIND_STATUS_TOP_REACHED_TEXT);
 						_findReplaceDlg.setStatusbarMessage(msg, FSTopReached);
 					}
 				}
@@ -1329,11 +1439,11 @@ void Notepad_plus::command(int id)
 			if (isFirstTime)
 				_findReplaceDlg.doDialog(FIND_DLG, _nativeLangSpeaker.isRTL(), false);
 
-			const int strSize = FINDREPLACE_MAXLENGTH;
-			TCHAR str[strSize] = { '\0' };
-			_pEditView->getGenericSelectedText(str, strSize);
-			_findReplaceDlg.setSearchText(str);
+			const wchar_t* str = _findReplaceDlg.setSearchTextWithSettings();
+			if (!str) return;
+
 			_findReplaceDlg._env->_str2Search = str;
+
 			setFindReplaceFolderFilter(NULL, NULL);
 			if (isFirstTime)
 				_nativeLangSpeaker.changeFindReplaceDlgLang(_findReplaceDlg);
@@ -1346,12 +1456,12 @@ void Notepad_plus::command(int id)
 			_findReplaceDlg.processFindNext(str, &op, &status);
 			if (status == FSEndReached)
 			{
-				generic_string msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-end-reached", TEXT("Find: Found the 1st occurrence from the top. The end of the document has been reached."));
+				wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-end-reached", FIND_STATUS_END_REACHED_TEXT);
 				_findReplaceDlg.setStatusbarMessage(msg, FSEndReached);
 			}
 			else if (status == FSTopReached)
 			{
-				generic_string msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-top-reached", TEXT("Find: Found the 1st occurrence from the bottom. The beginning of the document has been reached."));
+				wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-top-reached", FIND_STATUS_TOP_REACHED_TEXT);
 				_findReplaceDlg.setStatusbarMessage(msg, FSTopReached);
 			}
         }
@@ -1382,9 +1492,8 @@ void Notepad_plus::command(int id)
 		case IDM_SEARCH_VOLATILE_FINDNEXT :
 		case IDM_SEARCH_VOLATILE_FINDPREV :
 		{
-			const int strSize = FINDREPLACE_MAXLENGTH;
-			TCHAR str[strSize] = { '\0' };
-			_pEditView->getGenericSelectedText(str, strSize);
+			auto str = _pEditView->getSelectedTextToWChar();
+			if (!str) return;
 
 			FindOption op;
 			op._isMatchCase = false;
@@ -1397,12 +1506,12 @@ void Notepad_plus::command(int id)
 			_findReplaceDlg.processFindNext(str, &op, &status);
 			if (status == FSEndReached)
 			{
-				generic_string msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-end-reached", TEXT("Find: Found the 1st occurrence from the top. The end of the document has been reached."));
+				wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-end-reached", FIND_STATUS_END_REACHED_TEXT);
 				_findReplaceDlg.setStatusbarMessage(msg, FSEndReached);
 			}
 			else if (status == FSTopReached)
 			{
-				generic_string msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-top-reached", TEXT("Find: Found the 1st occurrence from the bottom. The beginning of the document has been reached."));
+				wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-status-top-reached", FIND_STATUS_TOP_REACHED_TEXT);
 				_findReplaceDlg.setStatusbarMessage(msg, FSTopReached);
 			}
 		}
@@ -1426,21 +1535,9 @@ void Notepad_plus::command(int id)
 			else // (id == IDM_SEARCH_MARKALLEXT5)
 				styleID = SCE_UNIVERSAL_FOUND_STYLE_EXT5;
 
-			const int strSize = FINDREPLACE_MAXLENGTH;
-			TCHAR selectedText[strSize] = { '\0' };
-			TCHAR wordOnCaret[strSize] = { '\0' };
+			auto selectedText = _pEditView->getSelectedTextToWChar(true);
 
-			_pEditView->getGenericSelectedText(selectedText, strSize, false);
-			_pEditView->getGenericWordOnCaretPos(wordOnCaret, strSize);
-
-			if (selectedText[0] == '\0')
-			{
-				if (lstrlen(wordOnCaret) > 0)
-				{
-					_findReplaceDlg.markAll(wordOnCaret, styleID);
-				}
-			}
-			else
+			if (selectedText)
 			{
 				_findReplaceDlg.markAll(selectedText, styleID);
 			}
@@ -1616,19 +1713,19 @@ void Notepad_plus::command(int id)
 		}
 		break;
 
-        case IDM_EDIT_COLUMNMODETIP :
+		case IDM_EDIT_COLUMNMODETIP :
 		{
 			_nativeLangSpeaker.messageBox("ColumnModeTip",
 					_pPublicInterface->getHSelf(),
-					TEXT("There are 3 ways to switch to column-select mode:\r\n\r\n")
-					TEXT("1. (Keyboard and Mouse)  Hold Alt while left-click dragging\r\n\r\n")
-					TEXT("2. (Keyboard only)  Hold Alt+Shift while using arrow keys\r\n\r\n")
-					TEXT("3. (Keyboard or Mouse)\r\n")
-					TEXT("      Put caret at desired start of column block position, then\r\n")
-					TEXT("       execute \"Begin/End Select in Column Mode\" command;\r\n")
-					TEXT("      Move caret to desired end of column block position, then\r\n")
-					TEXT("       execute \"Begin/End Select in Column Mode\" command again\r\n"),
-					TEXT("Column Mode Tip"),
+					L"There are 3 ways to switch to column-select mode:\r\n\r\n"
+					L"1. (Keyboard and Mouse)  Hold Alt while left-click dragging\r\n\r\n"
+					L"2. (Keyboard only)  Hold Alt+Shift while using arrow keys\r\n\r\n"
+					L"3. (Keyboard or Mouse)\r\n"
+					L"      Put caret at desired start of column block position, then\r\n"
+					L"       execute \"Begin/End Select in Column Mode\" command;\r\n"
+					L"      Move caret to desired end of column block position, then\r\n"
+					L"       execute \"Begin/End Select in Column Mode\" command again\r\n",
+					L"Column Mode Tip",
 					MB_OK|MB_APPLMODAL);
 		}
 		break;
@@ -1680,6 +1777,15 @@ void Notepad_plus::command(int id)
 			bookmarkClearAll();
 		    break;
 
+	    case IDM_SEARCH_CHANGED_PREV:
+	    case IDM_SEARCH_CHANGED_NEXT:
+			changedHistoryGoTo(id);
+		    break;
+			
+		case IDM_SEARCH_CLEAR_CHANGE_HISTORY:
+			clearChangesHistory(currentView());
+			break;
+
         case IDM_LANG_USER_DLG :
         {
 		    bool isUDDlgVisible = false;
@@ -1711,7 +1817,7 @@ void Notepad_plus::command(int id)
 					::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
 
 					udd->display(false);
-					_mainWindowStatus &= ~WindowUserActive;
+					_mainWindowStatus &= static_cast<UCHAR>(~WindowUserActive);
 				}
 				else if ((isUDDlgDocked)&&(!isUDDlgVisible))
 				{
@@ -1761,10 +1867,10 @@ void Notepad_plus::command(int id)
 			bool forwards = id == IDM_EDIT_INS_TAB;
 			size_t selStartPos = _pEditView->execute(SCI_GETSELECTIONSTART);
 			size_t lineNumber = _pEditView->execute(SCI_LINEFROMPOSITION, selStartPos);
-			size_t numSelections = _pEditView->execute(SCI_GETSELECTIONS);
+			size_t nbSelections = _pEditView->execute(SCI_GETSELECTIONS);
 			size_t selEndPos = _pEditView->execute(SCI_GETSELECTIONEND);
 			size_t selEndLineNumber = _pEditView->execute(SCI_LINEFROMPOSITION, selEndPos);
-			if ((numSelections > 1) || (lineNumber != selEndLineNumber))
+			if ((nbSelections > 1) || (lineNumber != selEndLineNumber))
 			{
 				// multiple-selection or multi-line selection; use Scintilla SCI_TAB / SCI_BACKTAB behavior
 				_pEditView->execute(forwards ? SCI_TAB : SCI_BACKTAB);
@@ -1871,11 +1977,11 @@ void Notepad_plus::command(int id)
 			break;
 
 		case IDM_EDIT_PROPERCASE_FORCE:
-			_pEditView->convertSelectedTextToNewerCase(TITLECASE_FORCE);
+			_pEditView->convertSelectedTextToNewerCase(PROPERCASE_FORCE);
 			break;
 
 		case IDM_EDIT_PROPERCASE_BLEND:
-			_pEditView->convertSelectedTextToNewerCase(TITLECASE_BLEND);
+			_pEditView->convertSelectedTextToNewerCase(PROPERCASE_BLEND);
 			break;
 
 		case IDM_EDIT_SENTENCECASE_FORCE:
@@ -1975,24 +2081,111 @@ void Notepad_plus::command(int id)
 			wsTabConvert(space2TabAll);
 			break;
 
-		case IDM_EDIT_SETREADONLY:
+		case IDM_EDIT_TOGGLEREADONLY:
 		{
-			Buffer * buf = _pEditView->getCurrentBuffer();
+			Buffer* buf = _pEditView->getCurrentBuffer();
 			buf->setUserReadOnly(!buf->getUserReadOnly());
+			break;
 		}
-		break;
 
-		case IDM_EDIT_CLEARREADONLY:
+		case IDM_EDIT_SETREADONLYFORALLDOCS:
 		{
-			Buffer * buf = _pEditView->getCurrentBuffer();
+			changeReadOnlyUserModeForAllOpenedTabs(true);
+			break;
+		}
 
-			DWORD dwFileAttribs = ::GetFileAttributes(buf->getFullPathName());
-			dwFileAttribs &= ~FILE_ATTRIBUTE_READONLY;
+		case IDM_EDIT_CLEARREADONLYFORALLDOCS:
+		{
+			changeReadOnlyUserModeForAllOpenedTabs(false);
+			break;
+		}
 
-			::SetFileAttributes(buf->getFullPathName(), dwFileAttribs);
-			buf->setFileReadOnly(false);
+		case IDM_EDIT_TOGGLESYSTEMREADONLY:
+		{
+			Buffer* buf = _pEditView->getCurrentBuffer();
+			bool isSysReadOnly = false;
+			if (toggleReadOnlyFlagFromFileAttributes(buf->getFullPathName(), isSysReadOnly))
+			{
+				buf->setFileReadOnly(isSysReadOnly);
+			}
+			else
+			{
+				if (_isAdministrator)
+				{
+					MessageBox(_pPublicInterface->getHSelf(), GetLastErrorAsString(GetLastError()).c_str(),	L"Changing file read-only attribute failed", MB_OK | MB_ICONWARNING);
+				}
+				else
+				{
+					// Not in admin mode, and file might be protected. So we can't change the file attributes.
+					_nativeLangSpeaker.messageBox("NoAdminRight2ChangeReadOnlyFileAttribute",
+						_pPublicInterface->getHSelf(),
+						L"Please run Notepad++ as administrator to change the file attributes.",
+						L"Changing file read-only attribute failed",
+						MB_OK | MB_ICONWARNING);
+				}
+			}
+			break;
+		}
+
+		case IDM_EDIT_MULTISELECTALL:
+		case IDM_EDIT_MULTISELECTALLMATCHCASE:
+		case IDM_EDIT_MULTISELECTALLWHOLEWORD:
+		case IDM_EDIT_MULTISELECTALLMATCHCASEWHOLEWORD:
+		{
+			_multiSelectFlag = id == IDM_EDIT_MULTISELECTALL ? 0 :
+				(id == IDM_EDIT_MULTISELECTALLMATCHCASE ? SCFIND_MATCHCASE :
+					(id == IDM_EDIT_MULTISELECTALLWHOLEWORD ? SCFIND_WHOLEWORD: SCFIND_MATCHCASE| SCFIND_WHOLEWORD));
+
+			// Don't use _pEditView->hasSelection() because when multi-selection is active and main selection has no selection,
+			// it will cause an infinite loop on SCI_MULTIPLESELECTADDEACH. See:
+			// https://github.com/notepad-plus-plus/notepad-plus-plus/pull/14330#issuecomment-1797080251
+			bool hasSelection = (_pEditView->execute(SCI_GETSELECTIONSTART) != _pEditView->execute(SCI_GETSELECTIONEND));
+			if (!hasSelection)
+				_pEditView->expandWordSelection();
+
+			_pEditView->execute(SCI_TARGETWHOLEDOCUMENT);
+
+			// Firstly do a selection of the word on which the cursor is
+			_pEditView->execute(SCI_SETSEARCHFLAGS, _multiSelectFlag);
+			_pEditView->execute(SCI_MULTIPLESELECTADDEACH);
 		}
 		break;
+
+		case IDM_EDIT_MULTISELECTNEXT:
+		case IDM_EDIT_MULTISELECTNEXTMATCHCASE:
+		case IDM_EDIT_MULTISELECTNEXTWHOLEWORD:
+		case IDM_EDIT_MULTISELECTNEXTMATCHCASEWHOLEWORD:
+		{
+			_multiSelectFlag = id == IDM_EDIT_MULTISELECTNEXT ? 0 :
+				(id == IDM_EDIT_MULTISELECTNEXTMATCHCASE ? SCFIND_MATCHCASE :
+					(id == IDM_EDIT_MULTISELECTNEXTWHOLEWORD ? SCFIND_WHOLEWORD : SCFIND_MATCHCASE | SCFIND_WHOLEWORD));
+
+			_pEditView->execute(SCI_TARGETWHOLEDOCUMENT);
+			_pEditView->execute(SCI_SETSEARCHFLAGS, _multiSelectFlag);
+			_pEditView->execute(SCI_MULTIPLESELECTADDNEXT);
+		}
+		break;
+
+		case IDM_EDIT_MULTISELECTUNDO:
+		{
+			LRESULT n = _pEditView->execute(SCI_GETSELECTIONS);
+			if (n > 0)
+				_pEditView->execute(SCI_DROPSELECTIONN, n - 1);
+		}
+		break;
+
+		case IDM_EDIT_MULTISELECTSSKIP:
+		{
+			_pEditView->execute(SCI_TARGETWHOLEDOCUMENT);
+			_pEditView->execute(SCI_SETSEARCHFLAGS, _multiSelectFlag); // use the last used flag to select the next one
+			_pEditView->execute(SCI_MULTIPLESELECTADDNEXT);
+
+			LRESULT n = _pEditView->execute(SCI_GETSELECTIONS);
+			if (n > 1)
+				_pEditView->execute(SCI_DROPSELECTIONN, n - 2);
+		}
+		break;
+
 
 		case IDM_SEARCH_CUTMARKEDLINES :
 			cutMarkedLines();
@@ -2031,12 +2224,12 @@ void Notepad_plus::command(int id)
 		case IDM_VIEW_UNFOLD_CURRENT:
 		{
 			bool isToggleEnabled = NppParameters::getInstance().getNppGUI()._enableFoldCmdToggable;
-			bool mode = id == IDM_VIEW_FOLD_CURRENT ? fold_collapse : fold_uncollapse;
+			bool mode = id == IDM_VIEW_FOLD_CURRENT ? fold_collapse : fold_expand;
 
 			if (isToggleEnabled)
 			{
 				bool isFolded = _pEditView->isCurrentLineFolded();
-				mode = isFolded ? fold_uncollapse : fold_collapse;
+				mode = isFolded ? fold_expand : fold_collapse;
 			}
 
 			_pEditView->foldCurrentPos(mode);
@@ -2047,7 +2240,7 @@ void Notepad_plus::command(int id)
 		case IDM_VIEW_UNFOLDALL:
 		{
 			_isFolding = true; // So we can ignore events while folding is taking place
-			bool doCollapse = (id==IDM_VIEW_FOLDALL)?fold_collapse:fold_uncollapse;
+			bool doCollapse = (id == IDM_VIEW_FOLDALL) ? fold_collapse : fold_expand;
  			_pEditView->foldAll(doCollapse);
 			if (_pDocMap)
 			{
@@ -2066,7 +2259,7 @@ void Notepad_plus::command(int id)
 		case IDM_VIEW_FOLD_7:
 		case IDM_VIEW_FOLD_8:
 			_isFolding = true; // So we can ignore events while folding is taking place
- 			_pEditView->collapse(id - IDM_VIEW_FOLD - 1, fold_collapse);
+ 			_pEditView->foldLevel(id - IDM_VIEW_FOLD - 1, fold_collapse);
 			_isFolding = false;
 			break;
 
@@ -2079,147 +2272,9 @@ void Notepad_plus::command(int id)
 		case IDM_VIEW_UNFOLD_7:
 		case IDM_VIEW_UNFOLD_8:
 			_isFolding = true; // So we can ignore events while folding is taking place
- 			_pEditView->collapse(id - IDM_VIEW_UNFOLD - 1, fold_uncollapse);
+ 			_pEditView->foldLevel(id - IDM_VIEW_UNFOLD - 1, fold_expand);
 			_isFolding = false;
 			break;
-
-
-		case IDM_VIEW_TOOLBAR_REDUCE:
-		{
-            toolBarStatusType state = _toolBar.getState();
-
-            if (state != TB_SMALL)
-            {
-			    _toolBar.reduce();
-            }
-		}
-		break;
-
-		case IDM_VIEW_TOOLBAR_ENLARGE:
-		{
-            toolBarStatusType state = _toolBar.getState();
-
-            if (state != TB_LARGE)
-            {
-			    _toolBar.enlarge();
-            }
-		}
-		break;
-
-		case IDM_VIEW_TOOLBAR_REDUCE_SET2:
-		{
-			toolBarStatusType state = _toolBar.getState();
-
-			if (state != TB_SMALL2)
-			{
-				_toolBar.reduceToSet2();
-			}
-		}
-		break;
-
-		case IDM_VIEW_TOOLBAR_ENLARGE_SET2:
-		{
-			toolBarStatusType state = _toolBar.getState();
-
-			if (state != TB_LARGE2)
-			{
-				_toolBar.enlargeToSet2();
-			}
-		}
-		break;
-
-		case IDM_VIEW_TOOLBAR_STANDARD:
-		{
-			toolBarStatusType state = _toolBar.getState();
-
-            if (state != TB_STANDARD)
-            {
-				_toolBar.setToBmpIcons();
-			}
-		}
-		break;
-
-		case IDM_VIEW_REDUCETABBAR:
-		{
-			_toReduceTabBar = !_toReduceTabBar;
-			auto& dpiManager = NppParameters::getInstance()._dpiManager;
-
-			//Resize the tab height
-			int tabDpiDynamicalWidth = dpiManager.scaleX(g_TabWidth);
-			int tabDpiDynamicalHeight = dpiManager.scaleY(_toReduceTabBar ? g_TabHeight : g_TabHeightLarge);
-			TabCtrl_SetItemSize(_mainDocTab.getHSelf(), tabDpiDynamicalWidth, tabDpiDynamicalHeight);
-			TabCtrl_SetItemSize(_subDocTab.getHSelf(), tabDpiDynamicalWidth, tabDpiDynamicalHeight);
-
-			//change the font
-			const auto& hf = _mainDocTab.getFont(_toReduceTabBar);
-			if (hf)
-			{
-				::SendMessage(_mainDocTab.getHSelf(), WM_SETFONT, reinterpret_cast<WPARAM>(hf), MAKELPARAM(TRUE, 0));
-				::SendMessage(_subDocTab.getHSelf(), WM_SETFONT, reinterpret_cast<WPARAM>(hf), MAKELPARAM(TRUE, 0));
-			}
-
-			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
-			break;
-		}
-
-		case IDM_VIEW_REFRESHTABAR :
-		{
-			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
-			break;
-		}
-        case IDM_VIEW_LOCKTABBAR:
-		{
-			bool isDrag = TabBarPlus::doDragNDropOrNot();
-            TabBarPlus::doDragNDrop(!isDrag);
-            break;
-		}
-
-
-		case IDM_VIEW_DRAWTABBAR_INACIVETAB:
-		{
-			TabBarPlus::setDrawInactiveTab(!TabBarPlus::drawInactiveTab());
-			break;
-		}
-		case IDM_VIEW_DRAWTABBAR_TOPBAR:
-		{
-			TabBarPlus::setDrawTopBar(!TabBarPlus::drawTopBar());
-			break;
-		}
-
-		case IDM_VIEW_DRAWTABBAR_CLOSEBOTTUN:
-		{
-			TabBarPlus::setDrawTabCloseButton(!TabBarPlus::drawTabCloseButton());
-			auto& dpiManager = NppParameters::getInstance()._dpiManager;
-
-			// This part is just for updating (redraw) the tabs
-			int tabDpiDynamicalHeight = dpiManager.scaleY(_toReduceTabBar ? g_TabHeight : g_TabHeightLarge);
-			int tabDpiDynamicalWidth = dpiManager.scaleX(TabBarPlus::drawTabCloseButton() ? g_TabWidthCloseBtn : g_TabWidth);
-			TabCtrl_SetItemSize(_mainDocTab.getHSelf(), tabDpiDynamicalWidth, tabDpiDynamicalHeight);
-			TabCtrl_SetItemSize(_subDocTab.getHSelf(), tabDpiDynamicalWidth, tabDpiDynamicalHeight);
-
-			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
-			break;
-		}
-
-		case IDM_VIEW_DRAWTABBAR_DBCLK2CLOSE :
-		{
-			TabBarPlus::setDbClk2Close(!TabBarPlus::isDbClk2Close());
-			break;
-		}
-
-		case IDM_VIEW_DRAWTABBAR_VERTICAL :
-		{
-			TabBarPlus::setVertical(!TabBarPlus::isVertical());
-			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
-			break;
-		}
-
-		case IDM_VIEW_DRAWTABBAR_MULTILINE :
-		{
-			TabBarPlus::setMultiLine(!TabBarPlus::isMultiLine());
-			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
-			break;
-		}
 
 		case IDM_VIEW_FULLSCREENTOGGLE:
 		{
@@ -2251,60 +2306,60 @@ void Notepad_plus::command(int id)
 			auto currentBuf = _pEditView->getCurrentBuffer();
 			if (!currentBuf->isUntitled())
 			{
-				generic_string appName;
+				wstring appName;
 
 				if (id == IDM_VIEW_IN_FIREFOX)
 				{
-					appName = TEXT("firefox.exe");
+					appName = L"firefox.exe";
 				}
 				else if (id == IDM_VIEW_IN_CHROME)
 				{
-					appName = TEXT("chrome.exe");
+					appName = L"chrome.exe";
 				}
 				else if (id == IDM_VIEW_IN_EDGE)
 				{
-					appName = TEXT("msedge.exe");
+					appName = L"msedge.exe";
 				}
 				else // if (id == IDM_VIEW_IN_IE)
 				{
-					appName = TEXT("IEXPLORE.EXE");
+					appName = L"IEXPLORE.EXE";
 				}
 
-				TCHAR valData[MAX_PATH] = {'\0'};
-				DWORD valDataLen = MAX_PATH * sizeof(TCHAR);
+				wchar_t valData[MAX_PATH] = {'\0'};
+				DWORD valDataLen = MAX_PATH * sizeof(wchar_t);
 				DWORD valType = 0;
 				HKEY hKey2Check = nullptr;
-				generic_string appEntry = TEXT("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\");
+				wstring appEntry = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\";
 				appEntry += appName;
 				::RegOpenKeyEx(HKEY_LOCAL_MACHINE, appEntry.c_str(), 0, KEY_READ, &hKey2Check);
-				::RegQueryValueEx(hKey2Check, TEXT(""), nullptr, &valType, reinterpret_cast<LPBYTE>(valData), &valDataLen);
+				::RegQueryValueEx(hKey2Check, L"", nullptr, &valType, reinterpret_cast<LPBYTE>(valData), &valDataLen);
 
 
-				generic_string fullCurrentPath = TEXT("\"");
+				wstring fullCurrentPath = L"\"";
 				fullCurrentPath += currentBuf->getFullPathName();
-				fullCurrentPath += TEXT("\"");
+				fullCurrentPath += L"\"";
 
 				if (hKey2Check && valData[0] != '\0')
 				{
-					::ShellExecute(NULL, TEXT("open"), valData, fullCurrentPath.c_str(), NULL, SW_SHOWNORMAL);
+					::ShellExecute(NULL, L"open", valData, fullCurrentPath.c_str(), NULL, SW_SHOWNORMAL);
 				}
 				else if (id == IDM_VIEW_IN_EDGE)
 				{
 					// Try the Legacy version
 
-					// Don't put the quots for Edge, otherwise it doesn't work
-					//fullCurrentPath = TEXT("\"");
-					generic_string fullCurrentPath = currentBuf->getFullPathName();
-					//fullCurrentPath += TEXT("\"");
+					// Don't put the quotes for Edge, otherwise it doesn't work
+					//fullCurrentPath = L"\"";
+					fullCurrentPath = currentBuf->getFullPathName();
+					//fullCurrentPath += L"\"";
 
-					::ShellExecute(NULL, TEXT("open"), TEXT("shell:Appsfolder\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe!MicrosoftEdge"), fullCurrentPath.c_str(), NULL, SW_SHOW);
+					::ShellExecute(NULL, L"open", L"shell:Appsfolder\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe!MicrosoftEdge", fullCurrentPath.c_str(), NULL, SW_SHOW);
 				} 
 				else 
 				{
 					_nativeLangSpeaker.messageBox("ViewInBrowser",
 						_pPublicInterface->getHSelf(),
-						TEXT("Application cannot be found in your system."),
-						TEXT("View Current File in Browser"),
+						L"Application cannot be found in your system.",
+						L"View Current File in Browser",
 						MB_OK);
 				}
 				::RegCloseKey(hKey2Check);
@@ -2389,6 +2444,18 @@ void Notepad_plus::command(int id)
 			checkMenuItem(IDM_VIEW_ALL_CHARACTERS, allChecked);
 			_toolBar.setCheck(IDM_VIEW_ALL_CHARACTERS, allChecked);
 
+			// inform the relevant lexers about the update
+			std::vector<ScintillaEditView*> pViews{ &_mainEditView, &_subEditView };
+			for (auto pView : pViews)
+			{
+				Buffer* pBuf = pView->getCurrentBuffer();
+				if (pBuf->getLangType() == L_ERRORLIST)
+				{
+					pView->execute(SCI_STYLESETVISIBLE, static_cast<WPARAM>(SCE_ERR_ESCSEQ), static_cast<LPARAM>(isChecked));
+					pView->execute(SCI_STYLESETVISIBLE, static_cast<WPARAM>(SCE_ERR_ESCSEQ_UNKNOWN), static_cast<LPARAM>(isChecked));
+				}
+			}
+
 			break;
 		}
 
@@ -2414,6 +2481,18 @@ void Notepad_plus::command(int id)
 
 			_findReplaceDlg.updateFinderScintillaForNpc();
 
+			// inform the relevant lexers about the update
+			std::vector<ScintillaEditView*> pViews{ &_mainEditView, &_subEditView };
+			for (auto pView : pViews)
+			{
+				Buffer* pBuf = pView->getCurrentBuffer();
+				if (pBuf->getLangType() == L_ERRORLIST)
+				{
+					pView->execute(SCI_STYLESETVISIBLE, static_cast<WPARAM>(SCE_ERR_ESCSEQ), static_cast<LPARAM>(isChecked));
+					pView->execute(SCI_STYLESETVISIBLE, static_cast<WPARAM>(SCE_ERR_ESCSEQ_UNKNOWN), static_cast<LPARAM>(isChecked));
+				}
+			}
+
 			break;
 		}
 
@@ -2431,22 +2510,22 @@ void Notepad_plus::command(int id)
 
 		case IDM_VIEW_WRAP:
 		{
-			bool isWraped = !_pEditView->isWrap();
+			bool isWrapped = !_pEditView->isWrap();
 			// ViewMoveAtWrappingDisableFix: Disable wrapping messes up visible lines. Therefore save view position before in IDM_VIEW_WRAP and restore after SCN_PAINTED, as Scintilla-Doc. says
-			if (!isWraped)
+			if (!isWrapped)
 			{
 				_mainEditView.saveCurrentPos();
 				_mainEditView.setWrapRestoreNeeded(true);
 				_subEditView.saveCurrentPos();
 				_subEditView.setWrapRestoreNeeded(true);
 			}
-			_mainEditView.wrap(isWraped);
-			_subEditView.wrap(isWraped);
-			_toolBar.setCheck(IDM_VIEW_WRAP, isWraped);
-			checkMenuItem(IDM_VIEW_WRAP, isWraped);
+			_mainEditView.wrap(isWrapped);
+			_subEditView.wrap(isWrapped);
+			_toolBar.setCheck(IDM_VIEW_WRAP, isWrapped);
+			checkMenuItem(IDM_VIEW_WRAP, isWrapped);
 
 			ScintillaViewParams & svp1 = (ScintillaViewParams &)(NppParameters::getInstance()).getSVP();
-			svp1._doWrap = isWraped;
+			svp1._doWrap = isWrapped;
 
 			if (_pDocMap)
 			{
@@ -2488,13 +2567,13 @@ void Notepad_plus::command(int id)
 
 		case IDM_VIEW_SYNSCROLLV:
 		{
-            bool isSynScollV = !_syncInfo._isSynScollV;
+            bool isSynScrollV = !_syncInfo._isSynScrollV;
 
-			checkMenuItem(IDM_VIEW_SYNSCROLLV, isSynScollV);
-			_toolBar.setCheck(IDM_VIEW_SYNSCROLLV, isSynScollV);
+			checkMenuItem(IDM_VIEW_SYNSCROLLV, isSynScrollV);
+			_toolBar.setCheck(IDM_VIEW_SYNSCROLLV, isSynScrollV);
 
-            _syncInfo._isSynScollV = isSynScollV;
-			if (_syncInfo._isSynScollV)
+            _syncInfo._isSynScrollV = isSynScrollV;
+			if (_syncInfo._isSynScrollV)
 			{
 				intptr_t mainCurrentLine = _mainEditView.execute(SCI_GETFIRSTVISIBLELINE);
 				intptr_t subCurrentLine = _subEditView.execute(SCI_GETFIRSTVISIBLELINE);
@@ -2506,12 +2585,12 @@ void Notepad_plus::command(int id)
 
 		case IDM_VIEW_SYNSCROLLH:
 		{
-            bool isSynScollH = !_syncInfo._isSynScollH;
-			checkMenuItem(IDM_VIEW_SYNSCROLLH, isSynScollH);
-			_toolBar.setCheck(IDM_VIEW_SYNSCROLLH, isSynScollH);
+            bool isSynScrollH = !_syncInfo._isSynScrollH;
+			checkMenuItem(IDM_VIEW_SYNSCROLLH, isSynScrollH);
+			_toolBar.setCheck(IDM_VIEW_SYNSCROLLH, isSynScrollH);
 
-            _syncInfo._isSynScollH = isSynScollH;
-			if (_syncInfo._isSynScollH)
+            _syncInfo._isSynScrollH = isSynScrollH;
+			if (_syncInfo._isSynScrollH)
 			{
 				intptr_t mxoffset = _mainEditView.execute(SCI_GETXOFFSET);
 				intptr_t pixel = _mainEditView.execute(SCI_TEXTWIDTH, STYLE_DEFAULT, reinterpret_cast<LPARAM>("P"));
@@ -2527,8 +2606,6 @@ void Notepad_plus::command(int id)
 
 		case IDM_VIEW_SUMMARY:
 		{
-			generic_string characterNumber = TEXT("");
-
 			Buffer * curBuf = _pEditView->getCurrentBuffer();
 			int64_t fileLen = curBuf->getFileLength();
 
@@ -2536,32 +2613,33 @@ void Notepad_plus::command(int id)
 			NativeLangSpeaker *pNativeSpeaker = (NppParameters::getInstance()).getNativeLangSpeaker();
 			if (pNativeSpeaker)
 			{
+				wstring characterNumber = L"";
 
 				if (fileLen != -1)
 				{
-					generic_string filePathLabel = pNativeSpeaker->getLocalizedStrFromID("summary-filepath", TEXT("Full file path: "));
-					generic_string fileCreateTimeLabel = pNativeSpeaker->getLocalizedStrFromID("summary-filecreatetime", TEXT("Created: "));
-					generic_string fileModifyTimeLabel = pNativeSpeaker->getLocalizedStrFromID("summary-filemodifytime", TEXT("Modified: "));
+					wstring filePathLabel = pNativeSpeaker->getLocalizedStrFromID("summary-filepath", L"Full file path: ");
+					wstring fileCreateTimeLabel = pNativeSpeaker->getLocalizedStrFromID("summary-filecreatetime", L"Created: ");
+					wstring fileModifyTimeLabel = pNativeSpeaker->getLocalizedStrFromID("summary-filemodifytime", L"Modified: ");
 
 					characterNumber += filePathLabel;
 					characterNumber += curBuf->getFullPathName();
-					characterNumber += TEXT("\r");
+					characterNumber += L"\r";
 
 					characterNumber += fileCreateTimeLabel;
 					characterNumber += curBuf->getFileTime(Buffer::ft_created);
-					characterNumber += TEXT("\r");
+					characterNumber += L"\r";
 
 					characterNumber += fileModifyTimeLabel;
 					characterNumber += curBuf->getFileTime(Buffer::ft_modified);
-					characterNumber += TEXT("\r");
+					characterNumber += L"\r";
 				}
-				generic_string nbCharLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbchar", TEXT("Characters (without line endings): "));
-				generic_string nbWordLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbword", TEXT("Words: "));
-				generic_string nbLineLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbline", TEXT("Lines: "));
-				generic_string nbByteLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbbyte", TEXT("Document length: "));
-				generic_string nbSelLabel1 = pNativeSpeaker->getLocalizedStrFromID("summary-nbsel1", TEXT(" selected characters ("));
-				generic_string nbSelLabel2 = pNativeSpeaker->getLocalizedStrFromID("summary-nbsel2", TEXT(" bytes) in "));
-				generic_string nbRangeLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbrange", TEXT(" ranges"));
+				wstring nbCharLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbchar", L"Characters (without line endings): ");
+				wstring nbWordLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbword", L"Words: ");
+				wstring nbLineLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbline", L"Lines: ");
+				wstring nbByteLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbbyte", L"Document length: ");
+				wstring nbSelLabel1 = pNativeSpeaker->getLocalizedStrFromID("summary-nbsel1", L" selected characters (");
+				wstring nbSelLabel2 = pNativeSpeaker->getLocalizedStrFromID("summary-nbsel2", L" bytes) in ");
+				wstring nbRangeLabel = pNativeSpeaker->getLocalizedStrFromID("summary-nbrange", L" ranges");
 
 				UniMode um = _pEditView->getCurrentBuffer()->getUnicodeMode();
 				size_t nbChar = getCurrentDocCharCount(um);
@@ -2574,19 +2652,19 @@ void Notepad_plus::command(int id)
 
 				characterNumber += nbCharLabel;
 				characterNumber += commafyInt(nbChar).c_str();
-				characterNumber += TEXT("\r");
+				characterNumber += L"\r";
 
 				characterNumber += nbWordLabel;
 				characterNumber += commafyInt(nbWord).c_str();
-				characterNumber += TEXT("\r");
+				characterNumber += L"\r";
 
 				characterNumber += nbLineLabel;
 				characterNumber += commafyInt(nbLine).c_str();
-				characterNumber += TEXT("\r");
+				characterNumber += L"\r";
 
 				characterNumber += nbByteLabel;
 				characterNumber += commafyInt(nbByte).c_str();
-				characterNumber += TEXT("\r");
+				characterNumber += L"\r";
 
 				characterNumber += commafyInt(nbSel).c_str();
 				characterNumber += nbSelLabel1;
@@ -2594,9 +2672,9 @@ void Notepad_plus::command(int id)
 				characterNumber += nbSelLabel2;
 				characterNumber += commafyInt(nbRange).c_str();
 				characterNumber += nbRangeLabel;
-				characterNumber += TEXT("\r");
+				characterNumber += L"\r";
 
-				generic_string summaryLabel = pNativeSpeaker->getLocalizedStrFromID("summary", TEXT("Summary"));
+				wstring summaryLabel = pNativeSpeaker->getLocalizedStrFromID("summary", L"Summary");
 
 				::MessageBox(_pPublicInterface->getHSelf(), characterNumber.c_str(), summaryLabel.c_str(), MB_OK|MB_APPLMODAL);
 			}
@@ -2612,15 +2690,15 @@ void Notepad_plus::command(int id)
 			}
 			else
 			{
-				const TCHAR *longFileName = curBuf->getFullPathName();
-				if (::PathFileExists(longFileName))
+				const wchar_t *longFileName = curBuf->getFullPathName();
+				if (doesFileExist(longFileName))
 				{
 					if (curBuf->isDirty())
 					{
 						_nativeLangSpeaker.messageBox("DocTooDirtyToMonitor",
 							_pPublicInterface->getHSelf(),
-							TEXT("The document is dirty. Please save the modification before monitoring it."),
-							TEXT("Monitoring problem"),
+							L"The document is dirty. Please save the modification before monitoring it.",
+							L"Monitoring problem",
 							MB_OK);
 					}
 					else
@@ -2634,8 +2712,8 @@ void Notepad_plus::command(int id)
 				{
 					_nativeLangSpeaker.messageBox("DocNoExistToMonitor",
 						_pPublicInterface->getHSelf(),
-						TEXT("The file should exist to be monitored."),
-						TEXT("Monitoring problem"),
+						L"The file should exist to be monitored.",
+						L"Monitoring problem",
 						MB_OK);
 				}
 			}
@@ -2682,11 +2760,11 @@ void Notepad_plus::command(int id)
 			Buffer * buf = _pEditView->getCurrentBuffer();
 
 			UniMode um;
-			bool shoulBeDirty = true;
+			bool shouldBeDirty = true;
 			switch (id)
 			{
 				case IDM_FORMAT_AS_UTF_8:
-					shoulBeDirty = buf->getUnicodeMode() != uni8Bit;
+					shouldBeDirty = buf->getUnicodeMode() != uni8Bit;
 					um = uniCookie;
 					break;
 
@@ -2703,7 +2781,7 @@ void Notepad_plus::command(int id)
 					break;
 
 				default : // IDM_FORMAT_ANSI
-					shoulBeDirty = buf->getUnicodeMode() != uniCookie;
+					shouldBeDirty = buf->getUnicodeMode() != uniCookie;
 					um = uni8Bit;
 			}
 
@@ -2713,8 +2791,8 @@ void Notepad_plus::command(int id)
 				{
 					int answer = _nativeLangSpeaker.messageBox("SaveCurrentModifWarning",
 						_pPublicInterface->getHSelf(),
-						TEXT("You should save the current modification.\rAll the saved modifications can not be undone.\r\rContinue?"),
-						TEXT("Save Current Modification"),
+						L"You should save the current modification.\rAll the saved modifications cannot be undone.\r\rContinue?",
+						L"Save Current Modification",
 						MB_YESNO);
 
 					if (answer == IDYES)
@@ -2728,11 +2806,10 @@ void Notepad_plus::command(int id)
 
 				if (_pEditView->execute(SCI_CANUNDO) == TRUE)
 				{
-					generic_string msg, title;
 					int answer = _nativeLangSpeaker.messageBox("LoseUndoAbilityWarning",
 						_pPublicInterface->getHSelf(),
-						TEXT("You should save the current modification.\rAll the saved modifications can not be undone.\r\rContinue?"),
-						TEXT("Lose Undo Ability Waning"),
+						L"You should save the current modification.\rAll the saved modifications cannot be undone.\r\rContinue?",
+						L"Lose Undo Ability Warning",
 						MB_YESNO);
 					if (answer == IDYES)
 					{
@@ -2755,7 +2832,7 @@ void Notepad_plus::command(int id)
 				if (buf->getUnicodeMode() != um)
 				{
 					buf->setUnicodeMode(um);
-					if (shoulBeDirty)
+					if (shouldBeDirty)
 						buf->setDirty(true);
 				}
 			}
@@ -2811,22 +2888,21 @@ void Notepad_plus::command(int id)
         {
 			int index = id - IDM_FORMAT_ENCODE;
 
-			EncodingMapper& em = EncodingMapper::getInstance();
+			const EncodingMapper& em = EncodingMapper::getInstance();
 			int encoding = em.getEncodingFromIndex(index);
 			if (encoding == -1)
 			{
-				//printStr(TEXT("Encoding problem. Command is not added in encoding_table?"));
+				//printStr(L"Encoding problem. Command is not added in encoding_table?");
 				return;
 			}
 
             Buffer* buf = _pEditView->getCurrentBuffer();
             if (buf->isDirty())
             {
-				generic_string warning, title;
 				int answer = _nativeLangSpeaker.messageBox("SaveCurrentModifWarning",
 					_pPublicInterface->getHSelf(),
-					TEXT("You should save the current modification.\rAll the saved modifications can not be undone.\r\rContinue?"),
-					TEXT("Save Current Modification"),
+					L"You should save the current modification.\rAll the saved modifications cannot be undone.\r\rContinue?",
+					L"Save Current Modification",
 					MB_YESNO);
 
                 if (answer == IDYES)
@@ -2840,11 +2916,10 @@ void Notepad_plus::command(int id)
 
             if (_pEditView->execute(SCI_CANUNDO) == TRUE)
             {
-				generic_string msg, title;
 				int answer = _nativeLangSpeaker.messageBox("LoseUndoAbilityWarning",
 					_pPublicInterface->getHSelf(),
-					TEXT("You should save the current modification.\rAll the saved modifications can not be undone.\r\rContinue?"),
-					TEXT("Lose Undo Ability Waning"),
+					L"You should save the current modification.\rAll the saved modifications cannot be undone.\r\rContinue?",
+					L"Lose Undo Ability Warning",
 					MB_YESNO);
 
                 if (answer != IDYES)
@@ -2985,40 +3060,95 @@ void Notepad_plus::command(int id)
 
 			if (idEncoding != -1)
 			{
-				// Save the current clipboard content
-				::OpenClipboard(_pPublicInterface->getHSelf());
-				HANDLE clipboardData = ::GetClipboardData(CF_TEXT);
-				int len = static_cast<int32_t>(::GlobalSize(clipboardData));
-				LPVOID clipboardDataPtr = ::GlobalLock(clipboardData);
-
-				HANDLE allocClipboardData = ::GlobalAlloc(GMEM_MOVEABLE, len);
-				LPVOID clipboardData2 = ::GlobalLock(allocClipboardData);
-
-				::memcpy(clipboardData2, clipboardDataPtr, len);
-				::GlobalUnlock(clipboardData);
-				::GlobalUnlock(allocClipboardData);
-				::CloseClipboard();
+				// try to save the current clipboard CF_TEXT content 1st
+				HGLOBAL hglbClipboardCopy = NULL;
+				if (::OpenClipboard(_pPublicInterface->getHSelf()))
+				{
+					HANDLE hClipboardData = ::GetClipboardData(CF_TEXT);
+					if (hClipboardData) // NULL if there is no previous CF_TEXT data in
+					{
+						LPVOID pClipboardData = ::GlobalLock(hClipboardData);
+						if (pClipboardData)
+						{
+							size_t clipboardDataSize = ::GlobalSize(pClipboardData);
+							hglbClipboardCopy = ::GlobalAlloc(GMEM_MOVEABLE, clipboardDataSize);
+							if (hglbClipboardCopy)
+							{
+								LPVOID pClipboardCopy = ::GlobalLock(hglbClipboardCopy);
+								if (pClipboardCopy)
+								{
+									::memcpy(pClipboardCopy, pClipboardData, clipboardDataSize);
+									::GlobalUnlock(hglbClipboardCopy);
+								}
+								else
+								{
+									::GlobalFree(hglbClipboardCopy);
+									hglbClipboardCopy = NULL;
+								}
+							}
+							::GlobalUnlock(hClipboardData);
+						}
+					}
+					::CloseClipboard();
+				}
 
 				_pEditView->saveCurrentPos();
+
+				bool bPreviousCHPanelTrackingState = true;
+				if (_pClipboardHistoryPanel)
+					bPreviousCHPanelTrackingState = _pClipboardHistoryPanel->trackClipboardOps(false); // we do not want to track & show the next Clipboard op
 
 				// Cut all text
 				size_t docLen = _pEditView->getCurrentDocLen();
 				_pEditView->execute(SCI_COPYRANGE, 0, docLen);
 				_pEditView->execute(SCI_CLEARALL);
 
+				if (_pClipboardHistoryPanel)
+					_pClipboardHistoryPanel->trackClipboardOps(bPreviousCHPanelTrackingState); // restore
+
 				// Change to the proper buffer, save buffer status
 
 				::SendMessage(_pPublicInterface->getHSelf(), WM_COMMAND, idEncoding, 0);
 
-				// Paste the texte, restore buffer status
+				// Paste the text, restore buffer status
 				_pEditView->execute(SCI_PASTE);
 				_pEditView->restoreCurrentPosPreStep();
 
-				// Restore the previous clipboard data
-				::OpenClipboard(_pPublicInterface->getHSelf());
-				::EmptyClipboard();
-				::SetClipboardData(CF_TEXT, clipboardData2);
-				::CloseClipboard();
+				// Restore the previous Clipboard data if any
+				if (hglbClipboardCopy)
+				{
+					bool bAllOk = false;
+					if (::OpenClipboard(_pPublicInterface->getHSelf()))
+					{
+						LPVOID pClipboardCopy = ::GlobalLock(hglbClipboardCopy);
+						if (pClipboardCopy)
+						{
+							if (::EmptyClipboard())
+							{
+								if (::SetClipboardData(CF_TEXT, pClipboardCopy))
+									bAllOk = true;
+							}
+							::GlobalUnlock(hglbClipboardCopy);
+						}
+						::CloseClipboard();
+					}
+					if (!bAllOk)
+					{
+						// when we failed to pass the data back to the Clipboard,
+						// we have to free our copy here otherwise there will be memory leak
+						::GlobalFree(hglbClipboardCopy);
+						hglbClipboardCopy = NULL;
+					}
+				}
+				else
+				{
+					// no previous Clipboard data, clear the ones used by the Scintilla's conversion
+					if (::OpenClipboard(_pPublicInterface->getHSelf()))
+					{
+						::EmptyClipboard();
+						::CloseClipboard();
+					}
+				}
 
 				//Do not free anything, EmptyClipboard does that
 				_pEditView->execute(SCI_EMPTYUNDOBUFFER);
@@ -3032,9 +3162,9 @@ void Notepad_plus::command(int id)
 		case IDM_SETTING_IMPORTPLUGIN :
         {
 			// Copy plugins to Plugins Home
-            const TCHAR *extFilterName = TEXT("Notepad++ plugin");
-            const TCHAR *extFilter = TEXT(".dll");
-            vector<generic_string> copiedFiles = addNppPlugins(extFilterName, extFilter);
+            const wchar_t *extFilterName = L"Notepad++ plugin";
+            const wchar_t *extFilter = L".dll";
+            vector<wstring> copiedFiles = addNppPlugins(extFilterName, extFilter);
 
             // Tell users to restart Notepad++ to load plugin
 			if (copiedFiles.size())
@@ -3042,28 +3172,28 @@ void Notepad_plus::command(int id)
 				NativeLangSpeaker *pNativeSpeaker = (NppParameters::getInstance()).getNativeLangSpeaker();
 				pNativeSpeaker->messageBox("NeedToRestartToLoadPlugins",
 					_pPublicInterface->getHSelf(),
-					TEXT("You have to restart Notepad++ to load plugins you installed."),
-					TEXT("Notepad++ need to be relaunched"),
+					L"You have to restart Notepad++ to load plugins you installed.",
+					L"Notepad++ needs to be relaunched",
 					MB_OK | MB_APPLMODAL);
 			}
             break;
         }
 
-        case IDM_SETTING_IMPORTSTYLETHEMS :
+        case IDM_SETTING_IMPORTSTYLETHEMES :
         {
             // get plugin source path
-            const TCHAR *extFilterName = TEXT("Notepad++ style theme");
-            const TCHAR *extFilter = TEXT(".xml");
-            const TCHAR *destDir = TEXT("themes");
+            const wchar_t *extFilterName = L"Notepad++ style theme";
+            const wchar_t *extFilter = L".xml";
+            const wchar_t *destDir = L"themes";
 
             // load styler
             NppParameters& nppParams = NppParameters::getInstance();
             ThemeSwitcher & themeSwitcher = nppParams.getThemeSwitcher();
 
-            vector<generic_string> copiedFiles = addNppComponents(destDir, extFilterName, extFilter);
+            vector<wstring> copiedFiles = addNppComponents(destDir, extFilterName, extFilter);
             for (size_t i = 0, len = copiedFiles.size(); i < len ; ++i)
             {
-                generic_string themeName(themeSwitcher.getThemeFromXmlFileName(copiedFiles[i].c_str()));
+                wstring themeName(themeSwitcher.getThemeFromXmlFileName(copiedFiles[i].c_str()));
 		        if (!themeSwitcher.themeNameExists(themeName.c_str()))
 		        {
 			        themeSwitcher.addThemeFromXml(copiedFiles[i].c_str());
@@ -3090,7 +3220,7 @@ void Notepad_plus::command(int id)
 
 		case IDM_SETTING_OPENPLUGINSDIR:
 		{
-			const TCHAR* pluginHomePath = NppParameters::getInstance().getPluginRootDir();
+			const wchar_t* pluginHomePath = NppParameters::getInstance().getPluginRootDir();
 			if (pluginHomePath && pluginHomePath[0])
 			{
 				::ShellExecute(NULL, NULL, pluginHomePath, NULL, NULL, SW_SHOWNORMAL);
@@ -3116,7 +3246,7 @@ void Notepad_plus::command(int id)
 
 			if (isFirstTime)
 			{
-				_nativeLangSpeaker.changePrefereceDlgLang(_preference);
+				_nativeLangSpeaker.changePreferenceDlgLang(_preference);
 			}
 			break;
 		}
@@ -3125,15 +3255,23 @@ void Notepad_plus::command(int id)
         {
 			_nativeLangSpeaker.messageBox("ContextMenuXmlEditWarning",
 				_pPublicInterface->getHSelf(),
-				TEXT("Editing contextMenu.xml allows you to modify your Notepad++ popup context menu on edit zone.\rYou have to restart your Notepad++ to take effect after modifying contextMenu.xml."),
-				TEXT("Editing contextMenu"),
+				L"Editing contextMenu.xml allows you to modify your Notepad++ popup context menu on edit zone.\rYou have to restart your Notepad++ to take effect after modifying contextMenu.xml.",
+				L"Editing contextMenu",
 				MB_OK|MB_APPLMODAL);
 
-            NppParameters& nppParams = NppParameters::getInstance();
+            const NppParameters& nppParams = NppParameters::getInstance();
             BufferID bufID = doOpen((nppParams.getContextMenuPath()));
 			switchToFile(bufID);
             break;
         }
+
+        case IDM_VIEW_GOTO_START:
+			_pDocTab->tabToStart();
+			break;
+
+        case IDM_VIEW_GOTO_END:
+			_pDocTab->tabToEnd();
+			break;
 
         case IDM_VIEW_GOTO_ANOTHER_VIEW:
             docGotoAnotherEditView(TransferMove);
@@ -3313,10 +3451,11 @@ void Notepad_plus::command(int id)
 						break;
 
 						default:
+							delete[] selectedStr;
 							return;
 					}
 					for (int i = 0; i < hashLen; i++)
-						wsprintf(hashStr + i * 2, TEXT("%02x"), hash[i]);
+						wsprintf(hashStr + i * 2, L"%02x", hash[i]);
 
 					str2Clipboard(hashStr, _pPublicInterface->getHSelf());
 
@@ -3328,27 +3467,26 @@ void Notepad_plus::command(int id)
 
 		case IDM_DEBUGINFO:
 		{
+			const bool isFirstTime = !_debugInfoDlg.isCreated();
 			_debugInfoDlg.doDialog();
+			if (isFirstTime)
+				_nativeLangSpeaker.changeDlgLang(_debugInfoDlg.getHSelf(), "DebugInfo");
 			break;
 		}
 
         case IDM_ABOUT:
 		{
 			bool doAboutDlg = false;
-			const int maxSelLen = 32;
 			auto textLen = _pEditView->execute(SCI_GETSELTEXT, 0, 0);
 			if (textLen <= 0)
-				doAboutDlg = true;
-			if (textLen > maxSelLen)
 				doAboutDlg = true;
 
 			if (!doAboutDlg)
 			{
-				char author[maxSelLen+1] = "";
-				_pEditView->getSelectedText(author, maxSelLen + 1);
-				WcharMbcsConvertor& wmc = WcharMbcsConvertor::getInstance();
-				const wchar_t * authorW = wmc.char2wchar(author, _nativeLangSpeaker.getLangEncoding());
-				int iQuote = getQuoteIndexFrom(authorW);
+				int iQuote = -1;
+				auto authorW = _pEditView->getSelectedTextToWChar();
+				if (authorW)
+					iQuote = getQuoteIndexFrom(authorW);
 
 				if (iQuote == -1)
 				{
@@ -3356,17 +3494,17 @@ void Notepad_plus::command(int id)
 				}
 				else if (iQuote == -2)
 				{
-					generic_string noEasterEggsPath((NppParameters::getInstance()).getNppPath());
-					noEasterEggsPath.append(TEXT("\\noEasterEggs.xml"));
-					if (!::PathFileExists(noEasterEggsPath.c_str()))
+					wstring noEasterEggsPath((NppParameters::getInstance()).getNppPath());
+					noEasterEggsPath.append(L"\\noEasterEggs.xml");
+					if (!doesFileExist(noEasterEggsPath.c_str()))
 						showAllQuotes();
 					return;
 				}
 				if (iQuote != -1)
 				{
-					generic_string noEasterEggsPath((NppParameters::getInstance()).getNppPath());
-					noEasterEggsPath.append(TEXT("\\noEasterEggs.xml"));
-					if (!::PathFileExists(noEasterEggsPath.c_str()))
+					wstring noEasterEggsPath((NppParameters::getInstance()).getNppPath());
+					noEasterEggsPath.append(L"\\noEasterEggs.xml");
+					if (!doesFileExist(noEasterEggsPath.c_str()))
 						showQuoteFromIndex(iQuote);
 					return;
 				}
@@ -3396,59 +3534,58 @@ void Notepad_plus::command(int id)
 
 		case IDM_HOMESWEETHOME :
 		{
-			::ShellExecute(NULL, TEXT("open"), TEXT("https://notepad-plus-plus.org/"), NULL, NULL, SW_SHOWNORMAL);
+			::ShellExecute(NULL, L"open", L"https://notepad-plus-plus.org/", NULL, NULL, SW_SHOWNORMAL);
 			break;
 		}
 		case IDM_PROJECTPAGE :
 		{
-			::ShellExecute(NULL, TEXT("open"), TEXT("https://github.com/notepad-plus-plus/notepad-plus-plus/"), NULL, NULL, SW_SHOWNORMAL);
+			::ShellExecute(NULL, L"open", L"https://github.com/notepad-plus-plus/notepad-plus-plus/", NULL, NULL, SW_SHOWNORMAL);
 			break;
 		}
 
 		case IDM_ONLINEDOCUMENT:
 		{
-			::ShellExecute(NULL, TEXT("open"), TEXT("https://npp-user-manual.org/"), NULL, NULL, SW_SHOWNORMAL);
+			::ShellExecute(NULL, L"open", L"https://npp-user-manual.org/", NULL, NULL, SW_SHOWNORMAL);
 			break;
 		}
 
 		case IDM_CMDLINEARGUMENTS:
 		{
-			// No translattable
-			::MessageBox(_pPublicInterface->getHSelf(), COMMAND_ARG_HELP, TEXT("Notepad++ Command Argument Help"), MB_OK | MB_APPLMODAL);
+			_cmdLineArgsDlg.doDialog();
 			break;
 		}
 
 		case IDM_FORUM:
 		{
-			::ShellExecute(NULL, TEXT("open"), TEXT("https://community.notepad-plus-plus.org/"), NULL, NULL, SW_SHOWNORMAL);
+			::ShellExecute(NULL, L"open", L"https://community.notepad-plus-plus.org/", NULL, NULL, SW_SHOWNORMAL);
 			break;
 		}
 
 		case IDM_UPDATE_NPP :
 		case IDM_CONFUPDATERPROXY :
 		{
-			// wingup doesn't work with the obsolete security layer (API) under xp since downloadings are secured with SSL on notepad_plus_plus.org
+			// wingup doesn't work with the obsolete security layer (API) under xp since downloads are secured with SSL on notepad_plus_plus.org
 			winVer ver = NppParameters::getInstance().getWinVersion();
 			if (ver <= WV_XP)
 			{
 				long res = _nativeLangSpeaker.messageBox("XpUpdaterProblem",
 					_pPublicInterface->getHSelf(),
-					TEXT("Notepad++ updater is not compatible with XP due to the obsolete security layer under XP.\rDo you want to go to Notepad++ page to download the latest version?"),
-					TEXT("Notepad++ Updater"),
+					L"Notepad++ updater is not compatible with XP due to the obsolete security layer under XP.\rDo you want to go to Notepad++ page to download the latest version?",
+					L"Notepad++ Updater",
 					MB_YESNO);
 
 				if (res == IDYES)
 				{
-					::ShellExecute(NULL, TEXT("open"), TEXT("https://notepad-plus-plus.org/downloads/"), NULL, NULL, SW_SHOWNORMAL);
+					::ShellExecute(NULL, L"open", L"https://notepad-plus-plus.org/downloads/", NULL, NULL, SW_SHOWNORMAL);
 				}
 			}
 			else
 			{
-				generic_string updaterDir = (NppParameters::getInstance()).getNppPath();
-				pathAppend(updaterDir, TEXT("updater"));
+				wstring updaterDir = (NppParameters::getInstance()).getNppPath();
+				pathAppend(updaterDir, L"updater");
 
-				generic_string updaterFullPath = updaterDir;
-				pathAppend(updaterFullPath, TEXT("gup.exe"));
+				wstring updaterFullPath = updaterDir;
+				pathAppend(updaterFullPath, L"gup.exe");
 
 
 #ifdef DEBUG // if not debug, then it's release
@@ -3460,32 +3597,32 @@ void Notepad_plus::command(int id)
 #endif
 				if (isCertifVerified)
 				{
-					generic_string param;
+					wstring param;
 					if (id == IDM_CONFUPDATERPROXY)
 					{
 						if (!_isAdministrator)
 						{
 							_nativeLangSpeaker.messageBox("GUpProxyConfNeedAdminMode",
 								_pPublicInterface->getHSelf(),
-								TEXT("Please relaunch Notepad++ in Admin mode to configure proxy."),
-								TEXT("Proxy Settings"),
+								L"Please relaunch Notepad++ in Admin mode to configure proxy.",
+								L"Proxy Settings",
 								MB_OK | MB_APPLMODAL);
 							return;
 						}
-						param = TEXT("-options");
+						param = L"-options";
 					}
 					else
 					{
-						param = TEXT("-verbose -v");
-						param += VERSION_VALUE;
+						param = L"-verbose -v";
+						param += VERSION_INTERNAL_VALUE;
 						int archType = NppParameters::getInstance().archType();
 						if (archType == IMAGE_FILE_MACHINE_AMD64)
 						{
-							param += TEXT(" -px64");
+							param += L" -px64";
 						}
 						else if (archType == IMAGE_FILE_MACHINE_ARM64)
 						{
-							param += TEXT(" -parm64");
+							param += L" -parm64";
 						}
 					}
 					Process updater(updaterFullPath.c_str(), param.c_str(), updaterDir.c_str());
@@ -3623,9 +3760,16 @@ void Notepad_plus::command(int id)
 		case IDM_LANG_TYPESCRIPT:
 		case IDM_LANG_GDSCRIPT:
 		case IDM_LANG_HOLLYWOOD:
+		case IDM_LANG_GOLANG:
+		case IDM_LANG_RAKU:
+		case IDM_LANG_TOML:
+		case IDM_LANG_SAS:
+		case IDM_LANG_ERRORLIST:
 		case IDM_LANG_USER :
 		{
-            setLanguage(menuID2LangType(id));
+			LangType lang = menuID2LangType(id);
+			setLanguage(lang);
+
 			// Manually set language, don't change language even file extension changes.
 			Buffer *buffer = _pEditView->getCurrentBuffer();
 			buffer->langHasBeenSetFromMenu();
@@ -3639,14 +3783,14 @@ void Notepad_plus::command(int id)
 		
 		case IDM_LANG_OPENUDLDIR:
 		{
-			generic_string userDefineLangFolderPath = NppParameters::getInstance().getUserDefineLangFolderPath();
-			::ShellExecute(_pPublicInterface->getHSelf(), TEXT("open"), userDefineLangFolderPath.c_str(), NULL, NULL, SW_SHOW);
+			wstring userDefineLangFolderPath = NppParameters::getInstance().getUserDefineLangFolderPath();
+			::ShellExecute(_pPublicInterface->getHSelf(), L"open", userDefineLangFolderPath.c_str(), NULL, NULL, SW_SHOW);
 			break;
 		}
 
 		case IDM_LANG_UDLCOLLECTION_PROJECT_SITE:
 		{
-			::ShellExecute(NULL, TEXT("open"), TEXT("https://github.com/notepad-plus-plus/userDefinedLanguages"), NULL, NULL, SW_SHOWNORMAL);
+			::ShellExecute(NULL, L"open", L"https://github.com/notepad-plus-plus/userDefinedLanguages", NULL, NULL, SW_SHOWNORMAL);
 			break;
 		}
 
@@ -3670,25 +3814,9 @@ void Notepad_plus::command(int id)
 					if (TaskListDlg::_instanceCount == 0)
 					{
 						TaskListDlg tld;
-						HIMAGELIST hImgLst = nullptr;
 						const int tabIconSet = NppDarkMode::getTabIconSet(NppDarkMode::isEnabled());
-						switch (tabIconSet)
-						{
-							case 1:
-							{
-								hImgLst = _docTabIconListAlt.getHandle();
-								break;
-							}
-							case 2:
-							{
-								hImgLst = _docTabIconListDarkMode.getHandle();
-								break;
-							}
-							//case 0:
-							//case -1:
-							default:
-								hImgLst = _docTabIconList.getHandle();
-						}
+						HIMAGELIST hImgLst = _mainDocTab.getImgLst(tabIconSet);
+
 						tld.init(_pPublicInterface->getHinst(), _pPublicInterface->getHSelf(), hImgLst, direction);
 						tld.doDialog(_nativeLangSpeaker.isRTL());
 					}
@@ -3724,25 +3852,23 @@ void Notepad_plus::command(int id)
 		case IDM_EDIT_LTR :
 		{
 			bool toRTL = id == IDM_EDIT_RTL;
+
 			bool isRTL = _pEditView->isTextDirectionRTL();
 
 			if ((toRTL && isRTL) || (!toRTL && !isRTL))
 			{
 				if (! ((NppParameters::getInstance()).getNppGUI())._muteSounds)
 					::MessageBeep(MB_OK);
-				break;
+
+				return;
 			}
 
 			_pEditView->changeTextDirection(toRTL);
-			_pNonEditView->changeTextDirection(toRTL);
 
 			// Wrap then !wrap to fix problem of mirror characters
-			bool isWraped = _pEditView->isWrap();
-			_pEditView->wrap(!isWraped);
-			_pEditView->wrap(isWraped);
-
-			_pNonEditView->wrap(!isWraped);
-			_pNonEditView->wrap(isWraped);
+			bool isWrapped = _pEditView->isWrap();
+			_pEditView->wrap(!isWrapped);
+			_pEditView->wrap(isWrapped);
 
 			if (_pDocMap)
 			{
@@ -3755,15 +3881,6 @@ void Notepad_plus::command(int id)
 		{
 			WindowsDlg _windowsDlg;
 			_windowsDlg.init(_pPublicInterface->getHinst(), _pPublicInterface->getHSelf(), _pDocTab);
-
-            const TiXmlNodeA *nativeLangA = _nativeLangSpeaker.getNativeLangA();
-			TiXmlNodeA *dlgNode = NULL;
-			if (nativeLangA)
-			{
-				dlgNode = nativeLangA->FirstChild("Dialog");
-				if (dlgNode)
-					dlgNode = _nativeLangSpeaker.searchDlgNode(dlgNode, "Window");
-			}
 			_windowsDlg.doDialog();
 		}
 		break;
@@ -3840,6 +3957,24 @@ void Notepad_plus::command(int id)
 		}
 		break;
 
+		case IDM_WINDOW_SORT_FD_ASC:
+		{
+			WindowsDlg windowsDlg;
+			windowsDlg.init(_pPublicInterface->getHinst(), _pPublicInterface->getHSelf(), _pDocTab);
+			windowsDlg.sortDateTimeASC();
+			windowsDlg.doSort();
+		}
+		break;
+
+		case IDM_WINDOW_SORT_FD_DSC:
+		{
+			WindowsDlg windowsDlg;
+			windowsDlg.init(_pPublicInterface->getHinst(), _pPublicInterface->getHSelf(), _pDocTab);
+			windowsDlg.sortDateTimeDSC();
+			windowsDlg.doSort();
+		}
+		break;
+
 		case IDM_SYSTRAYPOPUP_NEWDOC:
 		{
 			NppGUI & nppGUI = (NppParameters::getInstance()).getNppGUI();
@@ -3903,7 +4038,7 @@ void Notepad_plus::command(int id)
 
 		case IDM_FILE_RESTORELASTCLOSEDFILE:
 		{
-			generic_string lastOpenedFullPath = _lastRecentFileList.getFirstItem();
+			wstring lastOpenedFullPath = _lastRecentFileList.getFirstItem();
 			if (!lastOpenedFullPath.empty())
 			{
 				BufferID lastOpened = doOpen(lastOpenedFullPath);
@@ -3913,76 +4048,15 @@ void Notepad_plus::command(int id)
 		}
 		break;
 
-		case IDM_VIEW_LINENUMBER:
-		case IDM_VIEW_SYMBOLMARGIN:
+		case IDM_PINTAB:
 		{
-			int margin;
-			if (id == IDM_VIEW_LINENUMBER)
-				margin = ScintillaEditView::_SC_MARGE_LINENUMBER;
-			else //if (id == IDM_VIEW_SYMBOLMARGIN)
-				margin = ScintillaEditView::_SC_MARGE_SYMBOL;
-
-			if (_mainEditView.hasMarginShowed(margin))
-			{
-				_mainEditView.showMargin(margin, false);
-				_subEditView.showMargin(margin, false);
-			}
-			else
-			{
-				_mainEditView.showMargin(margin);
-				_subEditView.showMargin(margin);
-			}
-		}
-		break;
-
-		case IDM_VIEW_FOLDERMAGIN_SIMPLE:
-		case IDM_VIEW_FOLDERMAGIN_ARROW:
-		case IDM_VIEW_FOLDERMAGIN_CIRCLE:
-		case IDM_VIEW_FOLDERMAGIN_BOX:
-		case IDM_VIEW_FOLDERMAGIN:
-		{
-			folderStyle fStyle = (id == IDM_VIEW_FOLDERMAGIN_SIMPLE) ? FOLDER_STYLE_SIMPLE : \
-				(id == IDM_VIEW_FOLDERMAGIN_ARROW) ? FOLDER_STYLE_ARROW : \
-				(id == IDM_VIEW_FOLDERMAGIN_CIRCLE) ? FOLDER_STYLE_CIRCLE : \
-				(id == IDM_VIEW_FOLDERMAGIN) ? FOLDER_STYLE_NONE : FOLDER_STYLE_BOX;
-
-			_mainEditView.setMakerStyle(fStyle);
-			_subEditView.setMakerStyle(fStyle);
-		}
-		break;
-
-		case IDM_VIEW_CURLINE_HILITING:
-		{
-			NppParameters& nppParams = NppParameters::getInstance();
-			const ScintillaViewParams& svp = nppParams.getSVP();
-
-			const COLORREF bgColour { nppParams.getCurLineHilitingColour() };
-			const LPARAM frameWidth { (svp._currentLineHiliteMode == LINEHILITE_FRAME) ? svp._currentLineFrameWidth : 0 };
-
-			if (svp._currentLineHiliteMode != LINEHILITE_NONE)
-			{
-				_mainEditView.execute(SCI_SETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK, bgColour);
-				_subEditView.execute(SCI_SETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK, bgColour);
-			}
-			else
-			{
-				_mainEditView.execute(SCI_RESETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK, 0);
-				_subEditView.execute(SCI_RESETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK, 0);
-			}
-
-			_mainEditView.execute(SCI_SETCARETLINEFRAME, frameWidth);
-			_subEditView.execute(SCI_SETCARETLINEFRAME, frameWidth);
-		}
-		break;
-
-		case IDM_VIEW_LWDEF:
-		case IDM_VIEW_LWALIGN:
-		case IDM_VIEW_LWINDENT:
-		{
-			int mode = (id == IDM_VIEW_LWALIGN) ? SC_WRAPINDENT_SAME : \
-				(id == IDM_VIEW_LWINDENT) ? SC_WRAPINDENT_INDENT : SC_WRAPINDENT_FIXED;
-			_mainEditView.execute(SCI_SETWRAPINDENTMODE, mode);
-			_subEditView.execute(SCI_SETWRAPINDENTMODE, mode);
+			TBHDR nmhdr{};
+			nmhdr._hdr.hwndFrom = _pDocTab->getHSelf();
+			nmhdr._hdr.code = TCN_TABPINNED;
+			nmhdr._hdr.idFrom = reinterpret_cast<UINT_PTR>(this);
+			nmhdr._tabOrigin = _pDocTab->getCurrentTabIndex();
+			::SendMessage(_pPublicInterface->getHSelf(), WM_NOTIFY, 0, reinterpret_cast<LPARAM>(&nmhdr));
+			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
 		}
 		break;
 
@@ -3997,7 +4071,7 @@ void Notepad_plus::command(int id)
 			}
 			else if ((id > IDM_LANG_USER) && (id < IDM_LANG_USER_LIMIT))
 			{
-				TCHAR langName[menuItemStrLenMax];
+				wchar_t langName[menuItemStrLenMax];
 				::GetMenuString(_mainMenuHandle, id, langName, menuItemStrLenMax, MF_BYCOMMAND);
 				_pEditView->getCurrentBuffer()->setLangType(L_USER, langName);
 				if (_pDocMap)
@@ -4022,7 +4096,7 @@ void Notepad_plus::command(int id)
 			else if ((id >= ID_USER_CMD) && (id < ID_USER_CMD_LIMIT))
 			{
 				int i = id - ID_USER_CMD;
-				vector<UserCommand> & theUserCommands = (NppParameters::getInstance()).getUserCommandList();
+				const vector<UserCommand> & theUserCommands = (NppParameters::getInstance()).getUserCommandList();
 				UserCommand ucmd = theUserCommands[i];
 
 				Command cmd(string2wstring(ucmd.getCmd(), CP_UTF8));
@@ -4054,6 +4128,7 @@ void Notepad_plus::command(int id)
 			case IDM_FILE_CLOSE :
 			case IDM_FILE_CLOSEALL :
 			case IDM_FILE_CLOSEALL_BUT_CURRENT :
+			case IDM_FILE_CLOSEALL_BUT_PINNED :
 			case IDM_FILE_CLOSEALL_TOLEFT :
 			case IDM_FILE_CLOSEALL_TORIGHT :
 			case IDM_FILE_CLOSEALL_UNCHANGED:
@@ -4062,9 +4137,6 @@ void Notepad_plus::command(int id)
 			case IDM_FILE_RELOAD:
 			case IDM_EDIT_UNDO:
 			case IDM_EDIT_REDO:
-			case IDM_EDIT_CUT:
-			case IDM_EDIT_COPY:
-			//case IDM_EDIT_PASTE:
 			case IDM_EDIT_DELETE:
 			case IDM_SEARCH_FINDNEXT :
 			case IDM_SEARCH_FINDPREV :
@@ -4086,8 +4158,6 @@ void Notepad_plus::command(int id)
 			case IDM_EDIT_TRANSPOSE_LINE:
 			case IDM_EDIT_SPLIT_LINES:
 			case IDM_EDIT_JOIN_LINES:
-			case IDM_EDIT_LINE_UP:
-			case IDM_EDIT_LINE_DOWN:
 			case IDM_EDIT_REMOVEEMPTYLINES:
 			case IDM_EDIT_REMOVEEMPTYLINESWITHBLANK:
 			case IDM_EDIT_UPPERCASE:
@@ -4110,11 +4180,11 @@ void Notepad_plus::command(int id)
 			case IDM_EDIT_TAB2SW:
 			case IDM_EDIT_SW2TAB_ALL:
 			case IDM_EDIT_SW2TAB_LEADING:
-			case IDM_EDIT_SETREADONLY :
+			case IDM_EDIT_TOGGLEREADONLY :
 			case IDM_EDIT_FULLPATHTOCLIP :
 			case IDM_EDIT_FILENAMETOCLIP :
 			case IDM_EDIT_CURRENTDIRTOCLIP :
-			case IDM_EDIT_CLEARREADONLY :
+			case IDM_EDIT_TOGGLESYSTEMREADONLY :
 			case IDM_EDIT_RTL :
 			case IDM_EDIT_LTR :
 			case IDM_EDIT_BEGINENDSELECT:
@@ -4156,7 +4226,12 @@ void Notepad_plus::command(int id)
 			case IDM_VIEW_UNFOLD_6:
 			case IDM_VIEW_UNFOLD_7:
 			case IDM_VIEW_UNFOLD_8:
+			case IDM_VIEW_GOTO_START:
+			case IDM_VIEW_GOTO_END:
 			case IDM_VIEW_GOTO_ANOTHER_VIEW:
+			case IDM_VIEW_CLONE_TO_ANOTHER_VIEW:
+			case IDM_VIEW_GOTO_NEW_INSTANCE:
+			case IDM_VIEW_LOAD_IN_NEW_INSTANCE:
 			case IDM_VIEW_SYNSCROLLV:
 			case IDM_VIEW_SYNSCROLLH:
 			case IDM_VIEW_TAB1:
@@ -4225,7 +4300,27 @@ void Notepad_plus::command(int id)
 			case IDM_VIEW_IN_IE      :
 			case IDM_EDIT_COPY_ALL_NAMES:
 			case IDM_EDIT_COPY_ALL_PATHS:
+			case IDM_EDIT_MULTISELECTALLWHOLEWORD:
+			case IDM_EDIT_MULTISELECTALLMATCHCASEWHOLEWORD:
+			case IDM_EDIT_MULTISELECTNEXT:
+			case IDM_EDIT_MULTISELECTNEXTMATCHCASE:
+			case IDM_EDIT_MULTISELECTNEXTWHOLEWORD:
+			case IDM_EDIT_MULTISELECTNEXTMATCHCASEWHOLEWORD:
+			case IDM_EDIT_MULTISELECTUNDO:
+			case IDM_EDIT_MULTISELECTSSKIP:
+			case IDM_EDIT_SORTLINES_LOCALE_ASCENDING:
+			case IDM_EDIT_SORTLINES_LOCALE_DESCENDING:
+			case IDM_EDIT_SETREADONLYFORALLDOCS:
+			case IDM_EDIT_CLEARREADONLYFORALLDOCS:
 				_macro.push_back(recordedMacroStep(id));
+				break;
+
+			// No need to record the following commands: all they do is execute Scintilla commands, which are recorded instead.
+			case IDM_EDIT_CUT:
+			case IDM_EDIT_COPY:
+			case IDM_EDIT_PASTE:
+			case IDM_EDIT_LINE_UP:
+			case IDM_EDIT_LINE_DOWN:
 				break;
 
 			// The following 3 commands will insert date time string during the recording:

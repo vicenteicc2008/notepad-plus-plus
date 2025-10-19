@@ -1,34 +1,37 @@
-Notepad++ v8.5.4 bug-fixes and new features:
+Notepad++ v8.8.6 new features & bug-fixes:
 
- 1. Fix macro recording regression on Unicode character.
- 2. Fix regression of defective detection for file read-only attribute removal via Explorer.
- 3. Fix opening multi-files on multi-instance mode regression.
- 4. Update: Scintilla 5.3.5 Lexilla 5.2.5
- 5. Fix Notepad++ hanging issue running macro to EOF.
- 6. Fix EOL symbol color/appearence being reset issue while changing encoding.
- 7. Enable code folding in Assembly source files.
- 8. Fix document language not remembered through sessions issue.
- 9. Add SHA-1 hash features.
-10. Add "open new blank document in addition on startup" ability.
-11. Fix lexer plugin is sorted unconventionally in language menu issue.
-12. Add message NPPM_DARKMODESUBCLASSANDTHEME to allow plugin to use generic dark mode.
-13. Add the ability to close multiple files without saving in Document list.
-14. Several GUI Enhancements.
-15. Fix tabContextMenu_example.xml not being deleted while uninstallation.
-16. Fix error message on uninstallation.
+ 1. Add capacity of pasting multiline into Find/Replace fields.
+ 2. Improve UAC in Notepad++ for seamless elevated operations.
+ 3. Fix Pin Tab operation being too long with many opened documents.
+ 4. Add 2 new full-readonly modes via command line argument (-fullReadOnly & -fullReadOnlySavingForbidden).
+ 5. Add apply/remove read-only for all documents commands.
+ 6. Column Editor enhancement: GUI input fields now support radix to match the output format.
+ 7. Add Window dialog "File Modified Time" sorting capacity.
+ 8. Fix NPPN_CMDLINEPLUGINMSG not working issue & define the pluginMessage usage protocol.
+ 9. Fix pasting from column mode to multi-selection issue due to different EOL.
+10. Add NPPM_GETNPPSETTINGSDIRPATH message to get Notepad++ settings directory path.
+11. Enhance SQL function list parser.
+12. Fix C# function list not working with comments.
+13. Add function list ability for CSS.
+14. Allow user to customize max selected chars to auto-fill "Find what" field.
+15. Restore undo/redo behaviour in Find/Replace fields after Copy/Paste or Ctrl-F.
+16. Fix text corruption issue caused by selection within multibyte characters.
+17. Fix DOCTYPE styling in xml and html.
+18. Fix double clicking on edit zone border creates a new tab issue.
+19. Update cURL in WinGUp (Notepad++ updater) for fixing security issue CVE-2025-5399.
 
 
 Get more info on
-https://notepad-plus-plus.org/downloads/v8.5.4/
+https://notepad-plus-plus.org/downloads/v8.8.6/
 
 
 Included plugins:
 
-1.  NppExport v0.4
-2.  Converter v4.5
-3.  Mime Tool v2.9
+ 1.  NppExport v0.4
+ 2.  Converter v4.7
+ 3.  Mime Tool v3.1
 
 
 Updater (Installer only):
 
-* WinGup (for Notepad++) v5.2.5
+* WinGUp (for Notepad++) v5.3.4

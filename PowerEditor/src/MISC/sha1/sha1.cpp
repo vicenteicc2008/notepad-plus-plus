@@ -39,9 +39,11 @@
 #define S_R3(v,w,x,y,z,i) {z+=(((w|x)&y)|(w&x))+SHABLK(i)+0x8F1BBCDC+ROL32(v,5);w=ROL32(w,30);}
 #define S_R4(v,w,x,y,z,i) {z+=(w^x^y)+SHABLK(i)+0xCA62C1D6+ROL32(v,5);w=ROL32(w,30);}
 
+#if defined(_MSC_VER)
 #pragma warning(push)
 // Disable compiler warning 'Conditional expression is constant'
 #pragma warning(disable: 4127)
+#endif
 
 CSHA1::CSHA1()
 {
@@ -139,11 +141,11 @@ void CSHA1::Update(const UINT_8* pbData, UINT_32 uLen)
 }
 
 #ifdef SHA1_UTILITY_FUNCTIONS
-bool CSHA1::HashFile(const TCHAR* tszFileName)
+bool CSHA1::HashFile(const wchar_t* tszFileName)
 {
 	if(tszFileName == NULL) return false;
 
-	FILE* fpIn = _tfopen(tszFileName, _T("rb"));
+	FILE* fpIn = _wfopen(tszFileName, L"rb");
 	if(fpIn == NULL) return false;
 
 	UINT_8* pbData = new UINT_8[SHA1_MAX_FILE_BUFFER];
@@ -172,9 +174,9 @@ bool CSHA1::HashFile(const TCHAR* tszFileName)
 
 void CSHA1::Final()
 {
-	UINT_32 i;
+	UINT_32 i = 0;
 
-	UINT_8 pbFinalCount[8];
+	UINT_8 pbFinalCount[8]{};
 	for(i = 0; i < 8; ++i)
 		pbFinalCount[i] = static_cast<UINT_8>((m_count[((i >= 4) ? 0 : 1)] >>
 			((3 - (i & 3)) * 8) ) & 0xFF); // Endian independent
@@ -199,35 +201,35 @@ void CSHA1::Final()
 	Transform(m_state, m_buffer);
 #endif
 }
-
+/*
 #ifdef SHA1_UTILITY_FUNCTIONS
-bool CSHA1::ReportHash(TCHAR* tszReport, REPORT_TYPE rtReportType) const
+bool CSHA1::ReportHash(wchar_t* tszReport, REPORT_TYPE rtReportType) const
 {
 	if(tszReport == NULL) return false;
 
-	TCHAR tszTemp[16];
+	wchar_t tszTemp[16]{};
 
 	if((rtReportType == REPORT_HEX) || (rtReportType == REPORT_HEX_SHORT))
 	{
-		_sntprintf(tszTemp, 15, _T("%02X"), m_digest[0]);
-		_tcscpy(tszReport, tszTemp);
+		_snwprintf(tszTemp, 15, L"%02X", m_digest[0]);
+		wcscpy(tszReport, tszTemp);
 
-		const TCHAR* lpFmt = ((rtReportType == REPORT_HEX) ? _T(" %02X") : _T("%02X"));
+		const wchar_t* lpFmt = ((rtReportType == REPORT_HEX) ? L" %02X" : L"%02X");
 		for(size_t i = 1; i < 20; ++i)
 		{
-			_sntprintf(tszTemp, 15, lpFmt, m_digest[i]);
-			_tcscat(tszReport, tszTemp);
+			_snwprintf(tszTemp, 15, lpFmt, m_digest[i]);
+			wcscat(tszReport, tszTemp);
 		}
 	}
 	else if(rtReportType == REPORT_DIGIT)
 	{
-		_sntprintf(tszTemp, 15, _T("%u"), m_digest[0]);
-		_tcscpy(tszReport, tszTemp);
+		_snwprintf(tszTemp, 15, L"%u", m_digest[0]);
+		wcscpy(tszReport, tszTemp);
 
 		for(size_t i = 1; i < 20; ++i)
 		{
-			_sntprintf(tszTemp, 15, _T(" %u"), m_digest[i]);
-			_tcscat(tszReport, tszTemp);
+			_snwprintf(tszTemp, 15, L" %u", m_digest[i]);
+			wcscat(tszReport, tszTemp);
 		}
 	}
 	else return false;
@@ -237,15 +239,15 @@ bool CSHA1::ReportHash(TCHAR* tszReport, REPORT_TYPE rtReportType) const
 #endif
 
 #ifdef SHA1_STL_FUNCTIONS
-bool CSHA1::ReportHashStl(std::basic_string<TCHAR>& strOut, REPORT_TYPE rtReportType) const
+bool CSHA1::ReportHashStl(std::basic_string<wchar_t>& strOut, REPORT_TYPE rtReportType) const
 {
-	TCHAR tszOut[84];
+	wchar_t tszOut[84]{};
 	const bool bResult = ReportHash(tszOut, rtReportType);
 	if(bResult) strOut = tszOut;
 	return bResult;
 }
 #endif
-
+*/
 bool CSHA1::GetHash(UINT_8* pbDest20) const
 {
 	if(pbDest20 == NULL) return false;
@@ -253,4 +255,6 @@ bool CSHA1::GetHash(UINT_8* pbDest20) const
 	return true;
 }
 
+#if defined(_MSC_VER)
 #pragma warning(pop)
+#endif

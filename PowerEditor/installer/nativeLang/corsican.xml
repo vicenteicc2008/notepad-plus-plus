@@ -12,8 +12,13 @@ Additionnal information about Corsican localization:
 
 2. History of Corsican translation for Notepad++:
 
+	- Updated in 2025 by Patriccollu di Santa Maria è Sichè: Jan. 15th (v8.7.6), Mar. 1st (v8.7.8), Apr. 20th (v8.8),
+			  June 26th (v8.8.1+), July 24th (v8.8.3+), Sep. 30th (v8.8.5+)
+	- Updated in 2024 by Patriccollu di Santa Maria è Sichè: Feb. 5th (v8.6.3), Mar. 10th (v8.6.5), Apr. 30th (v8.6.6),
+			  June 13th (v8.6.9), Sept. 8th (v8.7), Oct. 21st (v8.7.1), Nov. 20th (v8.7.2), Nov. 29th (v8.7.3)
 	- Updated in 2023 by Patriccollu di Santa Maria è Sichè: Feb. 24th (v8.5), Mar. 12th (v8.5.1), Mar. 31st (v8.5.2),
-			  May 7th (v8.5.3), June 9th (v8.5.4)
+			  May 7th (v8.5.3), June 9th (v8.5.4), Aug. 1st (v8.5.5), Aug. 7th (v8.5.6), Oct. 7th (v8.5.8),
+			  Nov. 15th (v8.5.9), Nov. 22nd (v8.6), Dec. 19th (v8.6.1), Dec. 29th (v8.6.1)
 	- Updated in 2022 by Patriccollu di Santa Maria è Sichè: Jan. 11th (v8.2.1), Feb. 8th (v8.3.1), Feb. 21st (v8.3.2),
 			  Sep. 21st (v8.4.6), Apr. 7th (v8.3.4), Apr. 27th (v8.4.1), May 25th (v8.4.2), June 27th (v8.4.3),
 			  Aug. 24th (v8.4.5), Oct. 22nd (v8.4.7), Dec. 1st (v8.4.8), Dec. 31st (v8.4.9)
@@ -31,7 +36,7 @@ Additionnal information about Corsican localization:
 	https://github.com/Patriccollu/Lingua_Corsa-Infurmatica/blob/ceppu/Prughjetti/Notepad%2B%2B/Traduzzione.md
 -->
 <NotepadPlus>
-	<Native-Langue name="Corsu" filename="corsican.xml" version="8.5.4">
+	<Native-Langue name="Corsu" filename="corsican.xml" version="8.8.5">
 		<Menu>
 			<Main>
 				<!-- Main Menu Entries -->
@@ -42,7 +47,7 @@ Additionnal information about Corsican localization:
 					<Item menuId="view" name="&amp;Affissera"/>
 					<Item menuId="encoding" name="&amp;Cudificazione"/>
 					<Item menuId="language" name="&amp;Linguaghju"/>
-					<Item menuId="settings" name="&amp;Preferenze"/>
+					<Item menuId="settings" name="&amp;Parametri"/>
 					<Item menuId="tools" name="A&amp;ttrezzi"/>
 					<Item menuId="macro" name="Pr&amp;ucedura"/>
 					<Item menuId="run" name="La&amp;ncià"/>
@@ -65,6 +70,10 @@ Additionnal information about Corsican localization:
 					<Item subMenuId="edit-blankOperations" name="&amp;Operazioni nant’à u spaziu"/>
 					<Item subMenuId="edit-pasteSpecial" name="Incullatura spe&amp;ziale"/>
 					<Item subMenuId="edit-onSelection" name="Per &amp;a selezzione"/>
+					<Item subMenuId="edit-multiSelectALL" name="Selezzione multiple di tuttu"/>
+					<Item subMenuId="edit-multiSelectNext" name="Selezzione multiple di a prossima"/>
+					<Item subMenuId="edit-readonlyInNotepad++" name="Lettura sola in Notepad++"/>
+					<Item subMenuId="search-changeHistory" name="Cronolugia di i cambiamenti"/>
 					<Item subMenuId="search-markAll" name="Marcà &amp;tutte l’occurenze di testu"/>
 					<Item subMenuId="search-markOne" name="Stilizà una occu&amp;renza di testu"/>
 					<Item subMenuId="search-unmarkAll" name="Nettà tutti i stili"/>
@@ -100,7 +109,9 @@ Additionnal information about Corsican localization:
 					<Item subMenuId="language-userDefinedLanguage" name="Linguaghju definitu da l’utilizatore"/>
 					<Item subMenuId="settings-import" name="Impurtà"/>
 					<Item subMenuId="tools-md5" name="MD5"/>
+					<Item subMenuId="tools-sha1" name="SHA-1"/>
 					<Item subMenuId="tools-sha256" name="SHA-256"/>
+					<Item subMenuId="tools-sha512" name="SHA-512"/>
 					<Item subMenuId="window-sortby" name="Ordinà da"/>
 				</SubEntries>
 
@@ -114,6 +125,7 @@ Additionnal information about Corsican localization:
 					<Item id="41003" name="&amp;Chjode"/>
 					<Item id="41004" name="Chjodeli &amp;tutti"/>
 					<Item id="41005" name="Tuttu chjode FOR di u ducumentu attuale"/>
+					<Item id="41026" name="Tuttu chjode FOR di i ducumenti fissati"/>
 					<Item id="41009" name="Tuttu chjode ciò chì hè à manu manca"/>
 					<Item id="41018" name="Tuttu chjode ciò chì hè à manu diritta"/>
 					<Item id="41024" name="Tuttu chjode ciò ch’ùn hè micca cambiatu"/>
@@ -129,7 +141,7 @@ Additionnal information about Corsican localization:
 					<Item id="41015" name="Arregistrà una c&amp;opia cù u nome…"/>
 					<Item id="41016" name="Dispia&amp;zzà in a curbella"/>
 					<Item id="41017" name="&amp;Rinuminà…"/>
-					<Item id="41021" name="Apre u schedariu chjosu pocu fà"/>
+					<Item id="41021" name="Risturà u schedariu chjosu pocu fà"/>
 					<Item id="41022" name="Apre u cartulare cum’è spaziu di tra&amp;vagliu…"/>
 					<Item id="41023" name="Apre in l’appiecazione prede&amp;finita"/>
 					<Item id="42001" name="&amp;Taglià"/>
@@ -157,6 +169,8 @@ Additionnal information about Corsican localization:
 					<Item id="42060" name="Ordinà e linee da manera lessicugrafica discendente"/>
 					<Item id="42080" name="Ordinà e linee da manera less. crescente è rispittendu MAIU/minu"/>
 					<Item id="42081" name="Ordinà e linee da manera less. discendente è rispittendu MAIU/minu"/>
+					<Item id="42100" name="Ordinà e linee da manera linguistica crescente"/>
+					<Item id="42101" name="Ordinà e linee da manera linguistica discendente"/>
 					<Item id="42061" name="Ordinà e linee cum’è numeri interi crescente"/>
 					<Item id="42062" name="Ordinà e linee cum’è numeri interi discendente"/>
 					<Item id="42063" name="Ordinà e linee cum’è numeri decimali (virgula) crescente"/>
@@ -177,6 +191,16 @@ Additionnal information about Corsican localization:
 					<Item id="42074" name="Apre cù l’espluratore u cartulare cuntenendu u schedariu"/>
 					<Item id="42075" name="Circà nant’à Internet"/>
 					<Item id="42076" name="Cambià u mutore di ricerca…"/>
+					<Item id="42090" name="Ignurà a cassa è a parolla sana"/>
+					<Item id="42091" name="Currispundenza solu di a cassa"/>
+					<Item id="42092" name="Currispundenza solu di a parolla sana"/>
+					<Item id="42093" name="Currispundenza di a cassa è di a parolla sana"/>
+					<Item id="42094" name="Ignurà a cassa è a parolla sana"/>
+					<Item id="42095" name="Currispundenza solu di a cassa"/>
+					<Item id="42096" name="Currispundenza solu di a parolla sana"/>
+					<Item id="42097" name="Currispundenza di a cassa è di a parolla sana"/>
+					<Item id="42098" name="Disfà l’ultima selezzione multiple aghjunta"/>
+					<Item id="42099" name="Tralascià l’attuale è andà à a prossima selezzione multiple"/>
 					<Item id="42018" name="&amp;Principià u ricordu"/>
 					<Item id="42019" name="&amp;Fermà u ricordu"/>
 					<Item id="42021" name="&amp;Ripruduce"/>
@@ -204,14 +228,16 @@ Additionnal information about Corsican localization:
 					<Item id="42025" name="&amp;Arregistrà a prucedura arricurdata…"/>
 					<Item id="42026" name="Testu da diritta à manca"/>
 					<Item id="42027" name="Testu da manca à diritta"/>
-					<Item id="42028" name="&amp;Lettura-sola per u schedariu attuale"/>
+					<Item id="42028" name="Lettura sola per u ducumentu attuale"/>
+					<Item id="42102" name="Lettura sola per tutti i ducumenti"/>
+					<Item id="42103" name="Caccià a lettura sola per tutti i ducumenti"/>
 					<Item id="42029" name="Cupià u chjassu cumpletu di u schedariu attuale"/>
 					<Item id="42030" name="Cupià u nome di schedariu di u schedariu attuale"/>
 					<Item id="42031" name="Cupià u chjassu cumpletu di u cartulare attuale"/>
 					<Item id="42087" name="Cupià tutti i nomi di schedariu"/>
 					<Item id="42088" name="Cupià tutti i chjassi di schedariu"/>
 					<Item id="42032" name="&amp;Lancià una prucedura parechje volte…"/>
-					<Item id="42033" name="Caccià a marca di lettura-sola da u schedariu"/>
+					<Item id="42033" name="Attributu di lettura sola in Windows"/>
 					<Item id="42035" name="Mette in cummentu a linea sola"/>
 					<Item id="42036" name="Caccià u cummentu da a linea sola"/>
 					<Item id="42055" name="Caccià e linee viote"/>
@@ -233,7 +259,7 @@ Additionnal information about Corsican localization:
 					<Item id="43051" name="Caccià e linee senza indetta"/>
 					<Item id="43050" name="Invertisce l’indette"/>
 					<Item id="43052" name="Circà caratteri in &amp;una stesa…"/>
-					<Item id="43053" name="Tuttu selezziunà trà e parentesi chì currisp&amp;ondenu"/>
+					<Item id="43053" name="Tuttu selezziunà trà {} [] &amp;o ()"/>
 					<Item id="43009" name="A&amp;ndà à a parentesi chì currisponde"/>
 					<Item id="43010" name="Circà &amp;precedente"/>
 					<Item id="43011" name="Ricerca &amp;interattiva"/>
@@ -275,6 +301,9 @@ Additionnal information about Corsican localization:
 					<Item id="43064" name="Impieghendu u 3ᵘ stilu"/>
 					<Item id="43065" name="Impieghendu u 4ᵘ stilu"/>
 					<Item id="43066" name="Impieghendu u 5ᵘ stilu"/>
+					<Item id="43067" name="Andà à u cambiamentu prossimu"/>
+					<Item id="43068" name="Andà à u cambiamentu precedente"/>
+					<Item id="43069" name="Squassà a cronolugia di i cambiamenti"/>
 					<Item id="43045" name="&amp;Finestra di risultatu di ricerca"/>
 					<Item id="43046" name="Prossimu risu&amp;ltatu di ricerca"/>
 					<Item id="43047" name="Precedente risu&amp;ltatu di ricerca"/>
@@ -312,6 +341,8 @@ Additionnal information about Corsican localization:
 					<Item id="44092" name="7ᵃ unghjetta"/>
 					<Item id="44093" name="8ᵃ unghjetta"/>
 					<Item id="44094" name="9ᵃ unghjetta"/>
+					<Item id="44116" name="Prima unghjetta"/>
+					<Item id="44117" name="Ultima unghjetta"/>
 					<Item id="44095" name="Unghjetta seguente"/>
 					<Item id="44096" name="Unghjetta precedente"/>
 					<Item id="44097" name="Appustamentu (tail -f)"/>
@@ -354,13 +385,14 @@ Additionnal information about Corsican localization:
 					<Item id="45057" name="OEM 865 : Nordicu"/>
 					<Item id="45053" name="OEM 860 : Purtughese"/>
 					<Item id="45056" name="OEM 863 : Francese"/>
-
 					<Item id="10001" name="Dispiazzà in l’altra vista"/>
 					<Item id="10002" name="Duppià in l’altra vista"/>
-					<Item id="10003" name="Dispiazzà in una nova finestra"/>
-					<Item id="10004" name="Apre in una nova finestra"/>
-
+					<Item id="10003" name="Dispiazzà in una finestra nova"/>
+					<Item id="10004" name="Apre in una finestra nova"/>
+					<Item id="10005" name="Dispiazzà à u principiu"/>
+					<Item id="10006" name="Dispiazzà à a fine"/>
 					<Item id="46001" name="&amp;Cunfiguratore di stilu…"/>
+					<Item id="46016" name="Nisunu (Testu nurmale)"/>
 					<Item id="46250" name="Definisce u vostru linguaghju…"/>
 					<Item id="46300" name="Apre u cartulare di i linguaghji definiti da l’utilizatore…"/>
 					<Item id="46301" name="Cullezzione di i linguaghji Notepad++ definiti da l’utilizatore"/>
@@ -388,13 +420,19 @@ Additionnal information about Corsican localization:
 					<Item id="48504" name="Ingenerà…"/>
 					<Item id="48505" name="Ingenerà per certi schedarii…"/>
 					<Item id="48506" name="Ingenerà in u preme’papei per a selezzione"/>
+					<Item id="48507" name="Ingenerà…"/>
+					<Item id="48508" name="Ingenerà per certi schedarii…"/>
+					<Item id="48509" name="Ingenerà in u preme’papei per a selezzione"/>
+					<Item id="48510" name="Ingenerà…"/>
+					<Item id="48511" name="Ingenerà per certi schedarii…"/>
+					<Item id="48512" name="Ingenerà in u preme’papei per a selezzione"/>
 					<Item id="49000" name="&amp;Lancià…"/>
 
 					<Item id="50000" name="Cumpiimentu di funzione"/>
 					<Item id="50001" name="Cumpiimentu di parolla"/>
-					<Item id="50002" name="Sugestione di parametri di funzione"/>
-					<Item id="50010" name="Sugestione precedente di parametri di funzione"/>
-					<Item id="50011" name="Sugestione seguente di parametri di funzione"/>
+					<Item id="50002" name="Suggestione di parametri di funzione"/>
+					<Item id="50010" name="Suggestione precedente di parametri di funzione"/>
+					<Item id="50011" name="Suggestione seguente di parametri di funzione"/>
 					<Item id="50005" name="Attivà o disattivà l’arregistramentu d’una prucedura"/>
 					<Item id="50006" name="Cumpiimentu di chjassu"/>
 					<Item id="44042" name="Piattà e linee"/>
@@ -410,17 +448,21 @@ Additionnal information about Corsican localization:
 					<Item id="11005" name="Chjassu d’accessu da Z à A"/>
 					<Item id="11006" name="Tipu da A à Z"/>
 					<Item id="11007" name="Tipu da Z à A"/>
-					<Item id="11008" name="Dimensione da chjuca à maiò"/>
-					<Item id="11009" name="Dimensione da maiò à chjuca"/>
+					<Item id="11008" name="Lunghezza di cuntenutu crescente"/>
+					<Item id="11009" name="Lunghezza di cuntenutu discendente"/>
+					<Item id="11010" name="Ora di mudificazione d’anziana à recente"/>
+					<Item id="11011" name="Ora di mudificazione da recente à anziana"/>
 				</Commands>
 			</Main>
 			<TabBar>
 				<Item CMDID="41003" name="Chjode"/>
 				<Item CMDID="0" name="Chjode parechje unghjette"/>
-				<Item CMDID="41005" name="Tuttu chjode for di què"/>
+				<Item CMDID="41005" name="Tuttu chjode FOR di què"/>
+				<Item CMDID="41026" name="Tuttu chjode FOR di i ducumenti fissati"/>
 				<Item CMDID="41009" name="Tuttu chjode ciò chì hè à manu manca"/>
 				<Item CMDID="41018" name="Tuttu chjode ciò chì hè à manu diritta"/>
 				<Item CMDID="41024" name="Tuttu chjode ciò ch’ùn hè micca cambiatu"/>
+				<Item CMDID="44048" name="Fissà l’unghjetta" alternativeName="Liberà l’unghjetta"/>
 				<Item CMDID="41006" name="Arregistrà"/>
 				<Item CMDID="41008" name="Arregistrà cù u nome…"/>
 				<Item CMDID="1" name="Apre in"/>
@@ -432,17 +474,19 @@ Additionnal information about Corsican localization:
 				<Item CMDID="41016" name="Dispiazzà in a curbella"/>
 				<Item CMDID="41014" name="Ricaricà"/>
 				<Item CMDID="41010" name="Stampà…"/>
-				<Item CMDID="42028" name="Lettura-sola"/>
-				<Item CMDID="42033" name="Caccià a marca di lettura-sola da u ducumentu"/>
+				<Item CMDID="42028" name="Lettura sola in Notepad++"/>
+				<Item CMDID="42033" name="Attributu di lettura sola in Windows"/>		  
 				<Item CMDID="2" name="Cupià in u preme’papei"/>
 				<Item CMDID="42029" name="Cupià u chjassu cumpletu di schedariu"/>
 				<Item CMDID="42030" name="Cupià u nome di schedariu"/>
 				<Item CMDID="42031" name="Cupià u chjassu cumpletu di u cartulare attuale"/>
 				<Item CMDID="3" name="Dispiazzà u ducumentu"/>
+				<Item CMDID="10005" name="Dispiazzà à u principiu"/>
+				<Item CMDID="10006" name="Dispiazzà à a fine"/>
 				<Item CMDID="10001" name="Dispiazzà in l’altra vista"/>
 				<Item CMDID="10002" name="Duppià in l’altra vista"/>
-				<Item CMDID="10003" name="Dispiazzà in una nova finestra"/>
-				<Item CMDID="10004" name="Apre in una nova finestra"/>
+				<Item CMDID="10003" name="Dispiazzà in una finestra nova"/>
+				<Item CMDID="10004" name="Apre in una finestra nova"/>
 				<Item CMDID="4" name="Appiecà un culore à l’unghjetta"/>
 				<Item CMDID="44111" name="Appiecà u culore 1"/>
 				<Item CMDID="44112" name="Appiecà u culore 2"/>
@@ -468,8 +512,8 @@ Additionnal information about Corsican localization:
 				<Item id="2" name="Chjode"/>
 				<Item id="1620" name="&amp;Cosa à circà :"/>
 				<Item id="1603" name="&amp;Parolla sana deve currisponde"/>
-				<Item id="1604" name="Rispettà &amp;Maiuscule è minuscule"/>
-				<Item id="1605" name="Spress&amp;ione regulare"/>
+				<Item id="1604" name="Rispettà a cassa (&amp;maiuscule è minuscule)"/>
+				<Item id="1605" name="Espressi&amp;one regulare"/>
 				<Item id="1606" name="Circun&amp;voglie"/>
 				<Item id="1614" name="Con&amp;tu"/>
 				<Item id="1615" name="Marcalle tutte"/>
@@ -490,17 +534,16 @@ Additionnal information about Corsican localization:
 				<Item id="1658" name="In i sottucartu&amp;lari"/>
 				<Item id="1659" name="In i sc&amp;hedarii piattati"/>
 				<Item id="1624" name="Modu di ricerca"/>
-				<Item id="1625" name="&amp;Nurmale"/>
-				<Item id="1626" name="&amp;Allungatu (\n, \r, \t, \0, \x…)"/>
+				<Item id="1625" name="Modu &amp;nurmale"/>
+				<Item id="1626" name="Modu &amp;aumintatu (\n, \r, \t, \0, \x…)"/>
 				<Item id="1660" name="Rimpiazzà in schedarii"/>
 				<Item id="1665" name="Rimpiazzà in prughjetti"/>
-				<Item id="1661" name="Seguità ducum. attuale"/>
 				<Item id="1662" name="Pannellu di prughjettu 1"/>
 				<Item id="1663" name="Pannellu di prughjettu 2"/>
 				<Item id="1664" name="Pannellu di prughjettu 3"/>
 				<Item id="1641" name="Circalle tutte in u ducumentu attuale"/>
 				<Item id="1686" name="Traspar&amp;enza"/>
-				<Item id="1703" name=". cum’è n&amp;ova linea"/>
+				<Item id="1703" name=". &amp;inchjude fine di linea"/>
 				<Item id="1721" name="▲"/>
 				<Item id="1723" name="▼ Circà a seguente"/>
 				<Item id="1725" name="Cupià u testu marcatu"/>
@@ -511,15 +554,15 @@ Additionnal information about Corsican localization:
 				</Menu>
 			</Find>
 			<IncrementalFind title="">
-				<Item id="1681" name="Circà"/>
-				<Item id="1685" name="Rispettà Maiuscule è minuscule"/>
-				<Item id="1690" name="Tuttu sopralineà"/>
+				<Item id="1681" name="Circà :"/>
+				<Item id="1685" name="&amp;Rispettà a cassa"/>
+				<Item id="1690" name="&amp;Tuttu sopralineà"/>
 			</IncrementalFind>
 			<FindCharsInRange title="Circà caratteri in una stesa…">
 				<Item id="2" name="C&amp;hjode"/>
 				<Item id="2901" name="Caratteri &amp;micca ASCII (128-255)"/>
 				<Item id="2902" name="Caratteri &amp;ASCII (0-127)"/>
-				<Item id="2903" name="Seria &amp;persunalizata (0–255) :"/>
+				<Item id="2903" name="Seria &amp;persunalizata (0-255) :"/>
 				<Item id="2906" name="In&amp;sù"/>
 				<Item id="2907" name="In&amp;ghjò"/>
 				<Item id="2908" name="Direzzione"/>
@@ -529,7 +572,7 @@ Additionnal information about Corsican localization:
 
 			<GoToLine title="Andà à…">
 				<Item id="2007" name="&amp;Linea"/>
-				<Item id="2008" name="&amp;Staccamentu"/>
+				<Item id="2008" name="&amp;Spustime"/>
 				<Item id="1" name="&amp;Andà"/>
 				<Item id="2" name="Ùn vocu inlocu"/>
 				<Item id="2004" name="Site quì :"/>
@@ -568,6 +611,30 @@ Additionnal information about Corsican localization:
 				<Item id="2" name="C&amp;hjode"/>
 			</SHA256FromTextDlg>
 
+			<SHA1FromFilesDlg title="Ingenerà l’impronta numerica SHA-1 per certi schedarii">
+				<Item id="1922" name="&amp;Sceglie i schedarii à trattà…"/>
+				<Item id="1924" name="&amp;Cupià in u preme’papei"/>
+				<Item id="2" name="C&amp;hjode"/>
+			</SHA1FromFilesDlg>
+
+			<SHA1FromTextDlg title="Ingenerà l’impronta numerica SHA-1 per un testu">
+				<Item id="1932" name="&amp;Trattà ogni linea cum’è una catena separata"/>
+				<Item id="1934" name="&amp;Cupià in u preme’papei"/>
+				<Item id="2" name="C&amp;hjode"/>
+			</SHA1FromTextDlg>
+
+			<SHA512FromFilesDlg title="Ingenerà l’impronta numerica SHA-512 per certi schedarii">
+				<Item id="1922" name="&amp;Sceglie i schedarii à trattà…"/>
+				<Item id="1924" name="&amp;Cupià in u preme’papei"/>
+				<Item id="2" name="C&amp;hjode"/>
+			</SHA512FromFilesDlg>
+
+			<SHA512FromTextDlg title="Ingenerà l’impronta numerica SHA-512 per un testu">
+				<Item id="1932" name="&amp;Trattà ogni linea cum’è una catena separata"/>
+				<Item id="1934" name="&amp;Cupià in u preme’papei"/>
+				<Item id="2" name="C&amp;hjode"/>
+			</SHA512FromTextDlg>
+
 			<PluginsAdminDlg title="Ghjestione di i moduli d’estensione" titleAvailable="Dispunibule" titleUpdates="Rinnovi" titleInstalled="Installati" titleIncompatible="Incumpatibile">
 				<ColumnPlugin name="Moduli d’estensione"/>
 				<ColumnVersion name="Versione"/>
@@ -602,14 +669,16 @@ Additionnal information about Corsican localization:
 					<Item id="2219" name="Parolle chjave predefinite"/>
 					<Item id="2221" name="Parolle chjave definite da l’utilizatore"/>
 					<Item id="2225" name="Linguaghju :"/>
-					<Item id="2226" name="Permette culore di primu pianu"/>
-					<Item id="2227" name="Permette culore di fondu"/>
-					<Item id="2228" name="Permette una grafia glubale"/>
-					<Item id="2229" name="Permette dimensione di grafia glubale"/>
-					<Item id="2230" name="Permette stilu di grafia glubale grassu"/>
-					<Item id="2231" name="Permette stilu di grafia glubale italicu"/>
-					<Item id="2232" name="Permette stilu di gra. glub. sottulineatu"/>
-					<Item id="2234" name="Andà à e preferenze"/>
+					<Item id="2226" name="Sfurzà u primu pianu à tutti i stili"/>
+					<Item id="2227" name="Sfurzà u sfondulu à tutti i stili"/>
+					<Item id="2228" name="Sfurzà a grafia à tutti i stili"/>
+					<Item id="2229" name="Sfurzà a dimens. di grafia à tutti i stili"/>
+					<Item id="2230" name="Sfurzà a grafia grassa à tutti i stili"/>
+					<Item id="2231" name="Sfurzà a grafia cursiva à tutti i stili"/>
+					<Item id="2232" name="Sfurzà a grafia sottulin. à tutti i stili"/>
+					<Item id="2234" name="Accede à u parametru"/>
+					<!-- Don't translate "Global override" -->
+					<Item id="2235" name="Cosa serà a « Global override » ?"/>
 				</SubDialog>
 			</StyleConfig>
 
@@ -630,24 +699,14 @@ Additionnal information about Corsican localization:
 				<ScintillaCommandsTab name="Cumande Scintilla"/>
 				<ConflictInfoOk name="Nisunu cunflittu d’accurtatoghju per st’elementu."/>
 				<ConflictInfoEditing name="Nisunu cunflittu . . ."/>
-				<WindowCategory name="Finestra"/>
-				<FileCategory name="Schedariu"/>
-				<EditCategory name="Mudificazione"/>
-				<SearchCategory name="Ricerca"/>
-				<ViewCategory name="Affissera"/>
-				<FormatCategory name="Cudificazione"/>
-				<LangCategory name="Linguaghju"/>
 				<AboutCategory name="Apprupositu"/>
-				<SettingCategory name="Preferenze"/>
-				<ToolCategory name="Attrezzi"/>
-				<ExecuteCategory name="Lanciu"/>
 				<ModifyContextMenu name="Mudificà"/>
 				<DeleteContextMenu name="Squassà"/>
 				<ClearContextMenu name="Viutà"/>
 				<MainCommandNames>
 					<Item id="41019" name="Apre cù l’espluratore u cartulare cuntenendu u schedariu"/>
 					<Item id="41020" name="Apre cù l’invitu di cumanda u cartulare cuntenendu u schedariu"/>
-					<Item id="41021" name="Apre u schedariu chjosu pocu fà"/>
+					<Item id="41021" name="Risturà u schedariu chjosu pocu fà"/>
 					<Item id="45001" name="Cunversione di fine di linea à u furmatu Windows (CR LF)"/>
 					<Item id="45002" name="Cunversione di fine di linea à u furmatu Unix (LF)"/>
 					<Item id="45003" name="Cunversione di fine di linea à u furmatu Macintosh (CR)"/>
@@ -734,8 +793,8 @@ Additionnal information about Corsican localization:
 					<Item id="11005" name="Ordinà da chjassu d’accessu da Z à A"/>
 					<Item id="11006" name="Ordinà da tipu da A à Z"/>
 					<Item id="11007" name="Ordinà da tipu da Z à A"/>
-					<Item id="11008" name="Ordinà da dimensione da chjuca à maiò"/>
-					<Item id="11009" name="Ordinà da dimensione da maiò à chjuca"/>
+					<Item id="11008" name="Ordinà da lunghezza di cuntenutu crescente"/>
+					<Item id="11009" name="Ordinà da lunghezza di cuntenutu discendente"/>
 				</MainCommandNames>
 			</ShortcutMapper>
 			<ShortcutMapperSubDialg title="Accurtatoghju">
@@ -800,8 +859,8 @@ Additionnal information about Corsican localization:
 				<Folder title="Stilu di piegatura è predefinizione">
 					<Item id="21101" name="Stilu predefinitu"/>
 					<Item id="21102" name="Stilu"/>
+					<Item id="21103" name="Aiutu in linea di i linguaghji definiti da l’utilizatore"/>
 					<Item id="21105" name="Documentazione"/>
-					<Item id="21104" name="Situ timpurariu di documentazione :"/>
 					<Item id="21106" name="Piegatura &amp;cumpatta (piegà linee viote dinù)"/>
 					<Item id="21220" name="Stilu 1 di piegatura di codice"/>
 					<Item id="21224" name="Apertura :"/>
@@ -924,43 +983,63 @@ Additionnal information about Corsican localization:
 			<Preference title="Preferenze">
 				<Item id="6001" name="Chjode"/>
 				<Global title="Generale">
-					<Item id="6101" name="Barra d’attrezzi"/>
+					<Item id="6123" name="Lingua di l’interfaccia"/>
+					<Item id="6131" name="Listinu"/>
+					<Item id="6122" name="Piattà (impiegà u tastu Alt o F10 per attivà o disattivà)"/>
+					<Item id="6132" name="Piattà l’accurtatoghji di diritta ＋ ▼ ✕"/>
+					<Item id="6133" name="Barra di statu"/>
+					<Item id="6134" name="Piattà"/>
+				</Global>
+
+				<Toolbar title="Barra d’attrezzi">
 					<Item id="6102" name="Piattà"/>
 					<Item id="6103" name="Fluent UI : icone chjuche"/>
 					<Item id="6104" name="Fluent UI : icone maiò"/>
 					<Item id="6129" name="Filled Fluent UI : icone chjuche"/>
 					<Item id="6130" name="Filled Fluent UI : icone maiò"/>
 					<Item id="6105" name="Classiche : icone chjuche"/>
-					<Item id="6106" name="Barra d’unghjette"/>
+					<Item id="6011" name="Culurazione"/>
+					<Item id="6012" name="Sana"/>
+					<Item id="6013" name="Parziale"/>
+					<Item id="6014" name="Scelta di culore"/>
+					<Item id="6015" name="Predefinitu"/>
+					<Item id="6016" name="Rossu"/>
+					<Item id="6017" name="Verde"/>
+					<Item id="6018" name="Turchinu"/>
+					<Item id="6019" name="Purpura"/>
+					<Item id="6020" name="Cianu"/>
+					<Item id="6021" name="Verde aliva"/>
+					<Item id="6022" name="Ghjallu"/>
+					<Item id="6023" name="Culore d’accentuazione"/>
+					<Item id="6024" name="Persunalizà"/>
+				</Toolbar>
+
+				<Tabbar title="Barra d’unghjette">
 					<Item id="6107" name="Riduce"/>
 					<Item id="6108" name="Bluccà (senza sguillà é depone)"/>
-					<Item id="6109" name="Abbughjà l’unghjette inattive"/>
+					<Item id="6109" name="Cambià u culore di l’unghjette inattive"/>
 					<Item id="6110" name="Barra culurita nant’à l’unghjetta attiva"/>
-					<Item id="6112" name="Buttonu di chjusura per ogni unghjetta"/>
-					<Item id="6113" name="Doppiu-cliccu per chjode u ducumentu"/>
+					<Item id="6111" name="Affissà i buttoni nant’à l’unghjette inattive"/>
+					<Item id="6112" name="Affissà u buttone di chjusura"/>
+					<Item id="6113" name="Doppiu cliccu per chjode u ducumentu"/>
+					<Item id="6115" name="Attivà a funzione di fissazione di l’unghjetta"/>
+					<Item id="6135" name="Affissà solu u buttone fissatu"/>
 					<Item id="6118" name="Piattà"/>
-					<Item id="6119" name="Multi-linea"/>
+					<Item id="6119" name="Multilinea"/>
 					<Item id="6120" name="Verticale"/>
 					<Item id="6121" name="Esce quandu l’ultima unghjetta si chjode"/>
 					<Item id="6128" name="Icone alternative"/>
-					
-					<Item id="6133" name="Barra di statu"/>
-					<Item id="6134" name="Piattà"/>
+					<Item id="6125" name="Cumpurtamentu"/>
+					<Item id="6126" name="Aspettu"/>
+				</Tabbar>
 
-					<Item id="6131" name="Listinu"/>
-					<Item id="6122" name="Piattà a barra di listinu (impiegà Alt o F10 per attivà o disattivà)"/>
-					<Item id="6132" name="Piattà l’accurtatoghji diritti ＋ ▼ ✕ da a barra di listinu (Richiede di rilancià Notepad++)"/>
-
-					<Item id="6123" name="Lingua"/>
-				</Global>
-				<Scintillas title="Mudificazione">
-					<Item id="6216" name="Preferenze di cursore"/>
+				<Scintillas title="Mudificazione 1">
+					<Item id="6216" name="Parametri di cursore"/>
 					<Item id="6217" name="Larghezza :"/>
 					<Item id="6219" name="Cinnulamentu :"/>
 					<Item id="6221" name="10"/><!-- Prestu (3 caratteri à u più) -->
 					<Item id="6222" name="0"/><!-- Lentu (3 caratteri à u più) -->
 					<Item id="6246" name="Rende cummutevule e cumande di piegatura è spiegatura di u livellu attuale"/>
-					<Item id="6225" name="Attivà a multi-mudificazione (Ctrl+cliccu/selez. cù topu)"/>
 					<Item id="6227" name="Ritornu à a linea"/>
 					<Item id="6228" name="Predefinitu"/>
 					<Item id="6229" name="Aliniatu"/>
@@ -970,21 +1049,31 @@ Additionnal information about Corsican localization:
 					<Item id="6236" name="Permette l’affissera dopu à l’ultima linea"/>
 					<Item id="6239" name="Cunservà a selezzione in casu di cliccu dirittu fora di a selezzione"/>
 					<Item id="6245" name="Attivà u spaziu virtuale"/>
+					<Item id="6214" name="Attivà a copia o a tagliatura di linea senza selezzione"/>
+					<Item id="6225" name="Appiecà u culore persunalizatu à u primu pianu di u testu selezziunatu"/>
 					<Item id="6651" name="Indicadore di linea currente"/>
 					<Item id="6652" name="Nisunu"/>
 					<Item id="6653" name="Culurisce u sfondulu"/>
 					<Item id="6654" name="Quadru"/>
 					<Item id="6655" name="Larghezza :"/>
+				</Scintillas>
+
+				<Scintillas2 title="Mudificazione 2">
+					<Item id="6521" name="Mudificazione multiple"/>
+					<Item id="6522" name="Attivà a mudificazione multiple (Ctrl+cliccu/selez. cù topu)"/>
+					<Item id="6523" name="Attivà a selezzione di culonna versu a mudificazione multiple"/>
 					<Item id="6247" name="Fine di linea (CRLF)"/><!-- Don't translate "(CRLF)" -->
 					<Item id="6248" name="Predefinitu"/>
 					<Item id="6249" name="Testu in chjaru"/>
 					<Item id="6250" name="Culore persunalizatu"/>
 					<Item id="6252" name="Caratteri nonstampevule"/>
+					<Item id="6260" name="Apparenza"/>
 					<Item id="6254" name="Abbreviamentu"/>
 					<Item id="6255" name="Puntu di codice"/>
 					<Item id="6256" name="Culore persunalizatu"/>
-					<Item id="6258" name="Appiecà à C0, C1 è e fine di linea Unicode"/>
-				</Scintillas>
+					<Item id="6258" name="Appiecà i parametri  d’Apparenza à C0, C1 è e fine di linea Unicode"/>
+					<Item id="6259" name="Impedisce a stampittera di caratteru di cuntrollu (codice C0) in u ducumentu"/>
+				</Scintillas2>
 
 				<DarkMode title="Modu scuru">
 					<Item id="7131" name="Modu chjaru"/>
@@ -998,10 +1087,10 @@ Additionnal information about Corsican localization:
 					<Item id="7108" name="Cianu"/>
 					<Item id="7109" name="Aliva"/>
 					<Item id="7115" name="Persunalizatu"/>
-					<Item id="7116" name="Altu"/>
-					<Item id="7117" name="Listinu di messa in evidenza"/>
-					<Item id="7118" name="Attivu"/>
-					<Item id="7119" name="Principale"/>
+					<Item id="7116" name="Sfondulu di cuntenutu"/>
+					<Item id="7117" name="Messa in evidenza"/>
+					<Item id="7118" name="Sfondulu di cuntrollu"/>
+					<Item id="7119" name="Sfondulu di dialogu"/>
 					<Item id="7120" name="Sbagliu"/>
 					<Item id="7121" name="Testu"/>
 					<Item id="7122" name="Testu più oscuru"/>
@@ -1026,11 +1115,11 @@ Additionnal information about Corsican localization:
 					<Item id="6292" name="Larghezza dinamica"/>
 					<Item id="6293" name="Larghezza custante"/>
 					<Item id="6207" name="Affissà a margine di l’indetta"/>
-					<Item id="6223" name="Affissà a cronolugia di i cambiamenti"/>
+					<Item id="6295" name="Cronolugia di i cambiamenti"/>
+					<Item id="6223" name="Affissà in a margine"/>
+					<Item id="6296" name="Affissà in u testu"/>
 					<Item id="6211" name="Marcatore di culonna"/>
 					<Item id="6213" name="Culurisce u fondu"/>
-					<Item id="6237" name="Aghjunghje u vostru marcatore di culonna indichendu a so pusizione cù un numeru sanu.
-Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà ogni numeru."/>
 					<Item id="6231" name="Larghezza di bordu"/>
 					<Item id="6235" name="Nisunu bordu"/>
 					<Item id="6208" name="Imburrera"/>
@@ -1054,6 +1143,7 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6419" name="Ducumentu novu"/>
 					<Item id="6420" name="Appiecà à i schedarii ANSI aperti"/>
 					<Item id="6432" name="Sempre apre un ducumentu novu di più à u lanciu"/>
+					<Item id="6433" name="Impiegà a prima linea di u ducumentu cum’è nome d’unghjetta senza titulu"/>
 				</NewDoc>
 
 				<DefaultDir title="Cartulare predefinitu">
@@ -1068,28 +1158,39 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="4009" name="Estensioni accettate :"/>
 					<Item id="4010" name="Estensioni inscritte :"/>
 				</FileAssoc>
+
 				<Language title="Linguaghju">
 					<Item id="6505" name="Elementi dispunibule"/>
 					<Item id="6506" name="Elementi piattati"/>
 					<Item id="6507" name="Cumpattà l’affissera di u listinu"/>
 					<Item id="6508" name="Listinu di i linguaghji affissati"/>
-					<Item id="6301" name="Definizione di a tabulazione"/>
-					<Item id="6302" name="Rimpiazzà cù spazii"/>
-					<Item id="6303" name="Dimensione : "/>
-					<Item id="6510" name="Impiegà valore predef."/>
 					<Item id="6335" name="« \ » hè u caratteru di scappamentu per SQL"/>
 				</Language>
 
+				<Indentation title="Indentazione">
+					<Item id="7161" name="Indentazione autumatica"/>
+					<Item id="7162" name="Nisuna"/>
+					<Item id="7163" name="Basica"/>
+					<Item id="7164" name="Esperta"/>
+					<Item id="6301" name="Parametri d’indentazione"/>
+					<Item id="6302" name="Caratteru(i) di spaziu"/>
+					<Item id="6303" name="Dimensione d’indentazione :"/>
+					<Item id="6310" name="Indentazione impieghendu :"/>
+					<Item id="6311" name="Caratteru di tabulazione"/>
+					<Item id="6510" name="Impiegà valore predef."/>
+					<Item id="6512" name="U tastu di ritornu in daretu caccia un’indentazione invece di caccià un spaziu unicu"/>
+				</Indentation>
+
 				<Highlighting title="Sopralineamentu">
 					<Item id="6351" name="Stilizà tutte l’occurenze di testu"/>
-					<Item id="6352" name="Rispettà Maiuscule è minuscule"/>
+					<Item id="6352" name="Rispettà a cassa (maiuscule è minuscule)"/>
 					<Item id="6353" name="Parolla sana deve currisponde"/>
 					<Item id="6333" name="Sopralineamentu astutu"/>
 					<Item id="6326" name="Attivà"/>
 					<Item id="6354" name="Currispundenza"/>
-					<Item id="6332" name="Rispettà Maiuscule è minuscule"/>
+					<Item id="6332" name="Rispettà a cassa (maiuscule è minuscule)"/>
 					<Item id="6338" name="Parolla sana deve currisponde"/>
-					<Item id="6339" name="Impiegà e preferenze di dialogu di ricerca"/>
+					<Item id="6339" name="Impiegà i parametri di dialogu di ricerca"/>
 					<Item id="6340" name="Sopralineà dinù l’altra vista"/>
 					<Item id="6329" name="Sopralineà l’etichette chì currispondenu"/>
 					<Item id="6327" name="Attivà"/>
@@ -1104,7 +1205,7 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6604" name="In&amp;vertisce"/>
 					<Item id="6605" name="Neru nant’à &amp;biancu"/>
 					<Item id="6606" name="Sen&amp;za culore di fondu"/>
-					<Item id="6607" name="Preferenze di margine (Unita : mm)"/>
+					<Item id="6607" name="Parametri di margine (Unita : mm)"/>
 					<Item id="6612" name="&amp;Manca"/>
 					<Item id="6613" name="In&amp;sù"/>
 					<Item id="6614" name="&amp;Diritta"/>
@@ -1141,10 +1242,13 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6903" name="U dialogu di ricerca sta apertu dopu una ricerca chì s’affisseghja in a finestra di risultati"/>
 					<Item id="6904" name="Cunfirmà tutti i rimpiazzamenti in tutti i ducumenti aperti"/>
 					<Item id="6905" name="Rimpiazzà : ùn movesi micca à a prossima occurrenza"/>
-					<Item id="6906" name="Risultati di ricerca : affissà un elementu unicu à a linea trova"/>
+					<Item id="6906" name="Risultati di ricerca : affissà un elementu unicu à a linea trova, s’ella hè pussibule"/>
 					<Item id="6907" name="Quandu u dialogu di ricerca hè chjamatu"/>
 					<Item id="6908" name="Riempie u campu di ricerca cù u testu selezziunatu"/>
 					<Item id="6909" name="Selezziunà a parolla sottu à u cursore s’è nunda hè selezziunatu"/>
+					<Item id="6910" name="Dimensione minima per a verificazione autumatica di l’ozzione « In a selezzione »"/>
+					<Item id="6913" name="Riempie u campu Cartulare di « Circà in schedarii » cù u chjassu di u ducumentu attivu"/>
+					<Item id="6916" name=" : Numeru massimu di caratteri selezziunati à cupià in u campu di ricerca"/>
 				</Searching>
 
 				<RecentFilesHistory title="Schedarii recenti">
@@ -1155,16 +1259,17 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6424" name="In sottulistinu"/>
 					<Item id="6425" name="Nome di schedariu solu"/>
 					<Item id="6426" name="Chjassu cumpletu di schedariu"/>
-					<Item id="6427" name="Persunalizà a longhezza massima :"/>
+					<Item id="6427" name="Persunalizà a lunghezza massima :"/>
 				</RecentFilesHistory>
 
 				<Backup title="Salvaguardia">
 					<Item id="6817" name="Fotò di sessione è salvaguardia periodica"/>
 					<Item id="6818" name="Permette a fotò di sessione è a salvaguardia periodica"/>
-					<Item id="6819" name="Salvaguardia ogni :"/>
+					<Item id="6819" name="Scruchjà una salvaguardia, in casu di mudificazione, ogni"/>
 					<Item id="6821" name="seconde"/>
 					<Item id="6822" name="Chjassu :"/>
 					<Item id="6309" name="Arricurdassi di a sessione currente per u prossimu lanciu"/>
+					<Item id="6825" name="Arricurdassi di i schedarii inaccessibile d’una sessione anziana"/>
 					<Item id="6801" name="Salvaguardia à l’arregistramentu"/>
 					<Item id="6315" name="Alcuna"/>
 					<Item id="6316" name="Salvaguardia simplice"/>
@@ -1174,7 +1279,6 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 				</Backup>
 
 				<AutoCompletion title="Empiimentu autumaticu">
-					<Item id="6115" name="Indentazione autumatica"/>
 					<Item id="6807" name="Empiimentu autumaticu"/>
 					<Item id="6808" name="Attivà st’empiimentu à ogni entrata"/>
 					<Item id="6809" name="Cumpiimentu di funzione"/>
@@ -1197,17 +1301,17 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6866" name="Paghju 3 :"/>
 				</AutoCompletion>
 
-				<MultiInstance title="Multi-finestra è data">
-					<Item id="6151" name="Preferenze di multi-finestra *"/>
-					<Item id="6152" name="Apre una sessione in una nova finestra (è arregistralla autumaticamente à l’esce)"/>
-					<Item id="6153" name="Sempre in modu multi-finestra"/>
-					<Item id="6154" name="Predefinitu (mono-finestra)"/>
-					<Item id="6155" name="* A mudificazione di sta preferenza richiede di rilancià Notepad++"/>
+				<MultiInstance title="Finestre multiple è data">
+					<Item id="6151" name="Parametri di e finestre multiple *"/>
+					<Item id="6152" name="Apre una sessione in una finestra nova (è arregistralla autumaticamente à l’esce)"/>
+					<Item id="6153" name="Sempre in modu à finestre multiple"/>
+					<Item id="6154" name="Modu predefinitu (finestra unica)"/>
+					<Item id="6155" name="* A mudificazione di stu parametru richiede di rilancià Notepad++"/>
 					<Item id="6171" name="Persunalizazione d’inserzione di a data è l’ora"/>
 					<Item id="6175" name="Invertisce l’ordine predefinitu di a data è l’ora (furmatu cortu è longu)"/>
 					<Item id="6172" name="Furmatu persunalizatu :"/>
 					<Item id="6181" name="Statu di u pannellu è [-nosession] *"/>
-					<Item id="6182" name="Arricurdassi di u statu di u pannellu (pannellu hè apertu) in d’altre istanze (modu multi-finestra) o quandu s’impiega u parametru di linea di cumanda [-nosession]"/>
+					<Item id="6182" name="Arricurdassi di u statu di u pannellu (pannellu hè apertu) in d’altre istanze (modu à finestre multiple) o quandu s’impiega u parametru di linea di cumanda [-nosession]"/>
 					<Item id="6183" name="Cronolugia di u preme’papei"/>
 					<Item id="6184" name="Lista di i ducumenti"/>
 					<Item id="6185" name="Pannellu di i caratteri"/>
@@ -1219,7 +1323,7 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 				</MultiInstance>
 
 				<Delimiter title="Delimitatore">
-					<Item id="6251" name="Preferenze di selezzione di delimitatore (Ctrl+doppiu cliccu di topu)"/>
+					<Item id="6251" name="Parametri di selezzione di delimitatore (Ctrl+doppiu cliccu di topu)"/>
 					<Item id="6252" name="Principiu"/>
 					<Item id="6255" name="Fine"/>
 					<Item id="6256" name="Permette nant’à parechje linee"/>
@@ -1228,26 +1332,27 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6161" name="Lista di caratteri delimitatori di parolla"/>
 					<Item id="6162" name="Impiegà a lista predefinita di caratteri delimitatori di parolla tale è quale"/>
 					<Item id="6163" name="Aghjunghje u vostru caratteru cum’è una parte di parolla
-(solu s’è voi site sicuri di ciò chì voi fate)"/>
+(sciglite què solu s’è vo sapete ciò chì vo fate)"/>
 				</Delimiter>
 
 				<Performance title="Perfurmenze">
 					<Item id="7141" name="Ristrizzione di i schedarii tamanti"/>
 					<Item id="7143" name="Attivà a ristrizzione di i schedarii tamanti (senza messa in evidenza di a sintassa)"/>
 					<Item id="7144" name="Definisce a dimensione d’un schedariu tamantu :"/>
-					<Item id="7146" name="Mo   (1 - 4096)"/>
+					<Item id="7146" name="Mo   (da 1 à 2046)"/>
 					<Item id="7147" name="Permette d’attivà a currispundenza trà e parentesi"/>
 					<Item id="7148" name="Permette d’attivà di l’empiimentu autumaticu"/>
 					<Item id="7149" name="Permette d’attivà u sopralineamentu astutu"/>
 					<Item id="7150" name="Disattivà di manera glubale u ritornu autumaticu à a linea"/>
 					<Item id="7151" name="Permette d’attivà u liame clicchevule"/>
+					<Item id="7152" name="Caccià l’avertimentu quandu s’aprenu schedarii più maiò chè 2Go"/>
 				</Performance>
 
 				<Cloud title="Nivulu è liame">
-					<Item id="6262" name="Preferenze di nivulu"/>
+					<Item id="6262" name="Parametri di u nivulu"/>
 					<Item id="6263" name="Senza nivulu"/>
 					<Item id="6267" name="Definisce quì u chjassu sanu di u vostru nivulu :"/>
-					<Item id="6318" name="Preferenze di cliccu di liame"/>
+					<Item id="6318" name="Parametri di cliccu di liame"/>
 					<Item id="6319" name="Attivà sta funzione"/>
 					<Item id="6320" name="Ùn micca sottulineà"/>
 					<Item id="6350" name="Attivà u modu di sopralineamentu sanu per un liame"/>
@@ -1265,22 +1370,40 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 					<Item id="6278" name="Esempiu : https://www.google.com/search?q=$(CURRENT_WORD)"/>
 				</SearchEngine>
 
-				<MISC title="Diversu">
+				<MISC title="Diversi">
 					<ComboBox id="6347">
-						<Element name="Attivà"/>
+						<Element name="Attivà per u schedariu attuale"/>
 						<Element name="Attivà per tutti i schedarii aperti"/>
 						<Element name="Disattivà"/>
 					</ComboBox>
-					<Item id="6308" name="Impuculì in u spaziu di nutificazione di u sistema"/>
+					<ComboBox id="6307">
+						<Element name="Nisuna azzione in"/>
+						<Element name="Impuculisce in"/>
+						<Element name="Chjode in"/>
+						<Element name="Impuculisce o chjode in"/>
+					</ComboBox>
+					<ComboBox id="6362">
+						<Element name="GDI (u più cumpatibile)"/>
+						<Element name="DirectWrite (predefinitu)"/>
+						<Element name="DirectWrite (cunservà e sequenze)"/>
+						<Element name="DirectWrite (disegnà nant’à GDI DC)"/>
+						<Element name="DirectWrite (DirectX 11)"/>
+					</ComboBox>
+					<ComboBox id="6364">
+						<Element name="Disattivà"/>
+						<Element name="Attivà à u lanciu di Notepad++"/>
+						<Element name="Attivà à l’esce di Notepad++"/>
+					</ComboBox>
+					<Item id="6308" name="u spaziu di nutificazione di u sistema"/>
+					<Item id="6363" name="modu di restituzione"/>
+					<Item id="6365" name="Messa à livellu autumatica :"/>
 					<Item id="6312" name="Detezione autumatica di statu di schedariu"/>
 					<Item id="6313" name="Mudificazione senza avertimentu"/>
 					<Item id="6325" name="Andà à l’ultima linea dopu a mudificazione"/>
 					<Item id="6322" name="Estensione di sched. di sessione :"/>
-					<Item id="6323" name="Attivà u rinnovu autumaticu di Notepad++"/>
 					<Item id="6324" name="Cambiamentu di ducumentu (Ctrl+Tabul.)"/>
 					<Item id="6331" name="Affissà solu u nome di schedariu in a barra di titulu"/>
 					<Item id="6334" name="Detezione autumatica di cudificazione di caratteru"/>
-					<Item id="6349" name="Impiegà DirectWrite (Puderia amendà a trasfurmazione di i caratteri speziali ; richiede di rilancià Notepad++)"/>
 					<Item id="6337" name="Estensione di spaziu di travagliu :"/>
 					<Item id="6114" name="Attivà"/>
 					<Item id="6117" name="Impiegà a lista MRU recente di schedarii"/>
@@ -1332,12 +1455,12 @@ Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà
 				<Item id="1711" name="&amp;Cosa à circà :"/>
 				<Item id="1713" name="Circà solu in e linee &amp;truvate"/>
 				<Item id="1714" name="&amp;Parolla sana deve currisponde"/>
-				<Item id="1715" name="Rispettà &amp;Maiuscule è minuscule"/>
+				<Item id="1715" name="Rispettà a cassa (&amp;maiuscule è minuscule)"/>
 				<Item id="1716" name="Modu di ricerca"/>
-				<Item id="1717" name="&amp;Nurmale"/>
-				<Item id="1719" name="&amp;Spressione regulare"/>
-				<Item id="1718" name="&amp;Allungatu (\n, \r, \t, \0, \x…)"/>
-				<Item id="1720" name=". cum’è n&amp;ova linea"/>
+				<Item id="1717" name="Modu &amp;nurmale"/>
+				<Item id="1719" name="&amp;Espressione regulare"/>
+				<Item id="1718" name="Modu &amp;aumintatu (\n, \r, \t, \0, \x…)"/>
+				<Item id="1720" name=". &amp;inchjude fine di linea"/>
 			</FindInFinder>
 			<DoSaveOrNot title="Arregistrà">
 				<Item id="1761" name="Arregistrà u schedariu « $STR_REPLACE$ » ?"/>
@@ -1355,7 +1478,12 @@ Pudete attivà torna st’ozzione in u dialogu di e preferenze."/>
 				<Item id="6" name="&amp;Sì"/>
 				<Item id="7" name="&amp;Nò"/>
 				<Item id="4" name="S&amp;empre sì"/>
-			</DoSaveAll><!-- HowToReproduce: Check the 'Enable Save All confirm dialog' checkbox in Preference->MISC, now click 'Save all' -->
+			</DoSaveAll><!-- HowToReproduce: Check the "Enable Save All confirm dialog" checkbox in Preference->MISC, now click "Save all" -->
+
+			<DebugInfo title="Infurmazioni di spannatura">
+				<Item id="1752" name="&amp;Cupià l’infurmazioni in u preme’papei"/>
+				<Item id="1" name="Vai"/>
+			</DebugInfo>
 		</Dialog>
 		<MessageBox>
 			<!-- $INT_REPLACE$ and $STR_REPLACE$ are place holders, don't translate these place holders. -->
@@ -1369,23 +1497,27 @@ Cuntinuà ?"/><!-- HowToReproduce: when you opened file is modified but unsaved
 Tutte e mudificazioni arregistrate ùn pudenu micca esse disfatte.
 
 Cuntinuà ?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
-			<CannotMoveDoc title="Dispiazzà in una nova finestra Notepad++" message="U ducumentu hè mudificatu, arregistratelu è pruvate torna."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
+			<CannotMoveDoc title="Dispiazzà in una finestra Notepad++ nova" message="U ducumentu hè mudificatu, arregistratelu è pruvate torna."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Ricaricà" message="Da veru, vulete ricaricà u schedariu currente è perde cusì i cambiamenti fatti cù Notepad++ ?"/>
 			<FileLockedWarning title="Arregistramentu fiascatu" message="Ci vole à verificà s’è stu schedariu hè dighjà apertu in un altru prugramma"/>
 			<FileAlreadyOpenedInNpp title="" message="U schedariu hè dighjà apertu in Notepad++."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="Rinuminazione fiascata" message="U nome specificatu hè dighjà impiegatu in un’altra unghjetta."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
+			<RenameTabTemporaryNameIsEmpty title="Fiascu per cambià u nome" message="U nome specificatu ùn pò micca esse viotu, o ùn pò micca cuntene solu spaziu(i) o tabulazione(i)."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Squassatura di schedariu" message="Fiascu di a squassatura di u schedariu"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="A quantità di schedarii à apre hè troppu maiò" message="$INT_REPLACE$ schedarii stanu per esse aperti.
 Da veru, vulete apreli ?"/><!-- HowToReproduce: Check "Open all files of folder instead of launching Folder as Workspace on folder dropping" in "Default Directory" of Preferences dialog, then drop a folder which contains more then 200 files into Notepad++. -->
-			<SettingsOnCloudError title="Preferenze di nivulu" message="Pare chì u chjassu di e preferenze di nivulu hè definitu nant’à un lettore in
+			<SettingsOnCloudError title="Parametri di u nivulu" message="Pare chì u chjassu di i parametri di u nivulu hè definitu nant’à un lettore in
 lettura sola, o in un cartulare chì richiede diritti d’accessu di scrittura.
-E vostre preferenze di nivulu anu da esse abbandunate. Ci vole à rimette un valore accetevule via u dialogu di Preferenze."/>
+I vostri parametri di u nivulu anu da esse abbandunati. Ci vole à rimette un valore accetevule via u dialogu di Preferenze."/>
 			<FilePathNotFoundWarning title="Apertura di schedariu" message="U schedariu chì voi pruvate d’apre ùn esiste micca."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 			<SessionFileInvalidError title="Ùn si pò micca caricà una sessione" message="U schedariu di sessione hè sia alteratu, sia inaccettevule."/><!-- HowToReproduce: Save current session via menu "File -> Save Session...", use another editor to modify the session you saved to make it an invalid xml file. Then load this invalid session via menu "File -> Load Session...". -->
 			<DroppingFolderAsProjectModeWarning title="Azzione inaccetevule" message="Pudete depone solu schedarii o cartulari ma micca tremindui, perchè site in u modu di dipositu Cartulare cum’è spaziu di travagliu.
 Ci vole à attivà l’ozzione « À u depone d’un cartulare, apre tutti i schedarii invece d’impiegallu cum’è spaziu di travagliu » in a sezzione « Cartulare predefinitu » di e Preferenze per fà què."/>
-			<SortingError title="Sbagliu di classificazione" message="Impussibule di fà una classificazione numerica per via di a linea $INT_REPLACE$."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
+			<SortingError title="Sbagliu di a messa in ordine" message="Impussibule di fà una messa in ordine numerica per via di a linea $INT_REPLACE$."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
+			<SortLocaleMultiple title="Messa in ordine micca realizata" message="A messa in ordine di parechje selezzioni ùn hè micca accettata."/><!-- HowToReproduce: Make a multiple selection and choose Edit | Line Operations | Sort Lines In Locale Order. -->
+			<SortLocaleUnknown title="Fiascu di a messa in ordine" message="Ùn si pò micca determinà a ragione di u fiascu di a messa in ordine."/><!-- HowToReproduce: This condition is theoretical; it is unknown what could cause it. -->
+			<SortLocaleExcept title="Fiascu di a messa in ordine" message="$STR_REPLACE$"/><!-- HowToReproduce: Open a large file, e.g. 500MB / 90k lines, in 32-bit Notepad++ and choose Edit | Line Operations | Sort Lines In Locale Order. -->
 			<ColumnModeTip title="Minichichja di modu culonna" message="
 Ci hè 3 manere di passà à u modu di selezzione da a culonna :
 
@@ -1420,15 +1552,15 @@ Vulete ricaricallu è perde cusì i cambiamenti fatti cù Notepad++ ?"/>
 			<PrehistoricSystemDetected title="Sistema prestoricu identificatu" message="Pare chì voi impiegate sempre un sistema prestoricu. Per disgrazia, sta funzione funziuneghja solu cù un sistema mudernu."/><!-- HowToReproduce: Launch "Document Map" under Windows XP. -->
 			<XpUpdaterProblem title="Rinnovu di Notepad++" message="U rinnovu di Notepad++ ùn funziuneghja micca cù XP per via di u so livellu di sicurità à l’anticogna.
 Vulete andà nant’à a pagina di Notepad++ per scaricà l’ultima versione ?"/><!-- HowToReproduce: Run menu "? -> Update Notepad++" under Windows XP. -->
-			<GUpProxyConfNeedAdminMode title="Preferenze di Proxy" message="Ci vole à rilancià Notepad++ in modu Amministratore per cunfigurà u proxy."/>
+			<GUpProxyConfNeedAdminMode title="Parametri di Proxy" message="Ci vole à rilancià Notepad++ in modu Amministratore per cunfigurà u proxy."/>
 			<DocTooDirtyToMonitor title="Penseru d’appustamentu" message="U ducumentu hè brutu. Ci vole à arregistrà a mudificazione nanzu à appustallu."/>
 			<DocNoExistToMonitor title="Penseru d’appustamentu" message="U schedariu deve esiste per esse appustatu."/>
 			<FileTooBigToOpen title="Penseru di dimensione di schedariu" message="U schedariu hè troppu maiò per esse apertu da Notepad++"/><!-- HowToReproduce: Try to open a 4GB file (it's not easy to reproduce, it depends on your system). -->
 			<FileLoadingException title="Codice di sbagliu : $STR_REPLACE$" message="Un sbagliu hè accadutu durante u caricamentu di u schedariu !"/>
 			<WantToOpenHugeFile title="Avertimentu d’apertura di schedariu maiò" message="L’apertura d’un schedariu più maiò chè 2 Go pò piglià parechji minuti.
 Vulete aprelu ?"/>
-			<CreateNewFileOrNot title="Creà un novu schedariu" message="« $STR_REPLACE$ » ùn esiste. Creallu ?"/>
-			<CreateNewFileError title="Creà un novu schedariu" message="Ùn si pò micca creà u schedariu « $STR_REPLACE$ »."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
+			<CreateNewFileOrNot title="Creà un schedariu novu" message="« $STR_REPLACE$ » ùn esiste. Creallu ?"/>
+			<CreateNewFileError title="Creà un schedariu novu" message="Ùn si pò micca creà u schedariu « $STR_REPLACE$ »."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 			<OpenFileError title="SBAGLIU" message="Ùn si pò micca apre u schedariu « $STR_REPLACE$ »."/>
 			<OpenFileNoFolderError title="Ùn si pò micca apre u schedariu" message="« $STR_REPLACE1$ » ùn pò micca esse apertu :
 U cartulare « $STR_REPLACE2$ » ùn esiste micca."/>
@@ -1458,8 +1590,13 @@ Vulete cuntinuà ?"/>
 			<UDLNewNameError title="Sbagliu UDL" message="Stu nome hè impiegatu da un altru linguaghju,
 ci vole à dà un altru."/>
 			<UDLRemoveCurrentLang title="Caccià u linguaghju attuale" message="Site sicuri ?"/>
+			<UDL_importSuccessful title="Linguaghju definitu da l’utilizatore" message="L’impurtazione hè riesciuta."/>
+			<UDL_importFails title="Linguaghju definitu da l’utilizatore" message="Fiascu à l’impurtazione."/>
+			<UDL_saveBeforeImport title="Linguaghju definitu da l’utilizatore" message="Prima d’espurtà, arregistrate a definizione di u vostru linguaghju via un cliccu nant’à u buttone « Arregistrà cù u nome… »."/> <!-- HowToReproduce: Choose "User Defined Language" in User Language combobox, then click on "Export... button". -->
+			<UDL_exportSuccessful title="Linguaghju definitu da l’utilizatore" message="L’espurtazione hè riesciuta."/>
+			<UDL_exportFails title="Linguaghju definitu da l’utilizatore" message="Fiascu à l’espurtazione."/>
 			<SCMapperDoDeleteOrNot title="Cunfirmazione" message="Da veru, vulete squassà st’accurtatoghju ?"/>
-			<FindCharRangeValueError title="Penseru di valore di stesa" message="Ci vole à stampittà trà 0 è 255."/>
+			<FindCharRangeValueError title="Penseru di valore di stesa" message="Ci vole à stampittà trà 0 è 255."/> <!-- HowToReproduce: Search menu, then Find characters in range, select Custom range, enter 999 in either edit box, press Find. -->
 			<OpenInAdminMode title="Arregistramentu fiascatu" message="U schedariu ùn pò micca esse arregistratu, forse hè prutettu.
 Vulete dimarrà Notepad++ in modu Amministratore ?"/>
 			<OpenInAdminModeWithoutCloseCurrent title="Arregistramentu fiascatu" message="U schedariu ùn pò micca esse arregistratu, forse hè prutettu.
@@ -1481,6 +1618,31 @@ Ci vole à pruvà ste cumande è, s’ella hè bisognu, à mudificalle.
 Un altra pussibilità hè di rivene à a versione Notepad++ v8.5.2 è risturà i vostri dati anteriore.
 Notepad++ hà da fà una salvaguardia di u vostru « shortcuts.xml » è arregistrallu cù u nome « shortcuts.xml.v8.5.2.backup ».
 Rinuminendu « shortcuts.xml.v8.5.2.backup » in « shortcuts.xml », e vostre cumande duverianu funziunà currettamente."/><!-- HowToReproduce: Close Notepad++, remove shortcuts.xml.v8.5.2.backup & v852ShortcutsCompatibilityWarning.xml if present, relaunch Notepad++, delete or modify a shortcuts via Shortcut Mapper, close Notepad++, then the message will show up -->
+			<FullReadOnlySavingForbidden title="Fiascu di l’arregistramentu" message="Ùn si pò arregistrà u schedariu.
+U modu d’arregistramentu tutale in lettura sola di Notepad++ hà impeditu d’arregistrà u schedariu."/>
+			<NotEnoughRoom4Saving title="Fiascu di l’arregistramentu" message="Fiascu à l’arregistramentu di u schedariu.
+Pare ch’ella ùn ci sia abbastanza piazza nant’à u discu per arregistrà u schedariu. U vostru schedariu ùn hè micca arregistratu."/>
+			<FileInaccessibleUserSession title="Schedariu inaccessibile" message="Certi schedarii di a vostra sessione arregistrata manualmente « $STR_REPLACE$ » sò inaccessibile. Ponu esse aperti cum’è ducumenti vioti è in lettura sola tale spazii riservati.
+			
+Vulete creà sti spazii riservati per elli ?
+
+NOTA : S’è vo sciglite d’ùn micca creà i spazii riservati o di chjodeli dopu, a vostra sessione arregistrata manualmente ùn serà MICCA mudificata à l’esce."/>
+			<FileInaccessibleDefaultSessionXml title="Schedariu inaccessibile" message="Certi schedarii di a vostra sessione anziana sò inaccessibile. Ponu esse aperti cum’è ducumenti vioti è in lettura sola tale spazii riservati.
+			
+Vulete creà sti spazii riservati per elli ?
+
+NOTA : S’è vo sciglite d’ùn micca creà i spazii riservati o di chjodeli dopu, u vostru schedariu di sessione serà mudificatu à l’esce. Vi ricumandemu di fà subitu una salvaguardia di u vostru schedariu di sessione « session.xml »."/>
+			<RTLvsDirectWrite title="Ùn si pò lancià a cumanda « Testu da diritta à manca »" message="« Testu da diritta à manca » ùn hè micca cumpatibile cù u modu « DirectWrite ». Ci vole à disattivà stu modu in a sezzione « Diversi » di e Preferenze eppò rilancià Notepad++."/>
+			<FileMemoryAllocationFailed title="Sbagliu : fiascu d’attribuzione di memoria" message="Forse ùn ci hè abbastanza memoria quanciana libera per chì u schedariu sia caricatu da Notepad++."/><!-- HowToReproduce: Try to open multiple files with total size > ~700MB in the x86 Notepad++ (it will depend on the PC memory configuration and the current system memory usage...). -->
+			<FindRegexBackwardDisabled title="Ricerca RegEx à l’arritrosa disattivata" message="Di regula, a ricerca RegEx à l’arritrosa hè disattivata per via di risultati imprevisti pussibule. Per effettuà una ricerca à l’arritrosa, aprite a finestra di dialogu di ricerca è selezziunate, sia u modu di ricerca nurmale, sia u modu espertu, invece chì l’espressione regulare.
+Appughjate nant’à u buttone Vai per apre a finestra di dialogu di ricerca o piazzateci u puntu fucale.
+			
+S’è vo avete bisognu di a funzione di ricerca RegEx à l’arritrosa, lighjite l’istruzzioni per attivalla in u manuale di l’utilizatore."/>
+			<PrintError title="0" message="Ùn si pò lancià u ducumentu di stampetta."/><!-- Use title="0" to use Windows OS default translated "Error" title. -->
+			<FindAutoChangeOfInSelectionWarning title="Avertimentu di ricerca" message="U statu di l’ozzione « In a selezzione » hè statu mudificatu autumaticamente.
+Ci vole à verificà a cundizione di ricerca prima di fà l’azzione."/> <!-- HowToReproduce: https://github.com/notepad-plus-plus/notepad-plus-plus/issues/14897#issuecomment-2564316224 -->
+			<Need2Restart2ShowMenuShortcuts title="Notepad++ richiede d’esse rilanciatu" message="Ci vole à rilancià Notepad++ per affissà l’accurtatoghji di u listinu di diritta."/>
+			<NoAdminRight2ChangeReadOnlyFileAttribute title="Fiascu di u cambiamentu d’attributu di lettura sola di u schedariu" message="Ci vole à lancià Notepad++ in modu Amministratore per cambià l’attributi di u schedariu."/>
 		</MessageBox>
 		<ClipboardHistory>
 			<PanelTitle name="Cronolugia di u preme’papei"/>
@@ -1497,6 +1659,7 @@ Rinuminendu « shortcuts.xml.v8.5.2.backup » in « shortcuts.xml », e vost
 			<ColumnPath name="Chjassu"/>
 			<ColumnType name="Tipu"/>
 			<ColumnSize name="Dimensione"/>
+			<ColumnDateTime name="Ora di mudificazione"/>
 			<NbDocsTotal name="numeru di ducumenti :"/>
 			<MenuCopyName name="Cupià u(i) nome(i)"/>
 			<MenuCopyPath name="Cupià u(i) nome(i) di chjassu"/>
@@ -1556,7 +1719,7 @@ Rinuminendu « shortcuts.xml.v8.5.2.backup » in « shortcuts.xml », e vost
 					<Item id="3125" name="Arregistrà"/>
 					<Item id="3126" name="Arregistrà cù u nome…"/>
 					<Item id="3127" name="Arregistrà una copia cù u nome…"/>
-					<Item id="3121" name="Aghjunghje un novu prughjettu"/>
+					<Item id="3121" name="Aghjunghje un prughjettu novu"/>
 					<Item id="3128" name="Circà in i prughjetti…"/>
 				</WorkspaceMenu>
 				<ProjectMenu>
@@ -1600,11 +1763,10 @@ Rinuminendu « shortcuts.xml.v8.5.2.backup » in « shortcuts.xml », e vost
 			<backup-select-folder value="Selezziunà u cartulare induve arregistrà a salvaguardia"/><!-- HowToReproduce: Settings > Preferences > Backup > [...] -->
 			<cloud-invalid-warning value="Chjassu inaccettevule."/>
 			<cloud-restart-warning value="Ci vole à rilancià Notepad++ per piglià in contu stu cambiamentu."/>
-			<cloud-select-folder value="Selezziunà un cartulare induve Notepad++ leghje è scrive e so preferenze"/><!-- HowToReproduce: In "Cloud" section of Preferences dialog, check "Set your cloud location path here: ", then click the button "...". This message is displayed in the "Browse For Folder" dialog. -->
+			<cloud-select-folder value="Selezziunà un cartulare induve Notepad++ leghje è scrive i so parametri"/><!-- HowToReproduce: In "Cloud" section of Preferences dialog, check "Set your cloud location path here: ", then click the button "...". This message is displayed in the "Browse For Folder" dialog. -->
 			<default-open-save-select-folder value="Selezziunà u cartulare chì serà quellu predefinitu"/><!-- HowToReproduce: Settings > Preferences > Default Directory > [...] -->
 			<shift-change-direction-tip value="Impiegà Maiusc+Entre per circà in a direzzione opposta."/>
 			<two-find-buttons-tip value="Modu di 2 buttoni per circà"/>
-			<file-rename-title value="Rinuminà"/>
 			<find-in-files-filter-tip value="Circà tramezu cpp, cxx, h, hxx è hpp :
 *.cpp *.cxx *.h *.hxx *.hpp
 
@@ -1617,33 +1779,31 @@ Circà in tutti i schedarii ma esclude i cartulari tests, bin è bin64 :
 Circà in tutti i schedarii ma esclude tutti i cartulari è sottucartulari log o logs :
 *.* !+\log*"/><!-- HowToReproduce: Tip of mouse hovered on "Filters" label in "Find in Files" section of Find dialog. -->
 			<find-in-files-select-folder value="Selezziunà u cartulare per facci a ricerca"/><!-- HowToReproduce: Search > Find in Files > [...] -->
-			<find-status-top-reached value="Circà : 1ᵃ occurrenza trova da a fine. U principiu di u ducumentu hè statu toccu."/>
-			<find-status-end-reached value="Circà : 1ᵃ occurrenza trova da u principiu. A fine di u ducumentu hè stata tocca."/>
+			<find-in-files-dir-from-active-doc-tip value="Riempie u campu Cartulare secondu à u ducumentu attivu"/><!-- HowToReproduce: Search > Find in Files > [<<] -->
+			<find-status-top-reached value="Circà : U principiu di u ducumentu hè statu toccu, prima occurrenza trova da a fine."/>
+			<find-status-end-reached value="Circà : A fine di u ducumentu hè stata tocca, prima occurrenza trova da u principiu."/>
 			<find-status-replaceinfiles-1-replaced value="Rimpiazzà in schedarii : 1 occurrenza hè stata rimpiazzata"/>
 			<find-status-replaceinfiles-nb-replaced value="Rimpiazzà in schedarii : $INT_REPLACE$ occurrenze sò state rimpiazzate"/>
-			<find-status-replaceinfiles-re-malformed value="Rimpiazzà in schedarii aperti : A spressione regulare hè mal’cuncilia"/>
 			<find-status-replaceinopenedfiles-1-replaced value="Rimpiazzà in schedarii aperti : 1 occurrenza hè stata rimpiazzata"/>
 			<find-status-replaceinopenedfiles-nb-replaced value="Rimpiazzà in schedarii aperti : $INT_REPLACE$ occurrenze sò state rimpiazzate"/>
-			<find-status-mark-re-malformed value="Marcà : A spressione regulare per ricercà hè mal’cuncilia"/>
 			<find-status-invalid-re value="Circà : Espressione regulare inaccettevule"/>
 			<find-status-search-failed value="Circà : Ricerca fiascata"/>
 			<find-status-mark-1-match value="Marca : 1 cuncurdanza"/>
 			<find-status-mark-nb-matches value="Marca : $INT_REPLACE$ cuncurdanze"/>
-			<find-status-count-re-malformed value="Cuntà : A spressione regulare per ricercà hè mal’cuncilia"/>
 			<find-status-count-1-match value="Cuntà : 1 cuncurdanza"/>
 			<find-status-count-nb-matches value="Cuntà : $INT_REPLACE$ cuncurdanze"/>
-			<find-status-replaceall-re-malformed value="Rimpiazzalle tutte : A spressione regulare hè mal’cuncilia"/>
 			<find-status-replaceall-1-replaced value="Rimpiazzalle tutte : 1 occurrenza hè stata rimpiazzata"/>
 			<find-status-replaceall-nb-replaced value="Rimpiazzalle tutte : $INT_REPLACE$ occurrenze sò state rimpiazzate"/>
 			<find-status-replaceall-readonly value="Rimpiazzalle tutte : Ùn si pò rimpiazzà u testu. U ducumentu attuale pò solu si leghje"/>
-			<find-status-replace-end-reached value="Rimpiazzà : 1ᵃ occurrenza rimpiazzata da u principiu. A fine di u ducumentu hè stata tocca"/>
-			<find-status-replace-top-reached value="Rimpiazzà : 1ᵃ occurrenza rimpiazzata da a fine. U principiu di u ducumentu hè statu toccu"/>
+			<find-status-replace-end-reached value="Rimpiazzà : A fine di u ducumentu hè stata tocca, principiatu da l’altu."/>
+			<find-status-replace-top-reached value="Rimpiazzà : U principiu di u ducumentu hè statu toccu, principiatu da u bassu."/>
 			<find-status-replaced-next-found value="Rimpiazzà : 1 occurrenza hè stata rimpiazzata. A prossima occurrenza trova."/>
 			<find-status-replaced-without-continuing value="Rimpiazzà : 1 occurrenza hè stata rimpiazzata."/>
 			<find-status-replaced-next-not-found value="Rimpiazzà : 1 occurrenza hè stata rimpiazzata. Alcuna altra occurrenza trova."/>
 			<find-status-replace-not-found value="Rimpiazzà : alcuna occurrenza trova"/>
 			<find-status-replace-readonly value="Rimpiazzà : Ùn si pò rimpiazzà u testu. U ducumentu attuale pò solu si leghje"/>
 			<find-status-cannot-find value="Circà : Ùn si pò truvà u testu « $STR_REPLACE$ »"/>
+			<find-status-cannot-find-pebkac-maybe value="Ùn si pò truvà l’occurrenza pruvista. Forse vi site scurdati di selezziunà « Circunvoglie » (attivatu), « Rispettà a cassa (maiuscule è minuscule) » (disattivatu), o « Currispundenza solu di a parolla sana » (disattivatu)."/>
 			<find-status-scope-selection value="in u testu selezziunatu"/>
 			<find-status-scope-all value="in u schedariu sanu"/>
 			<find-status-scope-backward value="da u principiu di schedariu à u cursore"/>
@@ -1653,11 +1813,9 @@ Circà in tutti i schedarii ma esclude tutti i cartulari è sottucartulari log o
 			<finder-collapse-all value="Tuttu ripiegà"/>
 			<finder-uncollapse-all value="Tuttu spiegà"/>
 			<finder-copy value="Cupià a(e) linea(e) selezziunata(e)"/>
-			<finder-copy-verbatim value="Cupià"/>
-			<finder-copy-paths value="Cupià u(i) nome(i) di chjassu"/>
-			<finder-select-all value="Tuttu selezziunà"/>
+			<finder-copy-selected-paths value="Cupià i nomi di chjassu selezziunati"/>
 			<finder-clear-all value="Tuttu viutà"/>
-			<finder-open-all value="Tuttu apre"/>
+			<finder-open-selected-paths value="Apre i nomi di chjassu selezziunati"/>
 			<finder-purge-for-every-search value="Spurgulà per ogni ricerca"/>
 			<finder-wrap-long-lines value="Ritornu autumaticu à a linea per e linee longhe"/>
 			<common-ok value="Vai"/>
@@ -1667,7 +1825,7 @@ Circà in tutti i schedarii ma esclude tutti i cartulari è sottucartulari log o
 			<tabrename-newname value="Nome novu"/>
 			<splitter-rotate-left value="Girà à manca"/>
 			<splitter-rotate-right value="Girà à diritta"/>
-			<userdefined-title-new value="Creà un novu linguaghju…"/>
+			<userdefined-title-new value="Creà un linguaghju novu…"/>
 			<userdefined-title-save value="Arregistrà u nome di u linguaghju attuale cum’è…"/>
 			<userdefined-title-rename value="Rinuminà u linguaghju attuale"/>
 			<summary value="Statistiche"/>
@@ -1682,11 +1840,10 @@ Circà in tutti i schedarii ma esclude tutti i cartulari è sottucartulari log o
 			<summary-nbsel2 value=" ottetti) in "/>
 			<summary-nbrange value=" selezzioni"/>
 			<progress-hits-title value="Occurrenze :"/>
-			<progress-cancel-button value="Abbandunà"/>
 			<progress-cancel-info value="Abbandonu di l’operazione, aspittate per piacè…"/>
 			<find-in-files-progress-title value="Prugressione di a ricerca in i schedarii…"/>
 			<replace-in-files-confirm-title value="Cunfirmazione"/>
-			<replace-in-files-confirm-directory value="Vulete rimpiazzà tutte l’occurrenze in :"/>
+			<replace-in-files-confirm-directory value="Da veru, vulete rimpiazzà tutte l’occurrenze in :"/>
 			<replace-in-files-confirm-filetype value="Per u(i) tipu(i) di schedariu :"/>
 			<replace-in-files-progress-title value="Prugressione di u rimpiazzamentu in i schedarii…"/>
 			<replace-in-projects-confirm-title value="Cunfirmazione"/>
@@ -1697,10 +1854,15 @@ Circà in tutti i schedarii ma esclude tutti i cartulari è sottucartulari log o
 			<find-result-title value="Circà"/><!-- Must not begin with space or tab character -->
 			<find-result-title-info value="($INT_REPLACE1$ risultati in $INT_REPLACE2$ ducumenti frà i $INT_REPLACE3$ ducumenti circati)"/>
 			<find-result-title-info-selections value="($INT_REPLACE1$ risultati in $INT_REPLACE2$ selezzioni frà i $INT_REPLACE3$ ducumenti circati)"/>
+			<find-result-title-info-options-searchmode-normal value="Nurmale"/>
+			<find-result-title-info-options-searchmode-extended value="Aumintatu"/>
+			<find-result-title-info-options-searchmode-regexp value="Espressione"/>
+			<find-result-title-info-options-case value="Cassa"/>
+			<find-result-title-info-options-word value="Parolla"/>
 			<find-result-title-info-extra value=" - Modu di filtru di linea : affisseghja solu i risultati filtrati"/>
 			<find-result-hits value="($INT_REPLACE$ risultati)"/>
 			<find-result-line-prefix value="Linea"/><!-- Must not begin with space or tab character -->
-			<find-regex-zero-length-match value="currispundenza di longhezza à zeru"/>
+			<find-regex-zero-length-match value="currispundenza di lunghezza à zeru"/>
 			<session-save-folder-as-workspace value="Arregistrà u cartulare cum’è spaziu di travagliu"/>
 			<tab-untitled-string value="novu "/>
 			<file-save-assign-type value="&amp;Aghjunghje un’estensione"/>
@@ -1734,8 +1896,38 @@ U+200B : spaziu di larghezza nulla
 U+FEFF : spaziu nonspezzevule di larghezza nulla
 Per ottene a lista sana, fighjate u Manuale di l’utilizatore.
 Impiegà u buttone « ? » à diritta per apre u manuale di l’utilizatore nant’à u situ web."/>
-			<npcCustomColor-tip value="Accede à u Cunfiguratore di stilu per persunalizà u culore predefinitu di i spazii bianchi selezziunati è di i caratteri nonstampevule (&quot;Non-printing characters custom color&quot;)."/><!-- Don't translate "(&quot;Non-printing characters custom color&quot;)" -->
-			<npcIncludeCcUniEol-tip value="Appiecà e preferenze d’apparenza di caratteri nonstampevule à i caratteri di cuntrollu C0, C1 è quelli di fine di linea Unicode (linea seguente, separadore di linea è separadore di paragrafu)."/>
+			<!-- Don't translate "(&quot;Non-printing characters custom color&quot;)" -->
+			<npcCustomColor-tip value="Accidite à u Cunfiguratore di stilu per persunalizà u culore predefinitu di i spazii bianchi selezziunati è di i caratteri nonstampevule (&quot;Non-printing characters custom color&quot;)."/>
+			<npcIncludeCcUniEol-tip value="Appiecate i parametri d’apparenza di caratteri nonstampevule à i caratteri di cuntrollu C0, C1 è quelli di fine di linea Unicode (linea seguente, separadore di linea è separadore di paragrafu)."/>
+			<searchingInSelThresh-tip value="Numeru minimu di caratteri selezziunati in l’area di mudificazione per attivà autumaticamente l’ozzione « In a selezzione » quandu u dialogu di ricerca hè attivatu. U valore massimu hè $INT_REPLACE$. Definite u valore à 0 per disattivà a verificazione autumatica."/>
+			<searchingFillFindWhat-tip value="Numeru massimu di caratteri selezziunati in l’area di testu à impiegà per riempie autumaticamente u campu « Cosa à circà » quandu a funzione di ricerca Ctrl-F hè affissata. U valore massimu hè $INT_REPLACE$ chì hè a dimensione massima di u campu « Cosa à circà », limitata da u sistema."/>
+			<verticalEdge-tip value="Aghjunghjite u vostru marcatore di culonna indichendu a so pusizione cù un numeru interu. Pudete definisce parechji marcatori di culonna impieghendu un spaziu per staccà ogni numeru."/>
+			<fileSaveAsCopySaveButton-tip value="Mantinite u tastu Maius quandu s’appoghja nant’à u buttone Arregistà per apre a copia dopu à l’arregistramentu."/>
+			<autoIndentBasic-tip value="Assicurassi chì l’indentazione di a linea currente (i.e. a linea nova creata da u tastu ENTRÉE) currisponde à l’indentazione di a linea precedente."/>
+			<autoIndentAdvanced-tip value="Attivà l’indentazione astuta per i linguaghji di tipu C è Python. I linguaghji di tipu C includenu :
+C, C++, Java, C#, Objective-C, PHP, JavaScript, JSP, CSS, Perl, Rust, PowerShell è JSON.
+
+S’è vo selezziunate u modu espertu ma ùn mudificate micca i schedarii in i linguaghji mintulati insù, l’indentazione sterà in modu basicu."/>
+
+			<!-- Don't translate "Global override" and "Default Style" -->
+			<global-override-tip value="Attivà quì l’ozzione « Global override » supranerà sti parametri à tutti i stili di tutti i linguaghji di prugrammazione. Preferiscerete di sicuru impiegà piuttostu i parametri « Default Style »"/>
+			<scintillaRenderingTechnology-tip value="Puderia amendà a trasfurmazione di i caratteri speziali o currege certi prublemi grafichi ; rilancià Notepad++ per piglià in contu i cambiamenti."/>
+
+			<!-- Due to the limited space on the status bar, if the translations for 'length' & 'lines' are much longer than the English words, please leave them in English instead of translating them. -->
+			<statusbar-length-lines value="longh : $STR_REPLACE1$    linee : $STR_REPLACE2$"/>
+
+			<!-- Due to the limited space on the status bar, if the translations for 'Ln' & 'Col' are longer than the English words, please leave them in English instead of translating them. -->
+			<statusbar-Ln-Col value="Ln : $STR_REPLACE1$    Cul : $STR_REPLACE2$"/>
+
+			<!-- Due to the limited space on the status bar, if the translations for 'Pos' & 'Sel' are longer than the English words, please leave them in English instead of translating them. -->
+			<statusbar-Pos value="Pus : "/>
+			<statusbar-Sel value="Sel : "/>
+			<statusbar-Sel-number value="Sel"/>
+			<toolbar-accent-tip value="St’ozzione permette à l’icone di a vostra barra d’attrezzi d’aduttà u culore d’accentuazione di u sistema Windows. U culore d’accentuazione hè u culore di messa in evidenza impiegatu da Windows per i buttoni, i bordi è e musaiche di u listinu « Démarrer ». Per mudificallu, accidite à Parametri &gt; Persunalizà &gt; Culori, eppò selezziunate u vostru culore d’accentuazione preferitu."/>
+			<len-limit-exceeded-tip value="Limitu di longhezza trapassatu : a vostra stampittera pò eccede u limitu permessu è pò esse stata truncata, dunque ùn serà micca arregistrata per a prossima sessione."/>
+			<max-len-on-search-tip value="A vostra stampittera pò eccede u limitu permessu è pò esse stata truncata, dunque ùn serà micca arregistrata per a prossima sessione."/>
+			<max-len-on-save-tip value="A longhezza di a vostra stampittera hè longa longa è puderia ùn esse arregistrata per a prossima sessione."/>
+			<goto-setting-tip value="Mudificà u parametru quì"/>
 		</MiscStrings>
 	</Native-Langue>
 </NotepadPlus>

@@ -19,7 +19,6 @@
 
 #include <windows.h>
 #include <string>
-#include <tchar.h>
 #include <cstdint>
 
 
@@ -42,13 +41,15 @@ public:
 	};
 
 	void close();
-	//int_fast64_t getSize();
-	//unsigned long read(void *rbuf, unsigned long buf_size);
 
 	bool write(const void *wbuf, size_t buf_size);
 
 	bool writeStr(const std::string& str) {
 		return write(str.c_str(), str.length());
+	};
+
+	DWORD getLastErrorCode() {
+		return _dwErrorCode;
 	};
 
 private:
@@ -58,6 +59,7 @@ private:
 
 	const DWORD _accessParam  { GENERIC_READ | GENERIC_WRITE };
 	const DWORD _shareParam   { FILE_SHARE_READ | FILE_SHARE_WRITE };
-	const DWORD _dispParam    { CREATE_ALWAYS };
 	const DWORD _attribParam  { FILE_ATTRIBUTE_NORMAL };
+
+	DWORD _dwErrorCode{ NO_ERROR };
 };

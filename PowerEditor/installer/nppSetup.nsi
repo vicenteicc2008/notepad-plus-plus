@@ -30,6 +30,8 @@ SetCompressor /SOLID lzma	; This reduces installer size by approx 30~35%
 ; Installer is DPI-aware: not scaled by the DWM, no blurry text
 ManifestDPIAware true
 
+Var winSysDir
+
 !include "nsisInclude\winVer.nsh"
 !include "nsisInclude\globalDef.nsh"
 !include "nsisInclude\tools.nsh"
@@ -43,6 +45,9 @@ OutFile ".\build\npp.${APPVERSION}.Installer.arm64.exe"
 OutFile ".\build\npp.${APPVERSION}.Installer.exe"
 !endif
 
+; Sign uninstaller
+!uninstfinalize  'sign-installers.bat "%1"' = 0     ; %1 is replaced by the uninstaller exe to be signed.
+
 ; ------------------------------------------------------------------------
 ; Version Information
    VIProductVersion	"${Version}"
@@ -53,8 +58,9 @@ OutFile ".\build\npp.${APPVERSION}.Installer.exe"
    VIAddVersionKey	"FileVersion"		"${Version}"
    VIAddVersionKey	"ProductVersion"	"${ProdVer}"
 ; ------------------------------------------------------------------------
- 
+
 ; Insert CheckIfRunning function as an installer and uninstaller function.
+Var runningNppDetected
 !insertmacro CheckIfRunning ""
 !insertmacro CheckIfRunning "un."
 
@@ -86,6 +92,7 @@ page Custom ExtraOptions
 !define MUI_FINISHPAGE_RUN_FUNCTION "LaunchNpp"
 !insertmacro MUI_PAGE_FINISH
 
+
 !insertmacro MUI_UNPAGE_CONFIRM
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW "un.CheckIfRunning"
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -110,7 +117,9 @@ InstType "Minimalist"
 
 Var diffArchDir2Remove
 Var noUpdater
-
+Var closeRunningNpp
+Var runNppAfterSilentInstall
+Var relaunchNppAfterSilentInstall
 
 !ifdef ARCH64 || ARCHARM64
 ; this is needed for the 64-bit InstallDirRegKey patch
@@ -127,8 +136,8 @@ Function .onInit
 	;   so the InstallDirRegKey checks for the irrelevant HKLM\SOFTWARE\WOW6432Node\Notepad++, explanation:
 	;   https://nsis.sourceforge.io/Reference/SetRegView
 	;
-!ifdef ARCH64 || ARCHARM64	
-	${If} ${RunningX64}
+!ifdef ARCH64 || ARCHARM64	; installation of 64 bits Notepad++ & its 64 bits components
+	${If} ${RunningX64} ; Windows 64 bits
 		System::Call kernel32::GetCommandLine()t.r0 ; get the original cmdline (where a possible "/D=..." is not hidden from us by NSIS)
 		${StrStr} $1 $0 "/D="
 		${If} "$1" == ""
@@ -146,6 +155,36 @@ Function .onInit
 	;
 	; --- PATCH END ---
 
+	StrCpy $runningNppDetected "false" ; reset
+
+	; Begin of "/closeRunningNpp"
+	${GetParameters} $R0 
+	${GetOptions} $R0 "/closeRunningNpp" $R1 ; case insensitive 
+	IfErrors 0 closeRunningNppYes
+	StrCpy $closeRunningNpp "false"
+	Goto closeRunningNppCheckDone
+closeRunningNppYes:
+	StrCpy $closeRunningNpp "true"
+closeRunningNppCheckDone:
+	${If} $closeRunningNpp == "true"
+		; First try to use the usual app-closing by sending the WM_CLOSE.
+		; If that closing fails, use the forceful TerminateProcess way.
+		!insertmacro FindAndCloseOrTerminateRunningNpp ; this has to precede the following silent mode Notepad++ instance mutex check
+	${EndIf}
+
+	; handle the possible Silent Mode (/S) & already running Notepad++ (without this an incorrect partial installation is possible)
+	IfSilent 0 notInSilentMode
+	System::Call 'kernel32::OpenMutex(i 0x100000, b 0, t "nppInstance") i .R0'
+	IntCmp $R0 0 nppNotRunning
+	StrCpy $runningNppDetected "true"
+	System::Call 'kernel32::CloseHandle(i $R0)' ; a Notepad++ instance is running, tidy-up the opened mutex handle only
+	SetErrorLevel 5 ; set an exit code > 0 otherwise the installer returns 0 aka SUCCESS ('5' means here the future ERROR_ACCESS_DENIED when trying to overwrite the notepad++.exe file...)
+	Quit ; silent installation is silent, we cannot continue here without a user interaction (or the installation should have been launched with the "/closeRunningNpp" param)
+nppNotRunning:
+notInSilentMode:
+	; End of "/closeRunningNpp"
+
+	; Begin of "/noUpdater"
 	${GetParameters} $R0 
 	${GetOptions} $R0 "/noUpdater" $R1 ;case insensitive 
 	IfErrors withUpdater withoutUpdater
@@ -162,7 +201,31 @@ updaterDone:
 		!insertmacro UnSelectSection ${PluginsAdmin}
 		SectionSetText ${PluginsAdmin} ""
 	${EndIf}
+	; End of "/noUpdater"
 
+	; Begin of "/runNppAfterSilentInstall"
+	${GetParameters} $R0 
+	${GetOptions} $R0 "/runNppAfterSilentInstall" $R1 ;case insensitive 
+	IfErrors noRunNpp runNpp
+noRunNpp:
+	StrCpy $runNppAfterSilentInstall "false"
+	Goto runNppDone
+runNpp:
+	StrCpy $runNppAfterSilentInstall "true"
+runNppDone:
+	; End of "/runNppAfterSilentInstall"
+
+	; Begin of "/relaunchNppAfterSilentInstall"
+	${GetParameters} $R0 
+	${GetOptions} $R0 "/relaunchNppAfterSilentInstall" $R1 ;case insensitive 
+	IfErrors noRelaunchNpp relaunchNpp
+noRelaunchNpp:
+	StrCpy $relaunchNppAfterSilentInstall "false"
+	Goto relaunchNppDone
+relaunchNpp:
+	StrCpy $relaunchNppAfterSilentInstall "true"
+relaunchNppDone:
+	; End of "/relaunchNppAfterSilentInstall"
 
 	${If} ${SectionIsSelected} ${PluginsAdmin}
 		!insertmacro SetSectionFlag ${AutoUpdater} ${SF_RO}
@@ -188,8 +251,9 @@ updaterDone:
 	; save selected language to registry
 	WriteRegStr HKLM "SOFTWARE\${APPNAME}" 'InstallerLanguage' '$Language'
 
-!ifdef ARCH64 || ARCHARM64 ; x64 or ARM64
-	${If} ${RunningX64}
+!ifdef ARCH64 || ARCHARM64 ; x64 or ARM64 : installation of 64 bits Notepad++ & its 64 bits components
+	StrCpy $winSysDir $WINDIR\System32
+	${If} ${RunningX64} ; Windows 64 bits
 		; disable registry redirection (enable access to 64-bit portion of registry)
 		SetRegView 64
 		
@@ -210,13 +274,14 @@ doDelete32:
 		StrCpy $diffArchDir2Remove $PROGRAMFILES\${APPNAME}
 noDelete32:
 		
-	${Else}
+	${Else} ; Windows 32 bits
 		MessageBox MB_OK "You cannot install Notepad++ 64-bit version on your 32-bit system.$\nPlease download and install Notepad++ 32-bit version instead."
 		Abort
 	${EndIf}
 
-!else ; 32-bit installer
-	${If} ${RunningX64}
+!else ; installation of 32 bits Notepad++ & its 32 bits components
+	StrCpy $winSysDir $WINDIR\SysWOW64
+	${If} ${RunningX64}  ; Windows 64 bits
 		; check if 64-bit version has been installed if yes, ask user to remove it
 		IfFileExists $PROGRAMFILES64\${APPNAME}\notepad++.exe 0 noDelete64
 		MessageBox MB_YESNO "You are trying to install 32-bit version while 64-bit version is already installed. Would you like to remove Notepad++ 64 bit version before proceeding further?$\n(Your custom config files will be kept)"  /SD IDYES IDYES doDelete64 IDNO noDelete64
@@ -233,6 +298,11 @@ FunctionEnd
 
 
 Section -"Notepad++" mainSection
+	${If} $showDetailsChecked == ${BST_CHECKED}
+		SetDetailsView show
+		SetAutoClose false
+	${endIf}
+
 	${If} $diffArchDir2Remove != ""
 		!insertmacro uninstallRegKey
 		!insertmacro uninstallDir $diffArchDir2Remove 
@@ -270,7 +340,7 @@ ${MementoSection} "Context Menu Entry" explorerContextMenu
 	
 
 	IfFileExists $INSTDIR\contextmenu\NppShell.dll 0 +2
-		ExecWait 'rundll32.exe "$INSTDIR\contextmenu\NppShell.dll",CleanupDll'
+		ExecWait '"$winSysDir\rundll32.exe" "$INSTDIR\contextmenu\NppShell.dll",CleanupDll'
 
 
 	!ifdef ARCH64
@@ -292,7 +362,7 @@ ${MementoSection} "Context Menu Entry" explorerContextMenu
 
 	!endif
 	
-	ExecWait 'regsvr32 /s "$INSTDIR\contextMenu\NppShell.dll"'
+	ExecWait '"$winSysDir\regsvr32.exe" /s "$INSTDIR\contextMenu\NppShell.dll"'
 
 ${MementoSectionEnd}
 
@@ -327,9 +397,18 @@ FunctionEnd
 ; which is visible in control panel in column named "size"
 
 Section -FinishSection
-  Call writeInstallInfoInRegistry
+	Call writeInstallInfoInRegistry
+	IfSilent 0 theEnd
+	${If} $runNppAfterSilentInstall == "true"
+		Call LaunchNpp ; always launch
+	${ElseIf} $relaunchNppAfterSilentInstall == "true"
+		${If} $runningNppDetected == "true"
+			Call LaunchNpp ; relaunch
+		${EndIf}
+	${EndIf}
+theEnd:
 SectionEnd
 
-BrandingText "Software is like sex: It's better when it's free"
+BrandingText "The best things in life are free. Notepad++ is free so Notepad++ is the best"
 
 ; eof

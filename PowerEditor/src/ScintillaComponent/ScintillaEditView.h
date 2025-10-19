@@ -68,8 +68,6 @@ typedef void * SCINTILLA_PTR;
 #define WM_FINDINPROJECTS           (SCINTILLA_USER + 15)
 #define WM_REPLACEINPROJECTS        (SCINTILLA_USER + 16)
 
-const int NB_FOLDER_STATE = 7;
-
 // Codepage
 const int CP_CHINESE_TRADITIONAL = 950;
 const int CP_CHINESE_SIMPLIFIED = 936;
@@ -89,28 +87,29 @@ const int CP_GREEK = 1253;
 #define LIST_7 128
 #define LIST_8 256
 
-const bool fold_uncollapse = true;
+
+const bool fold_expand = true;
 const bool fold_collapse = false;
+
+const int NB_FOLDER_STATE = 7;
 #define MAX_FOLD_COLLAPSE_LEVEL	8
+#define MAX_FOLD_LINES_MORE_THAN 99
+
+#define MODEVENTMASK_OFF 0
 
 enum TextCase : UCHAR
 {
 	UPPERCASE,
 	LOWERCASE,
-	TITLECASE_FORCE,
-	TITLECASE_BLEND,
+	PROPERCASE_FORCE,
+	PROPERCASE_BLEND,
 	SENTENCECASE_FORCE,
 	SENTENCECASE_BLEND,
 	INVERTCASE,
 	RANDOMCASE
 };
 
-const UCHAR MASK_FORMAT = 0x03;
-const UCHAR BASE_10 = 0x00; // Dec
-const UCHAR BASE_16 = 0x01; // Hex
-const UCHAR BASE_08 = 0x02; // Oct
-const UCHAR BASE_02 = 0x03; // Bin
-
+enum : UCHAR { BASE_10 = 0, BASE_16 = 1, BASE_08 = 2, BASE_02 = 3, BASE_16_UPPERCASE = 4 };
 
 const int MARK_BOOKMARK = 20;
 const int MARK_HIDELINESBEGIN = 19;
@@ -164,7 +163,7 @@ const std::vector<std::vector<const char*>> g_ccUniEolChars =
 	{"\xC2\x87", "ESA", "U+0087"},           // U+0087 : End of Selected Area
 	{"\xC2\x88", "HTS", "U+0088"},           // U+0088 : Character (Horizontal) Tabulation Set
 	{"\xC2\x89", "HTJ", "U+0089"},           // U+0089 : Character (Horizontal) Tabulation With Justification
-	{"\xC2\x8A", "LTS", "U+008A"},           // U+008A : Line (Vertical) Tabulation Set
+	{"\xC2\x8A", "VTS", "U+008A"},           // U+008A : Vertical (Line) Tabulation Set
 	{"\xC2\x8B", "PLD", "U+008B"},           // U+008B : Partial Line Forward (Down)
 	{"\xC2\x8C", "PLU", "U+008C"},           // U+008C : Partial Line Backward (Up)
 	{"\xC2\x8D", "RI", "U+008D"},            // U+008D : Reverse Line Feed (Index)
@@ -208,7 +207,7 @@ const std::vector<std::vector<const char*>> g_nonPrintingChars =
 	{"\xE2\x80\x85", "4/MSP", "U+2005"},     // U+2005 : four-per-em space
 	{"\xE2\x80\x86", "6/MSP", "U+2006"},     // U+2006 : six-per-em space
 	{"\xE2\x80\x87", "FSP", "U+2007"},       // U+2007 : figure space
-	{"\xE2\x80\x88", "PSP", "U+2008"},       // U+2008 : punctation space
+	{"\xE2\x80\x88", "PSP", "U+2008"},       // U+2008 : punctuation space
 	{"\xE2\x80\x89", "THSP", "U+2009"},      // U+2009 : thin space
 	{"\xE2\x80\x8A", "HSP", "U+200A"},       // U+200A : hair space
 	{"\xE2\x80\x8B", "ZWSP", "U+200B"},      // U+200B : zero-width space
@@ -245,10 +244,108 @@ const std::vector<std::vector<const char*>> g_nonPrintingChars =
 	{"\xEF\xBF\xBB", "IAT", "U+FFFB"}        // U+FFFB : interlinear annotation terminator
 };
 
-int getNbDigits(int aNum, int base);
-//HMODULE loadSciLexerDll();
+size_t getNbDigits(size_t aNum, size_t base);
 
-TCHAR* int2str(TCHAR* str, int strLen, int number, int base, int nbDigits, ColumnEditorParam::leadingChoice lead);
+template<typename T>
+T* variedFormatNumber2String(T* str, size_t strLen, size_t number, size_t base, bool useUpper, size_t nbDigits, ColumnEditorParam::leadingChoice lead)
+{
+	if (nbDigits == 0 || nbDigits >= strLen) return NULL;
+
+	//
+	// Reset the output string
+	//
+	memset(str, 0, sizeof(T) * strLen);
+
+	//
+	// Form number string according its base
+	//
+	std::string numberStr;
+
+	if (base == 2)
+	{
+		std::string tmpStr;
+		size_t aNum = number;
+		do
+		{
+			tmpStr += aNum % 2 ? "1" : "0";
+			aNum = aNum / 2;
+
+		} while (aNum != 0);
+
+		size_t i = 0;
+		size_t j = tmpStr.length() - 1;
+		for (; j >= 0 && i < tmpStr.length(); i++, j--)
+		{
+			numberStr += tmpStr[j];
+		}
+	}
+	else if (base == 8)
+	{
+		std::stringstream stream;
+		stream << std::oct << number;
+		numberStr = stream.str();
+	}
+	else if (base == 16)
+	{
+		std::stringstream stream;
+		if (useUpper)
+			stream << std::uppercase;
+		stream << std::hex << number;
+		numberStr = stream.str();
+	}
+	else //if (base == 10)
+	{
+		numberStr = std::to_string(number);
+	}
+
+	size_t numberStrLen = numberStr.length();
+	size_t noneUsedZoneLen = nbDigits - numberStrLen;
+
+	size_t nbStart = 0;
+	size_t nbEnd = 0;
+
+	size_t noneUsedStart = 0;
+	size_t noneUsedEnd = 0;
+
+	T noUsedSymbol = ' ';
+
+	//
+	// Determine leading zero/space or none
+	//
+	if (lead == ColumnEditorParam::spaceLeading)
+	{
+		noneUsedStart = 0;
+		noneUsedEnd = nbStart = noneUsedZoneLen;
+		nbEnd = nbDigits;
+	}
+	else if (lead == ColumnEditorParam::zeroLeading)
+	{
+		noUsedSymbol = '0';
+
+		noneUsedStart = 0;
+		noneUsedEnd = nbStart = noneUsedZoneLen;
+		nbEnd = nbDigits;
+	}
+	else //if (lead != ColumnEditorParam::noneLeading)
+	{
+		nbStart = 0;
+		nbEnd = noneUsedStart = numberStrLen;
+		noneUsedEnd = nbDigits;
+	}
+
+	//
+	// Fill str with the correct position
+	//
+	size_t i = 0;
+	for (size_t k = nbStart; k < nbEnd; ++k)
+		str[k] = numberStr[i++];
+
+	size_t j = 0;
+	for (j = noneUsedStart; j < noneUsedEnd; ++j)
+		str[j] = noUsedSymbol;
+
+	return str;
+}
 
 typedef LRESULT (WINAPI *CallWindowProcFunc) (WNDPROC,HWND,UINT,WPARAM,LPARAM);
 
@@ -275,7 +372,7 @@ struct ColumnModeInfo {
 // SortClass for vector<ColumnModeInfo>
 // sort in _order : increased order
 struct SortInSelectOrder {
-	bool operator() (ColumnModeInfo & l, ColumnModeInfo & r) {
+	bool operator() (const ColumnModeInfo & l, const ColumnModeInfo & r) {
 		return (l._order < r._order);
 	}
 };
@@ -284,7 +381,7 @@ struct SortInSelectOrder {
 // SortClass for vector<ColumnModeInfo>
 // sort in _selLpos : increased order
 struct SortInPositionOrder {
-	bool operator() (ColumnModeInfo & l, ColumnModeInfo & r) {
+	bool operator() (const ColumnModeInfo & l, const ColumnModeInfo & r) {
 		return (l._selLpos < r._selLpos);
 	}
 };
@@ -292,9 +389,9 @@ struct SortInPositionOrder {
 typedef std::vector<ColumnModeInfo> ColumnModeInfos;
 
 struct LanguageNameInfo {
-	const TCHAR* _langName = nullptr;
-	const TCHAR* _shortName = nullptr;
-	const TCHAR* _longName = nullptr;
+	const wchar_t* _langName = nullptr;
+	const wchar_t* _shortName = nullptr;
+	const wchar_t* _longName = nullptr;
 	LangType _langID = L_TEXT;
 	const char* _lexerID = nullptr;
 };
@@ -307,6 +404,11 @@ class ScintillaEditView : public Window
 friend class Finder;
 public:
 	ScintillaEditView(): Window() {
+		++_refCount;
+	};
+	
+	ScintillaEditView(bool isMainEditZone) : Window() {
+		_isMainEditZone = isMainEditZone;
 		++_refCount;
 	};
 
@@ -344,16 +446,15 @@ public:
 		}
 	};
 
-	void activateBuffer(BufferID buffer, bool force = false);
+	void activateBuffer(BufferID buffer, bool force);
 
-	void getCurrentFoldStates(std::vector<size_t> & lineStateVector);
-	void syncFoldStateWith(const std::vector<size_t> & lineStateVectorNew);
+
 
 	void getText(char *dest, size_t start, size_t end) const;
-	void getGenericText(TCHAR *dest, size_t destlen, size_t start, size_t end) const;
-	void getGenericText(TCHAR *dest, size_t deslen, size_t start, size_t end, intptr_t* mstart, intptr_t* mend) const;
-	generic_string getGenericTextAsString(size_t start, size_t end) const;
-	void insertGenericTextFrom(size_t position, const TCHAR *text2insert) const;
+	void getGenericText(wchar_t *dest, size_t destlen, size_t start, size_t end) const;
+	void getGenericText(wchar_t* dest, size_t destlen, size_t start, size_t end, intptr_t* mstart, intptr_t* mend, intptr_t* outLen = nullptr) const;
+	std::wstring getGenericTextAsString(size_t start, size_t end) const;
+	void insertGenericTextFrom(size_t position, const wchar_t *text2insert) const;
 	void replaceSelWith(const char * replaceText);
 
 	intptr_t getSelectedTextCount() {
@@ -363,20 +464,20 @@ public:
 
 	void getVisibleStartAndEndPosition(intptr_t* startPos, intptr_t* endPos);
     char * getWordFromRange(char * txt, size_t size, size_t pos1, size_t pos2);
-	char * getSelectedText(char * txt, size_t size, bool expand = true);
+	char * getSelectedTextToMultiChar(char * txt, size_t size, bool expand = true);
+	const wchar_t* getSelectedTextToWChar(bool expand = true, Sci_Position* selCharNumber = nullptr);
     char * getWordOnCaretPos(char * txt, size_t size);
-    TCHAR * getGenericWordOnCaretPos(TCHAR * txt, int size);
-	TCHAR * getGenericSelectedText(TCHAR * txt, int size, bool expand = true);
-	intptr_t searchInTarget(const TCHAR * Text2Find, size_t lenOfText2Find, size_t fromPos, size_t toPos) const;
-	void appandGenericText(const TCHAR * text2Append) const;
-	void addGenericText(const TCHAR * text2Append) const;
-	void addGenericText(const TCHAR * text2Append, intptr_t* mstart, intptr_t* mend) const;
-	intptr_t replaceTarget(const TCHAR * str2replace, intptr_t fromTargetPos = -1, intptr_t toTargetPos = -1) const;
-	intptr_t replaceTargetRegExMode(const TCHAR * re, intptr_t fromTargetPos = -1, intptr_t toTargetPos = -1) const;
-	void showAutoComletion(size_t lenEntered, const TCHAR * list);
-	void showCallTip(size_t startPos, const TCHAR * def);
-	generic_string getLine(size_t lineNumber);
-	void getLine(size_t lineNumber, TCHAR * line, size_t lineBufferLen);
+
+	intptr_t searchInTarget(const wchar_t * Text2Find, size_t lenOfText2Find, size_t fromPos, size_t toPos) const;
+	void appendGenericText(const wchar_t * text2Append) const;
+	void addGenericText(const wchar_t * text2Append) const;
+	void addGenericText(const wchar_t * text2Append, intptr_t* mstart, intptr_t* mend) const;
+	intptr_t replaceTarget(const wchar_t * str2replace, intptr_t fromTargetPos = -1, intptr_t toTargetPos = -1) const;
+	intptr_t replaceTargetRegExMode(const wchar_t * re, intptr_t fromTargetPos = -1, intptr_t toTargetPos = -1) const;
+	void showAutoCompletion(size_t lenEntered, const wchar_t * list);
+	void showCallTip(size_t startPos, const wchar_t * def);
+	std::wstring getLine(size_t lineNumber) const;
+	void getLine(size_t lineNumber, wchar_t * line, size_t lineBufferLen) const;
 	void addText(size_t length, const char *buf);
 
 	void insertNewLineAboveCurrentLine();
@@ -402,7 +503,7 @@ public:
 		return crange;
 	};
 
-	void getWordToCurrentPos(TCHAR * str, intptr_t strLen) const {
+	void getWordToCurrentPos(wchar_t * str, intptr_t strLen) const {
 		auto caretPos = execute(SCI_GETCURRENTPOS);
 		auto startPos = execute(SCI_WORDSTARTPOSITION, caretPos, true);
 
@@ -417,11 +518,6 @@ public:
 
     static UserDefineDialog * getUserDefineDlg() {return &_userDefineDlg;};
 
-    void setCaretColorWidth(int color, int width = 1) const {
-        execute(SCI_SETCARETFORE, color);
-        execute(SCI_SETCARETWIDTH, width);
-    };
-
 	void beSwitched() {
 		_userDefineDlg.setScintilla(this);
 	};
@@ -432,10 +528,10 @@ public:
     static const int _SC_MARGE_FOLDER;
     static const int _SC_MARGE_CHANGEHISTORY;
 
-    void showMargin(int whichMarge, bool willBeShowed = true);
-    void showChangeHistoryMargin(bool willBeShowed = true);
+    void showMargin(int whichMarge, bool willBeShown = true);
+    void showChangeHistoryMargin(bool willBeShown = true);
 
-    bool hasMarginShowed(int witchMarge) {
+    bool hasMarginShown(int witchMarge) {
 		return (execute(SCI_GETMARGINWIDTHN, witchMarge, 0) != 0);
     };
 
@@ -487,10 +583,10 @@ public:
 		return (execute(SCI_GETVIEWEOL) != 0);
 	};
 
-	void showNpc(bool willBeShowed = true, bool isSearchResult = false);
+	void showNpc(bool willBeShown = true, bool isSearchResult = false);
 
 	bool isShownNpc() {
-		auto& svp = NppParameters::getInstance().getSVP();
+		const auto& svp = NppParameters::getInstance().getSVP();
 		return svp._npcShow;
 	};
 
@@ -519,25 +615,21 @@ public:
 		}
 	}
 
-	void showCcUniEol(bool willBeShowed = true, bool isSearchResult = false);
+	void showCcUniEol(bool willBeShown = true, bool isSearchResult = false);
 
 	bool isShownCcUniEol() {
-		auto& svp = NppParameters::getInstance().getSVP();
+		const auto& svp = NppParameters::getInstance().getSVP();
 		return svp._ccUniEolShow;
 	};
 
-	void showInvisibleChars(bool willBeShowed = true) {
-		showNpc(willBeShowed);
-		showCcUniEol(willBeShowed);
-		showWSAndTab(willBeShowed);
-		showEOL(willBeShowed);
+	void showInvisibleChars(bool willBeShown = true) {
+		showNpc(willBeShown);
+		showCcUniEol(willBeShown);
+		showWSAndTab(willBeShown);
+		showEOL(willBeShown);
 	};
 
-	//bool isShownInvisibleChars() {
-	//	return isShownSpaceTab() && isShownEol() && isShownNpc();
-	//};
-
-	void showIndentGuideLine(bool willBeShowed = true);
+	void showIndentGuideLine(bool willBeShown = true);
 
 	bool isShownIndentGuide() const {
 		return (execute(SCI_GETINDENTATIONGUIDES) != 0);
@@ -637,8 +729,6 @@ public:
 	void updateLineNumberWidth();
 	void performGlobalStyles();
 
-	void expand(size_t& line, bool doExpand, bool force = false, intptr_t visLevels = 0, intptr_t level = -1);
-
 	std::pair<size_t, size_t> getSelectionLinesRange(intptr_t selectionNumber = -1) const;
     void currentLinesUp() const;
     void currentLinesDown() const;
@@ -669,25 +759,29 @@ public:
 		if ((NppParameters::getInstance()).isTransparentAvailable())
 			convertSelectedTextTo(caseToConvert);
 		else
-			::MessageBox(_hSelf, TEXT("This function needs a newer OS version."), TEXT("Change Case Error"), MB_OK | MB_ICONHAND);
+			::MessageBox(_hSelf, L"This function needs a newer OS version.", L"Change Case Error", MB_OK | MB_ICONHAND);
 	};
 
+	void getCurrentFoldStates(std::vector<size_t> & lineStateVector);
+	void syncFoldStateWith(const std::vector<size_t> & lineStateVectorNew);
 	bool isFoldIndentationBased() const;
-	void collapseFoldIndentationBased(int level2Collapse, bool mode);
-	void collapse(int level2Collapse, bool mode);
+	void foldIndentationBasedLevel(int level, bool mode);
+	void foldLevel(int level, bool mode);
 	void foldAll(bool mode);
-	void fold(size_t line, bool mode);
+	void fold(size_t line, bool mode, bool shouldBeNotified = true);
 	bool isFolded(size_t line) const {
 		return (execute(SCI_GETFOLDEXPANDED, line) != 0);
 	};
+	void expand(size_t& line, bool doExpand, bool force = false, intptr_t visLevels = 0, intptr_t level = -1);
+
 	bool isCurrentLineFolded() const;
 	void foldCurrentPos(bool mode);
 	int getCodepage() const {return _codepage;};
 
 	ColumnModeInfos getColumnModeSelectInfo();
 
-	void columnReplace(ColumnModeInfos & cmi, const TCHAR *str);
-	void columnReplace(ColumnModeInfos & cmi, int initial, int incr, int repeat, UCHAR format, ColumnEditorParam::leadingChoice lead);
+	void columnReplace(ColumnModeInfos & cmi, const wchar_t *str);
+	void columnReplace(ColumnModeInfos & cmi, size_t initial, size_t incr, size_t repeat, UCHAR format, ColumnEditorParam::leadingChoice lead);
 
 	void clearIndicator(int indicatorNumber) {
 		size_t docStart = 0;
@@ -707,35 +801,18 @@ public:
 	void styleChange();
 
 	void hideLines();
+	bool hidelineMarkerClicked(intptr_t lineNumber);	//true if it did something
+	void notifyHidelineMarkers(Buffer * buf, bool isHide, size_t location, bool del);
+	void hideMarkedLines(size_t searchStart, bool endOfDoc);
+	void showHiddenLines(size_t searchStart, bool endOfDoc, bool doDelete);
+	void restoreHiddenLines();
 
-	bool markerMarginClick(intptr_t lineNumber);	//true if it did something
-	void notifyMarkers(Buffer * buf, bool isHide, size_t location, bool del);
-	void runMarkers(bool doHide, size_t searchStart, bool endOfDoc, bool doDelete);
-
-	bool isSelecting() const {
-		static Sci_CharacterRangeFull previousSelRange = getSelection();
-		Sci_CharacterRangeFull currentSelRange = getSelection();
-
-		if (currentSelRange.cpMin == currentSelRange.cpMax)
-		{
-			previousSelRange = currentSelRange;
-			return false;
-		}
-
-		if ((previousSelRange.cpMin == currentSelRange.cpMin) || (previousSelRange.cpMax == currentSelRange.cpMax))
-		{
-			previousSelRange = currentSelRange;
-			return true;
-		}
-
-		previousSelRange = currentSelRange;
-		return false;
-	};
+	bool hasSelection() const { return !execute(SCI_GETSELECTIONEMPTY); };
 
 	bool isPythonStyleIndentation(LangType typeDoc) const{
 		return (typeDoc == L_PYTHON || typeDoc == L_COFFEESCRIPT || typeDoc == L_HASKELL ||\
 			typeDoc == L_C || typeDoc == L_CPP || typeDoc == L_OBJC || typeDoc == L_CS || typeDoc == L_JAVA ||\
-			typeDoc == L_PHP || typeDoc == L_JS || typeDoc == L_JAVASCRIPT || typeDoc == L_MAKEFILE ||\
+			typeDoc == L_PHP || typeDoc == L_JS_EMBEDDED || typeDoc == L_JAVASCRIPT || typeDoc == L_MAKEFILE ||\
 			typeDoc == L_ASN1 || typeDoc == L_GDSCRIPT);
 	};
 
@@ -754,14 +831,14 @@ public:
 	void setHotspotStyle(const Style& styleToSet);
     void setTabSettings(Lang *lang);
 	bool isWrapRestoreNeeded() const {return _wrapRestoreNeeded;};
-	void setWrapRestoreNeeded(bool isWrapRestoredNeeded) {_wrapRestoreNeeded = isWrapRestoredNeeded;};
+	void setWrapRestoreNeeded(bool isWrapRestoreNeeded) {_wrapRestoreNeeded = isWrapRestoreNeeded;};
 
 	bool isCJK() const {
 		return ((_codepage == CP_CHINESE_TRADITIONAL) || (_codepage == CP_CHINESE_SIMPLIFIED) ||
 			    (_codepage == CP_JAPANESE) || (_codepage == CP_KOREAN));
 	};
 	void scrollPosToCenter(size_t pos);
-	generic_string getEOLString();
+	std::wstring getEOLString() const;
 	void setBorderEdge(bool doWithBorderEdge);
 	void sortLines(size_t fromLine, size_t toLine, ISorter *pSort);
 	void changeTextDirection(bool isRTL);
@@ -769,6 +846,9 @@ public:
 	void setPositionRestoreNeeded(bool val) { _positionRestoreNeeded = val; };
 	void markedTextToClipboard(int indiStyle, bool doAll = false);
 	void removeAnyDuplicateLines();
+	bool expandWordSelection();
+	bool pasteToMultiSelection() const;
+	void setElementColour(int element, COLORREF color) const { execute(SCI_SETELEMENTCOLOUR, element, color | 0xFF000000); };
 
 protected:
 	static bool _SciInit;
@@ -782,6 +862,7 @@ protected:
 	static LRESULT CALLBACK scintillaStatic_Proc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 	LRESULT scintillaNew_Proc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 
+	bool _isMainEditZone = false;
 	SCINTILLA_FUNC _pScintillaFunc = nullptr;
 	SCINTILLA_PTR  _pScintillaPtr = nullptr;
 	static WNDPROC _scintillaDefaultProc;
@@ -790,7 +871,7 @@ protected:
 
 	//Store the current buffer so it can be retrieved later
 	BufferID _currentBufferID = nullptr;
-	Buffer * _currentBuffer = nullptr;
+	Buffer* _currentBuffer = nullptr;
 
 	int _codepage = CP_ACP;
 	bool _wrapRestoreNeeded = false;
@@ -802,16 +883,17 @@ protected:
 	BufferStyleMap _hotspotStyles;
 
 	intptr_t _beginSelectPosition = -1;
-
 	static std::string _defaultCharList;
+	bool _isMultiPasteActive = false;
 
 //Lexers and Styling
 	void restyleBuffer();
 	const char * getCompleteKeywordList(std::basic_string<char> & kwl, LangType langType, int keywordIndex);
 	void setKeywords(LangType langType, const char *keywords, int index);
-	void setLexer(LangType langID, int whichList);
+	void populateSubStyleKeywords(LangType langType, int baseStyleID, int numSubStyles, int firstLangIndex, const wchar_t **pKwArray);
+	void setLexer(LangType langID, int whichList, int baseStyleID = STYLE_NOT_USED, int numSubStyles = 8);
 	bool setLexerFromLangID(int langID);
-	void makeStyle(LangType langType, const TCHAR **keywordArray = NULL);
+	void makeStyle(LangType langType, const wchar_t **keywordArray = NULL);
 	void setStyle(Style styleToSet);			//NOT by reference	(style edited)
 	void setSpecialStyle(const Style & styleToSet);	//by reference
 	void setSpecialIndicator(const Style & styleToSet) {
@@ -821,10 +903,11 @@ protected:
 	//Complex lexers (same lexer, different language)
 	void setXmlLexer(LangType type);
  	void setCppLexer(LangType type);
+	void setHTMLLexer();
 	void setJsLexer();
 	void setTclLexer();
     void setObjCLexer(LangType type);
-	void setUserLexer(const TCHAR *userLangName = NULL);
+	void setUserLexer(const wchar_t *userLangName = NULL);
 	void setExternalLexer(LangType typeDoc);
 	void setEmbeddedJSLexer();
     void setEmbeddedPhpLexer();
@@ -838,7 +921,7 @@ protected:
 	};
 
 	void setLuaLexer() {
-		setLexer(L_LUA, LIST_0 | LIST_1 | LIST_2 | LIST_3);
+		setLexer(L_LUA, LIST_0 | LIST_1 | LIST_2 | LIST_3 | LIST_4 | LIST_5 | LIST_6 | LIST_7, SCE_LUA_IDENTIFIER, 4);
 	};
 
 	void setMakefileLexer() {
@@ -862,7 +945,21 @@ protected:
 	};
 
 	void setBashLexer() {
-		setLexer(L_BASH, LIST_0);
+		setLexerFromLangID(L_BASH);
+
+		const wchar_t *pKwArray[NB_LIST] = {NULL};
+		makeStyle(L_BASH, pKwArray);
+
+		WcharMbcsConvertor& wmc = WcharMbcsConvertor::getInstance();
+		const char * keyWords_char = wmc.wchar2char(pKwArray[LANG_INDEX_INSTR], CP_ACP);
+		setKeywords(L_BASH, keyWords_char, LANG_INDEX_INSTR);
+
+		populateSubStyleKeywords(L_BASH, SCE_SH_IDENTIFIER, 4, LANG_INDEX_SUBSTYLE1, pKwArray);
+		populateSubStyleKeywords(L_BASH, SCE_SH_SCALAR, 4, LANG_INDEX_SUBSTYLE5, pKwArray);
+
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("fold"), reinterpret_cast<LPARAM>("1"));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("fold.compact"), reinterpret_cast<LPARAM>("0"));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("fold.comment"), reinterpret_cast<LPARAM>("1"));
 	};
 
 	void setVBLexer() {
@@ -879,12 +976,14 @@ protected:
 	};
 
 	void setPythonLexer() {
-		setLexer(L_PYTHON, LIST_0 | LIST_1);
+		setLexer(L_PYTHON, LIST_0 | LIST_1, SCE_P_IDENTIFIER);
 		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("fold.quotes.python"), reinterpret_cast<LPARAM>("1"));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.python.decorator.attributes"), reinterpret_cast<LPARAM>("1"));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.python.identifier.attributes"), reinterpret_cast<LPARAM>("1"));
 	};
 	
 	void setGDScriptLexer() {
-		setLexer(L_GDSCRIPT, LIST_0 | LIST_1);
+		setLexer(L_GDSCRIPT, LIST_0 | LIST_1, SCE_GD_IDENTIFIER);
 		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.gdscript.keywords2.no.sub.identifiers"), reinterpret_cast<LPARAM>("1"));
 		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.gdscript.whinge.level"), reinterpret_cast<LPARAM>("1"));
 	};
@@ -895,7 +994,7 @@ protected:
 
 	void setTeXLexer() {
 		for (int i = 0 ; i < 4 ; ++i)
-			execute(SCI_SETKEYWORDS, i, reinterpret_cast<LPARAM>(TEXT("")));
+			execute(SCI_SETKEYWORDS, i, reinterpret_cast<LPARAM>(""));
 		setLexer(L_TEX, LIST_NONE);
 	};
 
@@ -1126,6 +1225,29 @@ protected:
 		setLexer(L_HOLLYWOOD, LIST_0 | LIST_1 | LIST_2 | LIST_3);
 	};	
 
+	void setRakuLexer(){
+		setLexer(L_RAKU, LIST_0 | LIST_1 | LIST_2 | LIST_3 | LIST_4 | LIST_5 | LIST_6);
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("fold.raku.comment.multiline"), reinterpret_cast<LPARAM>("1"));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("fold.raku.comment.pod"), reinterpret_cast<LPARAM>("1"));
+	};
+
+	void setTomlLexer(){
+		setLexer(L_TOML, LIST_0);
+	};
+
+	void setSasLexer(){
+		setLexer(L_SAS, LIST_0 | LIST_1 | LIST_2 | LIST_3);
+	};
+
+	void setErrorListLexer() {
+		setLexer(L_ERRORLIST, LIST_NONE);
+		bool doShowEscapeChars = isShownCcUniEol();	// decide based on the ControlCharacter+UnicodeEOL flag
+		execute(SCI_STYLESETVISIBLE, static_cast<WPARAM>(SCE_ERR_ESCSEQ), static_cast<LPARAM>(doShowEscapeChars));
+		execute(SCI_STYLESETVISIBLE, static_cast<WPARAM>(SCE_ERR_ESCSEQ_UNKNOWN), static_cast<LPARAM>(doShowEscapeChars));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.errorlist.value.separate"), reinterpret_cast<LPARAM>("0"));
+		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.errorlist.escape.sequences"), reinterpret_cast<LPARAM>("1"));
+	}
+
     //--------------------
 
 	void setSearchResultLexer() {
@@ -1139,7 +1261,7 @@ protected:
 		setLexer(L_SEARCHRESULT, LIST_NONE);
 	};
 
-	bool isNeededFolderMarge(LangType typeDoc) const {
+	bool isNeededFolderMargin(LangType typeDoc) const {
 		switch (typeDoc)
 		{
 			case L_ASCII:
@@ -1177,7 +1299,6 @@ protected:
 	};
 
 	std::pair<size_t, size_t> getWordRange();
-	bool expandWordSelection();
 	void getFoldColor(COLORREF& fgColor, COLORREF& bgColor, COLORREF& activeFgColor);
 };
 

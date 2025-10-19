@@ -1,6 +1,6 @@
 echo off
 rem This file is part of Notepad++ project
-rem Copyright (C)2021 Don HO <don.h@free.fr>
+rem Copyright (C)2025 Don HO <don.h@free.fr>
 rem
 rem This program is free software: you can redistribute it and/or modify
 rem it under the terms of the GNU General Public License as published by
@@ -20,71 +20,34 @@ echo on
 if %SIGN% == 0 goto NoSign
 
 set signtoolWin11="C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe"
-set signtoolWin10="C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\x64\signtool.exe"
+set signBinary=%signtoolWin11% sign /fd SHA512 /tr http://timestamp.acs.microsoft.com /td sha512 /a /f %NPP_CERT% /p %NPP_CERT_PWD% /d "Notepad++" /du https://notepad-plus-plus.org/
 
-set signBinary=%signtoolWin11% sign /fd SHA256 /tr http://timestamp.digicert.com /td sha256 /a /f %NPP_CERT% /p %NPP_CERT_PWD% /d "Notepad++" /du https://notepad-plus-plus.org/
+REM macro is used to sign NppShell.dll & NppShell.msix with hash algorithm SHA256, due to signtool.exe bug:
+REM https://learn.microsoft.com/en-us/windows/msix/package/signing-known-issues 
+set signBinarySha256=%signtoolWin11% sign /fd SHA256 /tr http://timestamp.acs.microsoft.com /td sha512 /a /f %NPP_CERT% /p %NPP_CERT_PWD% /d "Notepad++" /du https://notepad-plus-plus.org/
 
-set signArmBinary=%signtoolWin10% sign /f %NPP_CERT% /p %NPP_CERT_PWD% /d "Notepad++" /du https://notepad-plus-plus.org/ /t http://timestamp.digicert.com/
 
-%signBinary% ..\bin\notepad++.exe
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\notepad++.exe
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\notepad++.exe
-If ErrorLevel 1 goto End
+set baseBinaries=..\bin\notepad++.exe ..\bin64\notepad++.exe ..\binarm64\notepad++.exe ..\bin\plugins\Config\nppPluginList.dll ..\bin64\plugins\Config\nppPluginList.dll ..\binarm64\plugins\Config\nppPluginList.dll  ..\bin\updater\GUP.exe ..\bin64\updater\GUP.exe ..\binarm64\updater\GUP.exe ..\bin\updater\libcurl.dll ..\bin64\updater\libcurl.dll ..\binarm64\updater\libcurl.dll ..\bin\plugins\NppExport\NppExport.dll ..\bin64\plugins\NppExport\NppExport.dll ..\binarm64\plugins\NppExport\NppExport.dll ..\bin\plugins\mimeTools\mimeTools.dll ..\bin64\plugins\mimeTools\mimeTools.dll ..\binarm64\plugins\mimeTools\mimeTools.dll ..\bin\plugins\NppConverter\NppConverter.dll ..\bin64\plugins\NppConverter\NppConverter.dll ..\binarm64\plugins\NppConverter\NppConverter.dll
 
-%signBinary% ..\bin\NppShell.x86.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\NppShell.msix
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\NppShell.x64.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\binarm64\NppShell.msix
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\NppShell.arm64.dll
+%signBinary% %baseBinaries%
 If ErrorLevel 1 goto End
 
-%signBinary% ..\bin\plugins\Config\nppPluginList.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\plugins\Config\nppPluginList.dll
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\plugins\Config\nppPluginList.dll
-If ErrorLevel 1 goto End
 
-%signBinary% ..\bin\updater\GUP.exe
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\updater\GUP.exe
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\updater\GUP.exe
-If ErrorLevel 1 goto End
+REM %signBinarySha256% ..\bin\NppShell.x86.dll
+REM If ErrorLevel 1 goto End
+REM 
+REM %signBinarySha256% ..\bin64\NppShell.msix
+REM If ErrorLevel 1 goto End
+REM %signBinarySha256% ..\bin64\NppShell.x64.dll
+REM If ErrorLevel 1 goto End
+REM 
+REM %signBinarySha256% ..\binarm64\NppShell.msix
+REM If ErrorLevel 1 goto End
+REM %signBinarySha256% ..\binarm64\NppShell.arm64.dll
+REM If ErrorLevel 1 goto End
 
-%signBinary% ..\bin\updater\libcurl.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\updater\libcurl.dll
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\updater\libcurl.dll
-If ErrorLevel 1 goto End
 
-%signBinary% ..\bin\plugins\NppExport\NppExport.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\plugins\NppExport\NppExport.dll
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\plugins\NppExport\NppExport.dll
-If ErrorLevel 1 goto End
 
-%signBinary% ..\bin\plugins\mimeTools\mimeTools.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\plugins\mimeTools\mimeTools.dll
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\plugins\mimeTools\mimeTools.dll
-If ErrorLevel 1 goto End
-
-%signBinary% ..\bin\plugins\NppConverter\NppConverter.dll
-If ErrorLevel 1 goto End
-%signBinary% ..\bin64\plugins\NppConverter\NppConverter.dll
-If ErrorLevel 1 goto End
-%signArmBinary% ..\binarm64\plugins\NppConverter\NppConverter.dll
-If ErrorLevel 1 goto End
 
 :NoSign
 
@@ -114,6 +77,8 @@ copy /Y ..\src\contextMenu.xml .\minimalist\
 If ErrorLevel 1 goto End
 copy /Y ..\src\tabContextMenu_example.xml .\minimalist\
 If ErrorLevel 1 goto End
+copy /Y ..\src\toolbarButtonsConf_example.xml .\minimalist\
+If ErrorLevel 1 goto End
 copy /Y ..\src\shortcuts.xml .\minimalist\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\doLocalConf.xml .\minimalist\
@@ -123,8 +88,6 @@ If ErrorLevel 1 goto End
 copy /Y ..\bin\"notepad++.exe" .\minimalist\
 If ErrorLevel 1 goto End
 copy /Y ".\themes\DarkModeDefault.xml" .\minimalist\themes\
-If ErrorLevel 1 goto End
-copy /Y ..\src\toolbarIcons.xml .\minimalist\
 If ErrorLevel 1 goto End
 
 
@@ -149,6 +112,8 @@ copy /Y ..\src\contextMenu.xml .\minimalist64\
 If ErrorLevel 1 goto End
 copy /Y ..\src\tabContextMenu_example.xml .\minimalist64\
 If ErrorLevel 1 goto End
+copy /Y ..\src\toolbarButtonsConf_example.xml .\minimalist64\
+If ErrorLevel 1 goto End
 copy /Y ..\src\shortcuts.xml .\minimalist64\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\doLocalConf.xml .\minimalist64\
@@ -158,8 +123,6 @@ If ErrorLevel 1 goto End
 copy /Y ..\bin64\"notepad++.exe" .\minimalist64\
 If ErrorLevel 1 goto End
 copy /Y ".\themes\DarkModeDefault.xml" .\minimalist64\themes\
-If ErrorLevel 1 goto End
-copy /Y ..\src\toolbarIcons.xml .\minimalist64\
 If ErrorLevel 1 goto End
 
 
@@ -184,6 +147,8 @@ copy /Y ..\src\contextMenu.xml .\minimalistArm64\
 If ErrorLevel 1 goto End
 copy /Y ..\src\tabContextMenu_example.xml .\minimalistArm64\
 If ErrorLevel 1 goto End
+copy /Y ..\src\toolbarButtonsConf_example.xml .\minimalistArm64\
+If ErrorLevel 1 goto End
 copy /Y ..\src\shortcuts.xml .\minimalistArm64\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\doLocalConf.xml .\minimalistArm64\
@@ -193,8 +158,6 @@ If ErrorLevel 1 goto End
 copy /Y ..\binarm64\"notepad++.exe" .\minimalistArm64\
 If ErrorLevel 1 goto End
 copy /Y ".\themes\DarkModeDefault.xml" .\minimalistArm64\themes\
-If ErrorLevel 1 goto End
-copy /Y ..\src\toolbarIcons.xml .\minimalistArm64\
 If ErrorLevel 1 goto End
 
 
@@ -270,6 +233,8 @@ copy /Y ..\src\contextMenu.xml .\zipped.package.release\
 If ErrorLevel 1 goto End
 copy /Y ..\src\tabContextMenu_example.xml .\zipped.package.release\
 If ErrorLevel 1 goto End
+copy /Y ..\src\toolbarButtonsConf_example.xml .\zipped.package.release\
+If ErrorLevel 1 goto End
 copy /Y ..\src\shortcuts.xml .\zipped.package.release\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\doLocalConf.xml .\zipped.package.release\
@@ -277,8 +242,6 @@ If ErrorLevel 1 goto End
 copy /Y ..\bin\nppLogNulContentCorruptionIssue.xml .\zipped.package.release\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\"notepad++.exe" .\zipped.package.release\
-If ErrorLevel 1 goto End
-copy /Y ..\src\toolbarIcons.xml .\zipped.package.release\
 If ErrorLevel 1 goto End
 
 
@@ -298,6 +261,8 @@ copy /Y ..\src\contextMenu.xml .\zipped.package.release64\
 If ErrorLevel 1 goto End
 copy /Y ..\src\tabContextMenu_example.xml .\zipped.package.release64\
 If ErrorLevel 1 goto End
+copy /Y ..\src\toolbarButtonsConf_example.xml .\zipped.package.release64\
+If ErrorLevel 1 goto End
 copy /Y ..\src\shortcuts.xml .\zipped.package.release64\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\doLocalConf.xml .\zipped.package.release64\
@@ -305,8 +270,6 @@ If ErrorLevel 1 goto End
 copy /Y ..\bin\nppLogNulContentCorruptionIssue.xml .\zipped.package.release64\
 If ErrorLevel 1 goto End
 copy /Y ..\bin64\"notepad++.exe" .\zipped.package.release64\
-If ErrorLevel 1 goto End
-copy /Y ..\src\toolbarIcons.xml .\zipped.package.release64\
 If ErrorLevel 1 goto End
 
 
@@ -325,6 +288,8 @@ copy /Y ..\src\contextMenu.xml .\zipped.package.releaseArm64\
 If ErrorLevel 1 goto End
 copy /Y ..\src\tabContextMenu_example.xml .\zipped.package.releaseArm64\
 If ErrorLevel 1 goto End
+copy /Y ..\src\toolbarButtonsConf_example.xml .\zipped.package.releaseArm64\
+If ErrorLevel 1 goto End
 copy /Y ..\src\shortcuts.xml .\zipped.package.releaseArm64\
 If ErrorLevel 1 goto End
 copy /Y ..\bin\doLocalConf.xml .\zipped.package.releaseArm64\
@@ -332,8 +297,6 @@ If ErrorLevel 1 goto End
 copy /Y ..\bin\nppLogNulContentCorruptionIssue.xml .\zipped.package.releaseArm64\
 If ErrorLevel 1 goto End
 copy /Y ..\binarm64\"notepad++.exe" .\zipped.package.releaseArm64\
-If ErrorLevel 1 goto End
-copy /Y ..\src\toolbarIcons.xml .\zipped.package.releaseArm64\
 If ErrorLevel 1 goto End
 
 
@@ -543,12 +506,8 @@ ren npp.portable.minimalist.x64.7z !7zvarMin64!
 ren npp.portable.minimalist.arm64.7z !7zvarMinArm64!
 
 if %SIGN% == 0 goto NoSignInstaller
-%signBinary% !nppInstallerVar!
-If ErrorLevel 1 goto End
-%signBinary% !nppInstallerVar64!
-If ErrorLevel 1 goto End
-%signArmBinary% !nppInstallerVarArm64!
-If ErrorLevel 1 goto End
+%signBinary% !nppInstallerVar! !nppInstallerVar64! !nppInstallerVarArm64!
+
 :NoSignInstaller
 
 cd ..

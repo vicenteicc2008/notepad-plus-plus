@@ -39,10 +39,10 @@ public :
 	};
 
 	HIMAGELIST getHandle() const {return _hImglst;};
-	void addIcon(int iconID) const;
+	void addIcon(int iconID, int cx = 16, int cy = 16, int failIconID = -1, bool isToolbarNormal = false) const;
 	void addIcon(HICON hIcon) const;
 
-	bool changeIcon(size_t index, const TCHAR *iconLocation) const;
+	bool changeIcon(size_t index, const wchar_t *iconLocation) const;
 
 private :
 	HIMAGELIST _hImglst = nullptr;
@@ -50,9 +50,12 @@ private :
 	int *_pIconIDArray = nullptr;
 	int _iconIDArraySize = 0;
 	int _iconSize = 0;
+
+	bool changeFluentIconColor(HICON* phIcon, const std::vector<std::pair<COLORREF, COLORREF>>& colorMappings, int tolerance = 3) const;
+	bool changeFluentIconColor(HICON* phIcon) const;
 };
 
-typedef struct 
+struct ToolBarButtonUnit
 {	
 	int _cmdID;
 
@@ -69,7 +72,7 @@ typedef struct
 	int _grayDarkModeIcon2;
 
 	int _stdIcon;
-} ToolBarButtonUnit;
+};
 
 struct DynamicCmdIcoBmp {
 	UINT _message = 0;         // identification of icon in tool bar (menu ID)
@@ -96,7 +99,7 @@ class ToolBarIcons
 public :
 	ToolBarIcons() = default;
 
-	void init(ToolBarButtonUnit *buttonUnitArray, int arraySize, std::vector<DynamicCmdIcoBmp> cmds2add);
+	void init(ToolBarButtonUnit *buttonUnitArray, int arraySize, const std::vector<DynamicCmdIcoBmp>& cmds2add);
 	void create(HINSTANCE hInst, int iconSize);
 	void destroy();
 
@@ -142,7 +145,7 @@ public :
 		return _tbiis[i]._stdIcon;
 	};
 
-	bool replaceIcon(size_t witchList, size_t iconIndex, const TCHAR *iconLocation) const {
+	bool replaceIcon(size_t witchList, size_t iconIndex, const wchar_t *iconLocation) const {
 		if ((witchList != HLIST_DEFAULT) && (witchList != HLIST_DISABLE) && 
 			(witchList != HLIST_DEFAULT2) && (witchList != HLIST_DISABLE2) &&
 			(witchList != HLIST_DEFAULT_DM) && (witchList != HLIST_DISABLE_DM) && 
@@ -158,4 +161,3 @@ private :
 
 	std::vector<IconList> _iconListVector;
 };
-

@@ -21,6 +21,7 @@
 #include "Window.h"
 #include "Notepad_plus_msgs.h"
 #include "ImageListSet.h"
+#include "dpiManagerV2.h"
 
 #define REBAR_BAR_TOOLBAR		0
 #define REBAR_BAR_SEARCH		1
@@ -36,10 +37,16 @@ enum toolBarStatusType {TB_SMALL, TB_LARGE, TB_SMALL2, TB_LARGE2, TB_STANDARD};
 struct iconLocator {
 	size_t _listIndex = 0;
 	size_t _iconIndex = 0;
-	generic_string _iconLocation;
+	std::wstring _iconLocation;
 
-	iconLocator(size_t iList, size_t iIcon, const generic_string& iconLoc)
+	iconLocator(size_t iList, size_t iIcon, const std::wstring& iconLoc)
 		: _listIndex(iList), _iconIndex(iIcon), _iconLocation(iconLoc){};
+};
+
+struct ToolbarPluginButtonsConf
+{
+	bool _isHideAll = false;
+	std::vector<bool> _showPluginButtonsArray;
 };
 
 class ReBar;
@@ -52,17 +59,18 @@ public :
 	ToolBar() = default;
 	~ToolBar() = default;
 
-    void initTheme(TiXmlDocument *toolIconsDocRoot);
-	virtual bool init(HINSTANCE hInst, HWND hPere, toolBarStatusType type, 
-		ToolBarButtonUnit *buttonUnitArray, int arraySize);
+    void initTheme(TiXmlDocument* toolIconsDocRoot);
+    void initHideButtonsConf(TiXmlDocument* toolButtonsDocRoot, ToolBarButtonUnit* buttonUnitArray, int arraySize);
 
-	virtual void destroy();
+	virtual bool init(HINSTANCE hInst, HWND hPere, toolBarStatusType type, ToolBarButtonUnit* buttonUnitArray, int arraySize);
+
+	void destroy() override;
 	void enable(int cmdID, bool doEnable) const {
 		::SendMessage(_hSelf, TB_ENABLEBUTTON, cmdID, static_cast<LPARAM>(doEnable));
 	};
 
-	int getWidth() const;
-	int getHeight() const;
+	int getWidth() const override;
+	int getHeight() const override;
 
 	void reduce();
 	void enlarge();
@@ -90,16 +98,18 @@ public :
         return true;
     };
 
-	bool changeIcons(size_t whichLst, size_t iconIndex, const TCHAR *iconLocation){
+	bool changeIcons(size_t whichLst, size_t iconIndex, const wchar_t *iconLocation){
 		return _toolBarIcons.replaceIcon(whichLst, iconIndex, iconLocation);
 	};
 
 	void registerDynBtn(UINT message, toolbarIcons* iconHandles, HICON absentIco);
 	void registerDynBtnDM(UINT message, toolbarIconsWithDarkMode* iconHandles);
 
-	void doPopop(POINT chevPoint);	//show the popup if buttons are hidden
+	void doPopup(POINT chevPoint);	//show the popup if buttons are hidden
 
 	void addToRebar(ReBar * rebar);
+
+	void resizeIconsDpi(UINT dpi);
 
 private :
 	TBBUTTON *_pTBB = nullptr;
@@ -113,8 +123,12 @@ private :
 	ReBar * _pRebar = nullptr;
 	REBARBANDINFO _rbBand = {};
     std::vector<iconLocator> _customIconVect;
+	bool* _toolbarStdButtonsConfArray = nullptr;
+	ToolbarPluginButtonsConf _toolbarPluginButtonsConf;
 
-    TiXmlNode *_toolIcons = nullptr;
+    TiXmlNode* _toolIcons = nullptr;
+
+	DPIManagerV2 _dpiManager;
 
 	void setDefaultImageList() {
 		::SendMessage(_hSelf, TB_SETIMAGELIST, 0, reinterpret_cast<LPARAM>(_toolBarIcons.getDefaultLst()));
@@ -147,20 +161,9 @@ private :
 	void setDisableImageListDM2() {
 		::SendMessage(_hSelf, TB_SETDISABLEDIMAGELIST, 0, reinterpret_cast<LPARAM>(_toolBarIcons.getDisableLstSetDM2()));
 	};
-	
-	void setHoveredImageListDM() {
-		::SendMessage(_hSelf, TB_SETHOTIMAGELIST, 0, reinterpret_cast<LPARAM>(_toolBarIcons.getDefaultLst()));
-	};
-
-	void setHoveredImageListDM2() {
-		::SendMessage(_hSelf, TB_SETHOTIMAGELIST, 0, reinterpret_cast<LPARAM>(_toolBarIcons.getDefaultLstSet2()));
-	};
 
 	void reset(bool create = false);
-	void setState(toolBarStatusType state) {
-		_state = state;
-	}
-	
+	void setState(toolBarStatusType state);
 };
 
 class ReBar : public Window
@@ -168,13 +171,13 @@ class ReBar : public Window
 public :
 	ReBar():Window() { usedIDs.clear(); };
 
-	virtual void destroy() {
+	void destroy() override {
 		::DestroyWindow(_hSelf);
-		_hSelf = NULL;
+		_hSelf = nullptr;
 		usedIDs.clear();
 	};
 
-	void init(HINSTANCE hInst, HWND hPere);
+	void init(HINSTANCE hInst, HWND hPere) override;
 	bool addBand(REBARBANDINFO * rBand, bool useID);	//useID true if ID from info should be used (false for plugins). wID in bandinfo will be set to used ID
 	void reNew(int id, REBARBANDINFO * rBand);					//wID from bandinfo is used for update
 	void removeBand(int id);

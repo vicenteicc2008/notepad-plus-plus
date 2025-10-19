@@ -23,8 +23,19 @@
 #include "Parameters.h"
 
 
-#define WM_UPDATESCINTILLAS      (WORDSTYLE_USER + 1) //GlobalStyleDlg's msg 2 send 2 its parent
+#define WM_UPDATESCINTILLAS      (WORDSTYLE_USER + 1) // WM_UPDATESCINTILLAS (BOOL doChangePanel, 0)
 #define WM_UPDATEMAINMENUBITMAPS (WORDSTYLE_USER + 2)
+
+// The following parameters are for apply() method which will re-initialize the followings GUI with modified styler:
+// 2 Scintilla edit zones, Search result (displayed by Sintilla), Notepad++ GUI & components concerning theme
+#define NO_VISUAL_CHANGE            0x00  // No need to apply visual effect - User ext.
+#define GENERAL_CHANGE              0x01  // For Sintilla zones & Notepad++ GUI (Tabbar, Find dialog, etc...)
+#define THEME_CHANGE                0x02  // For the components concerning theme, for example the background color of dockable panels 
+#define COLOR_CHANGE_4_MENU         0x04  // For the color items displayed on the menu
+
+const wchar_t FINDDLG_STAUSNOTFOUND_COLOR[64] = L"Find status: Not found";
+const wchar_t FINDDLG_STAUSMESSAGE_COLOR[64] = L"Find status: Message";
+const wchar_t FINDDLG_STAUSREACHED_COLOR[64] = L"Find status: Search end reached";
 
 enum fontStyleType {BOLD_STATUS, ITALIC_STATUS, UNDERLINE_STATUS};
 
@@ -60,54 +71,25 @@ class WordStyleDlg : public StaticDialog
 {
 public :
 	WordStyleDlg() = default;
+	~WordStyleDlg() {
+		_goToSettings.destroy();
+		_globalOverrideLinkTip.destroy();
+
+		if (_globalOverrideTip)
+			::DestroyWindow(_globalOverrideTip);
+	};
 
 	void create(int dialogID, bool isRTL = false, bool msgDestParent = true) override;
-
-    void doDialog(bool isRTL = false) {
-    	if (!isCreated())
-		{
-			create(IDD_STYLER_DLG, isRTL);
-			prepare2Cancel();
-		}
-
-		if (!::IsWindowVisible(_hSelf))
-		{
-			prepare2Cancel();
-		}
-	    display();
-    };
-
-	void prepare2Cancel() {
-		_styles2restored = (NppParameters::getInstance()).getLStylerArray();
-		_gstyles2restored = (NppParameters::getInstance()).getGlobalStylers();
-		_gOverride2restored = (NppParameters::getInstance()).getGlobalOverrideStyle();
-	};
-
-	void redraw(bool forceUpdate = false) const override {
-		_pFgColour->redraw(forceUpdate);
-		_pBgColour->redraw(forceUpdate);
-		::InvalidateRect(_hStyleInfoStaticText, NULL, TRUE);
-		::UpdateWindow(_hStyleInfoStaticText);
-	};
-
-	void restoreGlobalOverrideValues() {
-		GlobalOverride & gOverride = (NppParameters::getInstance()).getGlobalOverrideStyle();
-		gOverride = _gOverride2restored;
-	};
-
-	void apply();
-
-	void addLastThemeEntry() {
-        NppParameters& nppParamInst = NppParameters::getInstance();
-        ThemeSwitcher & themeSwitcher = nppParamInst.getThemeSwitcher();
-		std::pair<generic_string, generic_string> & themeInfo = themeSwitcher.getElementFromIndex(themeSwitcher.size() - 1);
-	    ::SendMessage(_hSwitch2ThemeCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(themeInfo.first.c_str()));
-    };
-
-	bool selectThemeByName(const TCHAR* themeName);
-
-	bool goToSection(const TCHAR* sectionNames); // sectionNames is formed as following: "Language name:Style name"
-	                                             // ex: "Global Styles:EOL custom color" will set Language on "Global Styles", then set Style on "EOL custom color" if both are found.
+    void doDialog(bool isRTL = false);
+	void destroy() override;
+	void prepare2Cancel();
+	void redraw(bool forceUpdate = false) const override;
+	void restoreGlobalOverrideValues();
+	void addLastThemeEntry();
+	bool selectThemeByName(const wchar_t* themeName);
+	void syncWithSelFgSingleColorCtrl();
+	bool goToSection(const wchar_t* sectionNames); // sectionNames is formed as following: "Language name:Style name"
+	                                               // ex: "Global Styles:EOL custom color" will set Language on "Global Styles", then set Style on "EOL custom color" if both are found.
 
 private :
     ColourPicker *_pFgColour = nullptr;
@@ -130,10 +112,12 @@ private :
 	HWND _hStyleInfoStaticText = nullptr;
 
 	URLCtrl _goToSettings;
+	URLCtrl _globalOverrideLinkTip;
+	HWND _globalOverrideTip = nullptr;
 
 	LexerStylerArray _lsArray;
     StyleArray _globalStyles;
-	generic_string _themeName;
+	std::wstring _themeName;
 
 	LexerStylerArray _styles2restored;
 	StyleArray _gstyles2restored;
@@ -145,30 +129,21 @@ private :
 	bool _isDirty = false;
 	bool _isThemeDirty = false;
 	bool _isShownGOCtrls = false;
+	bool _isThemeChanged = false;
 
+	std::pair<intptr_t, intptr_t> goToPreferencesSettings();
 
 	intptr_t CALLBACK run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam) override;
 
+	Style& getCurrentStyler();
 
-	Style & getCurrentStyler() {
-		int32_t styleIndex = static_cast<int32_t>(::SendDlgItemMessage(_hSelf, IDC_STYLES_LIST, LB_GETCURSEL, 0, 0));
-		if (styleIndex == LB_ERR)
-			styleIndex = 0;
+	bool getStyleName(wchar_t *styleName, const size_t styleNameLen) const;
 
-        if (_currentLexerIndex == 0)
-		{
-            return _globalStyles.getStyler(styleIndex);
-		}
-        else
-        {
-		    LexerStyler & lexerStyler = _lsArray.getLexerFromIndex(_currentLexerIndex - 1);
-		    return lexerStyler.getStyler(styleIndex);
-        }
-	};
-
-	bool getStyleName(TCHAR *styleName, const size_t styleNameLen);
-
-	int whichTabColourIndex();
+	int whichTabColourIndex() const;
+	int whichIndividualTabColourId();
+	int whichFindDlgStatusMsgColourIndex();
+	void apply(int applicationInfo);
+	int getApplicationInfo() const;
 	bool isDocumentMapStyle();
 	void move2CtrlRight(int ctrlID, HWND handle2Move, int handle2MoveWidth, int handle2MoveHeight);
 	void updateColour(bool which);
@@ -178,41 +153,13 @@ private :
 	void updateFontSize();
 	void updateUserKeywords();
 	void switchToTheme();
-	void updateThemeName(const generic_string& themeName);
-	std::pair<intptr_t, intptr_t> goToPreferencesSettings();
-
+	void updateThemeName(const std::wstring& themeName);
 	void loadLangListFromNppParam();
-
-	void enableFontStyle(bool isEnable) {
-		::EnableWindow(_hCheckBold, isEnable);
-		::EnableWindow(_hCheckItalic, isEnable);
-		::EnableWindow(_hCheckUnderline, isEnable);
-	};
-    long notifyDataModified() {
-		_isDirty = true;
-		_isThemeDirty = true;
-		::EnableWindow(::GetDlgItem(_hSelf, IDC_SAVECLOSE_BUTTON), TRUE);
-		return TRUE;
-    };
+	void enableFontStyle(bool isEnable);
+	long notifyDataModified();
 	void setStyleListFromLexer(int index);
     void setVisualFromStyleList();
-
 	void updateGlobalOverrideCtrls();
-
-	void showGlobalOverrideCtrls(bool show)	{
-		if (show)
-		{
-			updateGlobalOverrideCtrls();
-		}
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_FG_CHECK), show?SW_SHOW:SW_HIDE);
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_BG_CHECK), show?SW_SHOW:SW_HIDE);
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_FONT_CHECK), show?SW_SHOW:SW_HIDE);
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_FONTSIZE_CHECK), show?SW_SHOW:SW_HIDE);
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_BOLD_CHECK), show?SW_SHOW:SW_HIDE);
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_ITALIC_CHECK), show?SW_SHOW:SW_HIDE);
-		::ShowWindow(::GetDlgItem(_hSelf, IDC_GLOBAL_UNDERLINE_CHECK), show?SW_SHOW:SW_HIDE);
-		_isShownGOCtrls = show;
-	};
-
+	void showGlobalOverrideCtrls(bool show);
 	void applyCurrentSelectedThemeAndUpdateUI();
 };
